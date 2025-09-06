@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { studyBuddies as allBuddies } from '@/lib/data';
-import { Search, MapPin, BookOpen, UserPlus } from 'lucide-react';
+import { Search, MapPin, BookOpen, UserPlus, UsersRound } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export default function StudyBuddiesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -47,46 +48,45 @@ export default function StudyBuddiesPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {filteredBuddies.map((buddy) => (
-          <Card key={buddy.id} className="flex flex-col shadow-sm hover:shadow-lg transition-shadow">
-            <CardHeader className="flex flex-row items-center gap-4">
-              <Avatar className="h-16 w-16 border-2 border-primary">
-                 <AvatarImage src={buddy.image} alt={buddy.name} data-ai-hint={buddy['data-ai-hint']} />
-                <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <CardTitle className="text-xl">{buddy.name}</CardTitle>
-                <CardDescription className="flex items-center gap-1.5 text-sm">
-                    <MapPin className="h-4 w-4" /> {buddy.location}
-                </CardDescription>
-                 <CardDescription className="flex items-center gap-1.5 text-sm mt-1">
-                    <BookOpen className="h-4 w-4" /> {buddy.grade}
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="flex-grow space-y-4">
-              <p className="text-sm text-muted-foreground">{buddy.bio}</p>
-              <div>
-                <h4 className="font-semibold text-sm mb-2">Subjects:</h4>
-                <div className="flex flex-wrap gap-2">
-                  {buddy.subjects.map((skill) => (
-                    <Badge key={skill} variant="secondary">{skill}</Badge>
-                  ))}
+        {filteredBuddies.length > 0 ? (
+          filteredBuddies.map((buddy) => (
+            <Card key={buddy.id} className="flex flex-col shadow-sm hover:shadow-lg transition-shadow">
+              <CardHeader className="flex flex-row items-center gap-4">
+                <Avatar className="h-16 w-16 border-2 border-primary">
+                  <AvatarImage src={buddy.image} alt={buddy.name} data-ai-hint={buddy['data-ai-hint']} />
+                  <AvatarFallback>{buddy.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <CardTitle className="text-xl">{buddy.name}</CardTitle>
+                  <CardDescription className="flex items-center gap-1.5 text-sm">
+                      <MapPin className="h-4 w-4" /> {buddy.location}
+                  </CardDescription>
+                  <CardDescription className="flex items-center gap-1.5 text-sm mt-1">
+                      <BookOpen className="h-4 w-4" /> {buddy.grade}
+                  </CardDescription>
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" onClick={() => handleConnect(buddy.name)}>
-                <UserPlus className="mr-2 h-4 w-4" />
-                Connect
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-         {filteredBuddies.length === 0 && (
-            <div className="col-span-full text-center py-10">
-                <p className="text-lg text-muted-foreground">No study buddies found matching your search.</p>
-            </div>
+              </CardHeader>
+              <CardContent className="flex-grow space-y-4">
+                <p className="text-sm text-muted-foreground">{buddy.bio}</p>
+                <div>
+                  <h4 className="font-semibold text-sm mb-2">Subjects:</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {buddy.subjects.map((skill) => (
+                      <Badge key={skill} variant="secondary">{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full" onClick={() => handleConnect(buddy.name)}>
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  Connect
+                </Button>
+              </CardFooter>
+            </Card>
+          ))
+        ) : (
+            <EmptyState icon={UsersRound} title="No Study Buddies Found" description="No one matched your search. Try searching for a different subject or location." />
         )}
       </div>
     </div>

@@ -9,9 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { colleges as allColleges } from '@/lib/data';
 import { fetchCampusTour } from '@/app/actions';
-import { MapPin, Search, Bot, Wand2, Loader2 } from 'lucide-react';
+import { MapPin, Search, Bot, Wand2, Loader2, School } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export default function CollegesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -61,91 +62,90 @@ export default function CollegesPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredColleges.map((college) => (
-          <Card key={college.id} className="overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col">
-            <div className="relative h-48 w-full">
-              <Image
-                src={college.image}
-                alt={college.name}
-                fill
-                className="object-cover"
-                data-ai-hint={college['data-ai-hint']}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-            </div>
-            <CardHeader>
-              <CardTitle>{college.name}</CardTitle>
-              <p className="text-sm text-muted-foreground flex items-center gap-1"><MapPin className="h-4 w-4" />{college.location}</p>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <div className="flex flex-wrap gap-2">
-                {college.programs.map((prog) => (
-                  <Badge key={prog} variant="secondary">{prog}</Badge>
-                ))}
+        {filteredColleges.length > 0 ? (
+          filteredColleges.map((college) => (
+            <Card key={college.id} className="overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col">
+              <div className="relative h-48 w-full">
+                <Image
+                  src={college.image}
+                  alt={college.name}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={college['data-ai-hint']}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
               </div>
-            </CardContent>
-            <CardFooter>
-              <Dialog onOpenChange={() => setTourScript(null)}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" className="w-full">View Details</Button>
-                </DialogTrigger>
-                <DialogContent className="sm:max-w-[600px]">
-                  <DialogHeader>
-                    <DialogTitle className="text-2xl">{college.name}</DialogTitle>
-                    <DialogDescription><MapPin className="inline h-4 w-4 mr-1"/>{college.location}</DialogDescription>
-                  </DialogHeader>
-                  <div className="grid gap-4 py-4">
-                    <div className="grid grid-cols-2 gap-2 text-sm">
-                      <p className="font-semibold">Admission / Cut-off:</p><p>{college.cutOff}</p>
-                      <p className="font-semibold">Medium of Instruction:</p><p>{college.medium}</p>
+              <CardHeader>
+                <CardTitle>{college.name}</CardTitle>
+                <p className="text-sm text-muted-foreground flex items-center gap-1"><MapPin className="h-4 w-4" />{college.location}</p>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <div className="flex flex-wrap gap-2">
+                  {college.programs.map((prog) => (
+                    <Badge key={prog} variant="secondary">{prog}</Badge>
+                  ))}
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Dialog onOpenChange={() => setTourScript(null)}>
+                  <DialogTrigger asChild>
+                    <Button variant="outline" className="w-full">View Details</Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-[600px]">
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl">{college.name}</DialogTitle>
+                      <DialogDescription><MapPin className="inline h-4 w-4 mr-1"/>{college.location}</DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 py-4">
+                      <div className="grid grid-cols-2 gap-2 text-sm">
+                        <p className="font-semibold">Admission / Cut-off:</p><p>{college.cutOff}</p>
+                        <p className="font-semibold">Medium of Instruction:</p><p>{college.medium}</p>
+                      </div>
+                       <div>
+                        <h4 className="font-semibold mb-2">Available Programs:</h4>
+                         <div className="flex flex-wrap gap-2">
+                           {college.programs.map((prog) => (
+                             <Badge key={prog} variant="outline">{prog}</Badge>
+                           ))}
+                         </div>
+                       </div>
+                       <div>
+                         <h4 className="font-semibold mb-2">Facilities:</h4>
+                         <div className="flex flex-wrap gap-2">
+                           {college.facilities.map((facility) => (
+                             <Badge key={facility} variant="outline">{facility}</Badge>
+                           ))}
+                         </div>
+                       </div>
+                       <Separator />
+                       <div className="space-y-4">
+                          {isTourLoading && (
+                              <div className="flex flex-col items-center justify-center gap-4 py-4">
+                                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                                  <p className="text-muted-foreground">Our AI guide is getting ready...</p>
+                              </div>
+                          )}
+                          {tourScript && (
+                             <div className="p-4 bg-muted/50 rounded-lg space-y-3">
+                                  <h4 className="font-semibold flex items-center gap-2"><Bot className="h-5 w-5 text-primary"/>AI Campus Tour</h4>
+                                  <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">{tourScript}</p>
+                             </div>
+                          )}
+                          {!isTourLoading && !tourScript && (
+                              <Button className="w-full" onClick={() => handleTakeTour(college.name)}>
+                                  <Wand2 className="mr-2 h-4 w-4" />
+                                  Take AI-Powered Tour
+                              </Button>
+                          )}
+                       </div>
                     </div>
-                     <div>
-                      <h4 className="font-semibold mb-2">Available Programs:</h4>
-                       <div className="flex flex-wrap gap-2">
-                         {college.programs.map((prog) => (
-                           <Badge key={prog} variant="outline">{prog}</Badge>
-                         ))}
-                       </div>
-                     </div>
-                     <div>
-                       <h4 className="font-semibold mb-2">Facilities:</h4>
-                       <div className="flex flex-wrap gap-2">
-                         {college.facilities.map((facility) => (
-                           <Badge key={facility} variant="outline">{facility}</Badge>
-                         ))}
-                       </div>
-                     </div>
-                     <Separator />
-                     <div className="space-y-4">
-                        {isTourLoading && (
-                            <div className="flex flex-col items-center justify-center gap-4 py-4">
-                                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                                <p className="text-muted-foreground">Our AI guide is getting ready...</p>
-                            </div>
-                        )}
-                        {tourScript && (
-                           <div className="p-4 bg-muted/50 rounded-lg space-y-3">
-                                <h4 className="font-semibold flex items-center gap-2"><Bot className="h-5 w-5 text-primary"/>AI Campus Tour</h4>
-                                <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">{tourScript}</p>
-                           </div>
-                        )}
-                        {!isTourLoading && !tourScript && (
-                            <Button className="w-full" onClick={() => handleTakeTour(college.name)}>
-                                <Wand2 className="mr-2 h-4 w-4" />
-                                Take AI-Powered Tour
-                            </Button>
-                        )}
-                     </div>
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </CardFooter>
-          </Card>
-        ))}
-        {filteredColleges.length === 0 && (
-            <div className="col-span-full text-center py-10">
-                <p className="text-lg text-muted-foreground">No colleges found matching your search.</p>
-            </div>
+                  </DialogContent>
+                </Dialog>
+              </CardFooter>
+            </Card>
+          ))
+        ) : (
+            <EmptyState icon={School} title="No Colleges Found" description="No colleges matched your search. Try a different college name or location." />
         )}
       </div>
     </div>

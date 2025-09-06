@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -11,7 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { mentors as allMentors } from '@/lib/data';
-import { Search, Send, CheckCircle } from 'lucide-react';
+import { Search, Send, CheckCircle, Users } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export default function MentorsPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -64,41 +64,40 @@ export default function MentorsPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {filteredMentors.map((mentor) => (
-          <Card key={mentor.id} className="flex flex-col shadow-sm hover:shadow-lg transition-shadow">
-            <CardHeader className="flex flex-row items-center gap-4">
-              <Avatar className="h-16 w-16 border-2 border-primary">
-                 <AvatarImage src={mentor.image} alt={mentor.name} data-ai-hint={mentor['data-ai-hint']} />
-                <AvatarFallback>{mentor.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <div>
-                <CardTitle className="text-xl">{mentor.name}</CardTitle>
-                <CardDescription>{mentor.title} at {mentor.company}</CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="flex-grow space-y-4">
-              <p className="text-sm text-muted-foreground">{mentor.bio}</p>
-              <div>
-                <h4 className="font-semibold text-sm mb-2">Expertise:</h4>
-                <div className="flex flex-wrap gap-2">
-                  {mentor.expertise.map((skill) => (
-                    <Badge key={skill} variant="secondary">{skill}</Badge>
-                  ))}
+        {filteredMentors.length > 0 ? (
+          filteredMentors.map((mentor) => (
+            <Card key={mentor.id} className="flex flex-col shadow-sm hover:shadow-lg transition-shadow">
+              <CardHeader className="flex flex-row items-center gap-4">
+                <Avatar className="h-16 w-16 border-2 border-primary">
+                  <AvatarImage src={mentor.image} alt={mentor.name} data-ai-hint={mentor['data-ai-hint']} />
+                  <AvatarFallback>{mentor.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <CardTitle className="text-xl">{mentor.name}</CardTitle>
+                  <CardDescription>{mentor.title} at {mentor.company}</CardDescription>
                 </div>
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button className="w-full" onClick={() => handleRequestChat(mentor)}>
-                <Send className="mr-2 h-4 w-4" />
-                Request a Chat
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-         {filteredMentors.length === 0 && (
-            <div className="col-span-full text-center py-10">
-                <p className="text-lg text-muted-foreground">No mentors found matching your search.</p>
-            </div>
+              </CardHeader>
+              <CardContent className="flex-grow space-y-4">
+                <p className="text-sm text-muted-foreground">{mentor.bio}</p>
+                <div>
+                  <h4 className="font-semibold text-sm mb-2">Expertise:</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {mentor.expertise.map((skill) => (
+                      <Badge key={skill} variant="secondary">{skill}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full" onClick={() => handleRequestChat(mentor)}>
+                  <Send className="mr-2 h-4 w-4" />
+                  Request a Chat
+                </Button>
+              </CardFooter>
+            </Card>
+          ))
+        ) : (
+            <EmptyState icon={Users} title="No Mentors Found" description="No mentors matched your search. Try searching for a different role or expertise." />
         )}
       </div>
       
