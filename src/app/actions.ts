@@ -1,6 +1,8 @@
+
 "use server";
 
-import { personalizedCourseRecommendations, PersonalizedCourseRecommendationsInput } from "@/ai/flows/personalized-course-recommendations";
+import { streamRecommendation, StreamRecommendationInput } from "@/ai/flows/stream-recommendation";
+import { careerCollegeRecommendation, CareerCollegeRecommendationInput } from "@/ai/flows/career-college-recommendation";
 import { getStudyMaterialSuggestions, StudyMaterialSuggestionsInput } from "@/ai/flows/ai-study-material-suggestions";
 import { getSkillOfTheDay, SkillOfTheDayInput } from "@/ai/flows/skill-of-the-day";
 import { getDayInTheLife, DayInTheLifeInput } from "@/ai/flows/day-in-the-life";
@@ -8,14 +10,25 @@ import { generateStudySchedule, GenerateStudyScheduleInput } from "@/ai/flows/ge
 import { generateFlashcards, GenerateFlashcardsInput } from "@/ai/flows/generate-flashcards";
 import { getCampusTour, CampusTourInput } from "@/ai/flows/campus-tour-guide";
 
-export async function getCourseRecommendations(input: PersonalizedCourseRecommendationsInput) {
-  try {
-    const result = await personalizedCourseRecommendations(input);
-    return { success: true, data: result };
-  } catch (error) {
-    console.error(error);
-    return { success: false, error: "Failed to get recommendations." };
-  }
+
+export async function getStreamRecommendations(input: StreamRecommendationInput) {
+    try {
+        const result = await streamRecommendation(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to get stream recommendations." };
+    }
+}
+
+export async function getCareerCollegeRecommendations(input: CareerCollegeRecommendationInput) {
+    try {
+        const result = await careerCollegeRecommendation(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to get career and college recommendations." };
+    }
 }
 
 export async function getStudySuggestions(input: StudyMaterialSuggestionsInput) {
