@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -7,15 +8,15 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CardContent, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
-import { Loader2, Sparkles, RefreshCw, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Loader2, Sparkles, RefreshCw } from 'lucide-react';
 import { createFlashcards } from '@/app/actions';
 import type { GenerateFlashcardsOutput } from '@/ai/flows/generate-flashcards';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 
 const formSchema = z.object({
@@ -28,12 +29,11 @@ function Flashcard({ question, answer }: { question: string; answer: string }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div className="perspective-1000 h-full w-full">
+    <div className="perspective-1000 h-full w-full cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
       <motion.div
         className="relative h-full w-full transform-style-preserve-3d"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.6 }}
-        onClick={() => setIsFlipped(!isFlipped)}
       >
         {/* Front of the card */}
         <div className="absolute backface-hidden flex h-full w-full items-center justify-center rounded-lg border bg-card p-6 text-card-foreground shadow-md">
@@ -56,6 +56,7 @@ export function FlashcardGenerator() {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
+  const { completeTask } = useCareerReadiness();
 
   const { toast } = useToast();
 
@@ -74,6 +75,7 @@ export function FlashcardGenerator() {
 
     if (response.success && response.data) {
       setResults(response.data);
+      completeTask('generateFlashcards');
     } else {
       toast({
         variant: "destructive",
@@ -130,8 +132,14 @@ export function FlashcardGenerator() {
             </div>
         )}
 
+        <AnimatePresence>
         {results && (
-            <div className="p-6 space-y-6">
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="p-6 space-y-6"
+            >
                  <div className="text-center">
                     <h3 className="text-2xl font-bold flex items-center justify-center gap-2">
                         <Sparkles className="h-6 w-6 text-primary" />
@@ -149,23 +157,24 @@ export function FlashcardGenerator() {
                         </CarouselItem>
                     ))}
                     </CarouselContent>
-                    <CarouselPrevious className="absolute left-[-10px] top-1/2 -translate-y-1/2" />
-                    <CarouselNext className="absolute right-[-10px] top-1/2 -translate-y-1/2" />
+                    <CarouselPrevious className="hidden md:flex" />
+                    <CarouselNext className="hidden md:flex" />
                 </Carousel>
                 <div className="py-2 text-center text-sm text-muted-foreground">
                     Card {current} of {count}
                 </div>
-            </div>
+            </motion.div>
         )}
+        </AnimatePresence>
 
-        <CardFooter className="flex justify-end pt-6">
+        <CardFooter className="flex justify-end pt-6 border-t">
             {results ? (
                  <Button type="button" variant="outline" onClick={resetForm}>
-                    <RefreshCw className="mr-2" /> Create New Set
+                    <RefreshCw /> Create New Set
                  </Button>
             ) : (
                 <Button type="submit" disabled={isLoading}>
-                    {isLoading ? <Loader2 className="mr-2" /> : <Sparkles className="mr-2" />}
+                    {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
                     Generate Flashcards
                 </Button>
             )}
@@ -174,20 +183,3 @@ export function FlashcardGenerator() {
     </FormProvider>
   );
 }
-
-// Add these utility classes to your global CSS for the 3D effect
-/*
-.perspective-1000 {
-  perspective: 1000px;
-}
-.transform-style-preserve-3d {
-  transform-style: preserve-3d;
-}
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.transform-rotate-y-180 {
-  transform: rotateY(180deg);
-}
-*/

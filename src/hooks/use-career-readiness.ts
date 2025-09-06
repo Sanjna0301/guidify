@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 
-type Task = 'recommendationQuiz' | 'exploreCareerPath' | 'generateSchedule';
+type Task = 'recommendationQuiz' | 'exploreCareerPath' | 'generateSchedule' | 'generateFlashcards';
 const TASKS: Record<Task, number> = {
   recommendationQuiz: 50,
   exploreCareerPath: 25,
   generateSchedule: 25,
+  generateFlashcards: 15,
 };
 
 type ReadinessState = {
