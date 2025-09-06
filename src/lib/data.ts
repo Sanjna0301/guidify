@@ -51,229 +51,73 @@ export const streams = [
 
 
 // Data for Post +2 Students (Undergraduates and beyond)
-export interface CareerPath {
-    degree: string;
-    icon: LucideIcon;
-    description: string;
-    subjects: string[];
-    topColleges: string[];
-    potentialJobs: {
-        title: string;
-        avgSalary: string;
-    }[];
-    higherEducation: string[];
-    industries: string[];
-    governmentExams?: {
-        name: string;
-        body: string;
-        eligibility: string;
-    }[];
-}
 
-export const careerPaths: CareerPath[] = [
-  {
-    degree: "Bachelor of Technology (B.Tech) - Computer Science",
-    icon: Brain,
-    description: "A comprehensive program on computing, algorithms, and software development, preparing for high-demand tech roles.",
-    subjects: ["Data Structures & Algorithms", "Operating Systems", "Database Management Systems", "Computer Networks", "Artificial Intelligence", "Software Engineering"],
-    topColleges: ["IIT Bombay", "IIT Delhi", "IIT Madras", "IIIT Hyderabad", "NIT Trichy"],
-    potentialJobs: [
-      { title: "Software Development Engineer", avgSalary: "₹8-15 LPA" },
-      { title: "Data Scientist", avgSalary: "₹10-20 LPA" },
-      { title: "Machine Learning Engineer", avgSalary: "₹9-18 LPA" },
-      { title: "Cybersecurity Analyst", avgSalary: "₹6-12 LPA" }
-    ],
-    higherEducation: ["M.Tech in Computer Science", "MS from abroad", "MBA"],
-    industries: ["Information Technology", "E-commerce", "Fintech", "Healthcare Tech", "Consulting"],
-    governmentExams: [
-        { name: "UPSC Civil Services Exam (IAS/IPS/IFS)", body: "UPSC", eligibility: "After graduation" },
-        { name: "SSC Combined Graduate Level (CGL)", body: "SSC", eligibility: "After graduation" },
-        { name: "GATE", body: "IITs/IISc", eligibility: "For M.Tech admissions and PSU jobs" },
-        { name: "ISRO/DRDO Scientist", body: "ISRO/DRDO", eligibility: "After B.Tech/M.Tech, specific criteria apply" }
-    ]
-  },
-   {
-    degree: "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
-    icon: HeartPulse,
-    description: "The foundational medical degree to become a doctor, covering anatomy, pharmacology, and clinical practice.",
-    subjects: ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Pathology", "Community Medicine", "Surgery", "Pediatrics"],
-    topColleges: ["AIIMS Delhi", "CMC Vellore", "AFMC Pune", "JIPMER Puducherry"],
-    potentialJobs: [
-      { title: "General Physician", avgSalary: "₹6-12 LPA" },
-      { title: "Specialist Doctor (e.g., Cardiologist)", avgSalary: "₹15-50+ LPA" },
-      { title: "Medical Officer (Government)", avgSalary: "₹8-15 LPA" },
-      { title: "Hospital Administrator", avgSalary: "₹10-25 LPA" }
-    ],
-    higherEducation: ["MD/MS (Doctor of Medicine/Master of Surgery)", "Diploma Courses", "Fellowships"],
-    industries: ["Hospitals (Public & Private)", "Private Practice", "Medical Research", "Pharmaceuticals", "Healthcare Management"],
-    governmentExams: [
-        { name: "UPSC Combined Medical Services (CMS)", body: "UPSC", eligibility: "Final year or after MBBS" },
-        { name: "State Public Service Commission (PSC) Medical Officer", body: "State PSCs", eligibility: "After MBBS" },
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After MBBS" }
-    ]
-  },
-  {
-    degree: "Bachelor of Commerce (B.Com Hons)",
-    icon: Calculator,
-    description: "A specialized degree in commerce, providing in-depth knowledge of accounting, finance, taxation, and corporate law.",
-    subjects: ["Financial Accounting", "Corporate Accounting", "Income Tax Law", "Business Statistics", "Macroeconomics", "Auditing and Corporate Governance"],
-    topColleges: ["Shri Ram College of Commerce (SRCC), DU", "Hindu College, DU", "Loyola College, Chennai", "St. Xavier's College, Mumbai"],
-    potentialJobs: [
-      { title: "Chartered Accountant (CA)", avgSalary: "₹7-25 LPA+" },
-      { title: "Financial Analyst", avgSalary: "₹5-12 LPA" },
-      { title: "Investment Banker", avgSalary: "₹10-30 LPA+" },
-      { title: "Tax Consultant", avgSalary: "₹6-15 LPA" }
-    ],
-    higherEducation: ["M.Com", "MBA (Finance)", "Chartered Accountancy (CA)", "CFA"],
-    industries: ["Banking & Finance", "Accounting & Auditing Firms (Big 4)", "Investment Banking", "Insurance", "Management Consulting"],
-     governmentExams: [
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "SSC Combined Graduate Level (CGL)", body: "SSC", eligibility: "After graduation" },
-        { name: "RBI Grade B Officer", body: "RBI", eligibility: "After graduation" },
-        { name: "IBPS PO / Clerk", body: "IBPS", eligibility: "After graduation" }
-    ]
-  },
-  {
-    degree: "Bachelor of Arts (B.A Hons) - Economics",
-    icon: DollarSign,
-    description: "A rigorous study of economic theories, econometrics, and policy analysis, preparing for roles in finance, policy-making, and data analysis.",
-    subjects: ["Microeconomics", "Macroeconomics", "Econometrics", "Indian Economy", "Development Economics", "Mathematical Methods for Economics"],
-    topColleges: ["St. Stephen's College, DU", "Shri Ram College of Commerce (SRCC), DU", "Loyola College, Chennai", "Christ University, Bangalore"],
-    potentialJobs: [
-      { title: "Economic Analyst", avgSalary: "₹6-14 LPA" },
-      { title: "Data Analyst", avgSalary: "₹5-12 LPA" },
-      { title: "Policy Researcher", avgSalary: "₹5-10 LPA" },
-      { title: "Management Consultant", avgSalary: "₹12-25 LPA+" }
-    ],
-    higherEducation: ["M.A. in Economics (DSE, ISI)", "MBA", "Ph.D. in Economics"],
-    industries: ["Consulting", "Finance", "Research & Think Tanks", "Government (RBI, NITI Aayog)", "Data Analytics"],
-     governmentExams: [
-        { name: "Indian Economic Service (IES)", body: "UPSC", eligibility: "After Post-graduation in Economics" },
-        { name: "RBI Grade B (DEPR)", body: "RBI", eligibility: "After Post-graduation in Economics" },
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "NITI Aayog Young Professional", body: "NITI Aayog", eligibility: "Varies, often requires Masters" }
-    ]
-  },
-   {
-    degree: "Bachelor of Laws (LLB / BA LLB)",
-    icon: Gavel,
-    description: "A professional degree that trains students in legal principles, jurisprudence, and litigation.",
-    subjects: ["Constitutional Law", "Criminal Law", "Contract Law", "Family Law", "Corporate Law", "Law of Torts", "Evidence Act"],
-    topColleges: ["National Law School of India University (NLSIU), Bangalore", "NALSAR University of Law, Hyderabad", "Faculty of Law, DU"],
-    potentialJobs: [
-      { title: "Corporate Lawyer", avgSalary: "₹7-18 LPA" },
-      { title: "Litigation Lawyer", avgSalary: "Varies widely" },
-      { title: "Judicial Officer / Judge", avgSalary: "₹10-25 LPA" },
-      { title: "Legal Advisor", avgSalary: "₹6-15 LPA" }
-    ],
-    higherEducation: ["LLM (Master of Laws)", "MBA", "Specialized Diplomas"],
-    industries: ["Law Firms", "Corporate Legal Departments", "Judiciary", "Consulting", "Intellectual Property Rights"],
-    governmentExams: [
-        { name: "Judicial Services Examination (PCS-J)", body: "State High Courts", eligibility: "After LLB" },
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "JAG Officer (Judge Advocate General)", body: "Indian Armed Forces", eligibility: "After LLB" }
-    ]
-  },
-  {
-    degree: "Bachelor of Business Administration (BBA)",
-    icon: Building,
-    description: "A professional degree focused on business management fundamentals, ideal for aspiring entrepreneurs and corporate leaders.",
-    subjects: ["Principles of Management", "Financial Accounting", "Marketing Management", "Human Resource Management", "Business Law", "Operations Management"],
-    topColleges: ["Shaheed Sukhdev College of Business Studies, DU", "NMIMS, Mumbai", "Christ University, Bangalore", "IIM Indore (Integrated Program)"],
-    potentialJobs: [
-      { title: "Business Development Manager", avgSalary: "₹5-12 LPA" },
-      { title: "Marketing Manager", avgSalary: "₹6-15 LPA" },
-      { title: "Operations Manager", avgSalary: "₹7-16 LPA" },
-      { title: "HR Business Partner", avgSalary: "₹6-14 LPA" }
-    ],
-    higherEducation: ["Master of Business Administration (MBA)", "Post Graduate Diploma in Management (PGDM)"],
-    industries: ["General Management", "Marketing & Sales", "FMCG", "Retail", "Startups"],
-     governmentExams: [
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "SSC CGL", body: "SSC", eligibility: "After graduation" },
-        { name: "Bank PO", body: "IBPS/SBI", eligibility: "After graduation" }
-    ]
-  },
-    {
-    degree: "Bachelor of Design (B.Des)",
-    icon: Paintbrush,
-    description: "A creative degree focused on various design disciplines like graphic, product, fashion, and user experience (UX) design.",
-    subjects: ["Design Fundamentals", "Visual Communication", "Ergonomics", "Design Thinking", "Material Studies", "User Interface Design"],
-    topColleges: ["National Institute of Design (NID)", "Industrial Design Centre (IDC), IIT Bombay", "NIFT"],
-    potentialJobs: [
-      { title: "UX/UI Designer", avgSalary: "₹6-18 LPA" },
-      { title: "Graphic Designer", avgSalary: "₹4-10 LPA" },
-      { title: "Product Designer", avgSalary: "₹7-20 LPA" },
-      { title: "Fashion Designer", avgSalary: "Varies widely" }
-    ],
-    higherEducation: ["M.Des (Master of Design)", "Specialized courses in UX/UI"],
-    industries: ["Information Technology", "E-commerce", "Advertising", "Fashion & Apparel", "Product Manufacturing"],
-    governmentExams: [
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "CEED", body: "IIT Bombay", eligibility: "For M.Des admissions" }
-    ]
-  },
-  {
-    degree: "Bachelor of Science (B.Sc) - Physics",
-    icon: FlaskConical,
-    description: "Focuses on the fundamental principles of physics, from classical mechanics to quantum theory, for research and technical careers.",
-    subjects: ["Classical Mechanics", "Electromagnetism", "Quantum Mechanics", "Thermodynamics", "Solid State Physics", "Nuclear Physics"],
-    topColleges: ["St. Stephen's College, DU", "Hindu College, DU", "Loyola College, Chennai", "IISc Bangalore"],
-     potentialJobs: [
-      { title: "Research Scientist", avgSalary: "₹6-15 LPA" },
-      { title: "Data Scientist", avgSalary: "₹8-18 LPA" },
-      { title: "Technical Officer (e.g., ISRO, DRDO)", avgSalary: "₹7-12 LPA" },
-      { title: "Physics Teacher/Professor", avgSalary: "₹5-12 LPA+" }
-    ],
-    higherEducation: ["M.Sc. in Physics", "Ph.D. in Physics", "M.Tech in related fields", "MCA"],
-    industries: ["Research & Development (R&D)", "Education", "Government Scientific Organizations", "Data Science", "Energy Sector"],
-     governmentExams: [
-        { name: "BARC Scientist", body: "BARC", eligibility: "After M.Sc. Physics" },
-        { name: "UPSC Geoscientist Exam", body: "UPSC", eligibility: "After M.Sc. Physics" },
-        { name: "ISRO/DRDO Scientist", body: "ISRO/DRDO", eligibility: "After M.Sc. Physics" }
-    ]
-  },
-  {
-    degree: "Bachelor of Arts (B.A) - Journalism & Mass Comm",
-    icon: BookCopy,
-    description: "Prepares students for careers in media, covering print, broadcast, and digital journalism, advertising, and public relations.",
-    subjects: ["Reporting and Editing", "Media Laws and Ethics", "Advertising and Public Relations", "Digital Media Production", "Communication Theories"],
-    topColleges: ["Delhi College of Arts and Commerce, DU", "Symbiosis Institute of Media & Communication, Pune", "Christ University, Bangalore"],
-    potentialJobs: [
-      { title: "Journalist / Reporter", avgSalary: "₹3-8 LPA" },
-      { title: "Content Strategist", avgSalary: "₹5-12 LPA" },
-      { title: "Public Relations Executive", avgSalary: "₹4-10 LPA" },
-      { title: "Social Media Manager", avgSalary: "₹4-9 LPA" }
-    ],
-    higherEducation: ["M.A. in Journalism & Mass Communication", "PG Diploma in Advertising/PR"],
-    industries: ["Media & News Houses", "Advertising Agencies", "Public Relations Firms", "Corporate Communications", "Digital Marketing"],
-     governmentExams: [
-        { name: "IIMC PG Diploma Entrance", body: "IIMC", eligibility: "For post-graduate courses" },
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" }
-    ]
-  },
-    {
-    degree: "Bachelor of Hotel Management (BHM)",
-    icon: Hotel,
-    description: "A professional degree focusing on the hospitality industry, including hotel operations, food production, and event management.",
-    subjects: ["Food Production", "Front Office Operations", "Housekeeping", "Food & Beverage Service", "Hotel Accountancy", "Event Management"],
-    topColleges: ["IHM Pusa (Delhi)", "IHM Mumbai", "WGSHA Manipal"],
-    potentialJobs: [
-      { title: "Hotel Manager", avgSalary: "₹5-15 LPA" },
-      { title: "Event Manager", avgSalary: "₹4-10 LPA" },
-      { title: "Chef", avgSalary: "Varies widely" },
-      { title: "Airline Cabin Crew", avgSalary: "₹5-12 LPA" }
-    ],
-    higherEducation: ["M.Sc. in Hotel Management", "MBA in Hospitality Management"],
-    industries: ["Hotels & Resorts", "Aviation", "Cruise Lines", "Event Management", "Quick Service Restaurants (QSRs)"],
-    governmentExams: [
-        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
-        { name: "FCI Manager", body: "FCI", eligibility: "After graduation" },
-        { name: "State Tourism Department Roles", body: "State PSCs", eligibility: "After graduation" }
-    ]
-  }
-];
-
+export const post12thPaths = {
+    science: {
+        courses: [
+            { name: "BE/B.Tech", link: "https://www.shiksha.com/engineering/be-btech-chp" },
+            { name: "Bachelor of Architecture (B.Arch)", link: "https://www.shiksha.com/architecture-planning/b-arch-chp" },
+            { name: "BSc (Science)", link: "https://www.shiksha.com/science/bsc-chp" },
+            { name: "BCA (IT & Software)", link: "https://www.shiksha.com/it-software/bca-chp" },
+            { name: "BSc (IT & Software)", link: "https://www.shiksha.com/it-software/bsc-it-chp" },
+            { name: "MBBS", link: "https://www.shiksha.com/medicine-health-sciences/mbbs-chp" },
+            { name: "BSc (Non-Math subjects)", link: "https://www.shiksha.com/science/bsc-chp" },
+            { name: "BSc Post Basic Nursing", link: "https://www.shiksha.com/nursing/post-basic-b-sc-nursing-chp" },
+            { name: "Bachelor of Pharmacy (B.Pharma)", link: "https://www.shiksha.com/medicine-health-sciences/b-pharma-chp" }
+        ],
+        exams: [
+            { name: "JEE Main & Advanced", description: "For Engineering (IITs, NITs)", link: "https://jeemain.nta.nic.in/" },
+            { name: "NEET UG & PG", description: "For Medical and Dental", link: "https://neet.nta.nic.in/" },
+            { name: "AIIMS MBBS", description: "For admission to AIIMS", link: "https://www.aiimsexams.ac.in/" },
+            { name: "NEST", description: "For Science Education & Research", link: "https://www.nestexam.in/" },
+            { name: "IIT JAM", description: "For M.Sc. in IITs", link: "https://jam.iitm.ac.in/" },
+            { name: "JEST", description: "For Ph.D in Physics, CompSci", link: "https://www.jest.org.in/" },
+        ]
+    },
+    commerce: {
+        courses: [
+            { name: "BCom (Hons)", link: "https://www.shiksha.com/accounting-commerce/b-com-hons-chp" },
+            { name: "BCom (General)", link: "https://www.shiksha.com/accounting-commerce/b-com-chp" },
+            { name: "BCom in Accounting and Commerce", link: "https://www.shiksha.com/accounting-commerce/b-com-in-accounting-and-commerce-chp" },
+            { name: "BBA LLB", link: "https://www.shiksha.com/law/bba-llb-hons-chp" },
+            { name: "BBA/BMS", link: "https://www.shiksha.com/bba/bms-chp" },
+            { name: "BCA (IT and Software)", link: "https://www.shiksha.com/it-software/bca-chp" },
+            { name: "Chartered Accountancy (CA)", link: "https://www.shiksha.com/accounting-commerce/ca-chp" },
+            { name: "Company Secretary (CS)", link: "https://www
+.shiksha.com/accounting-commerce/company-secretary-chp" }
+        ],
+        exams: [
+            { name: "ICAI", description: "For Chartered Accountancy", link: "https://www.icai.org/" },
+            { name: "ICSI", description: "For Company Secretary", link: "https://www.icsi.edu/" },
+            { name: "ICWAI (ICMAI)", description: "For Cost and Management Accountancy", link: "https://icmai.in/icmai/" },
+        ]
+    },
+    arts: {
+        courses: [
+            { name: "BA in Humanities & Social Sciences", link: "https://www.shiksha.com/humanities-social-sciences/ba-chp" },
+            { name: "BA in Arts (Fine/Visual/Performing)", link: "https://www.shiksha.com/arts-fine-visual-performing/ba-chp" },
+            { name: "Bachelor of Fine Arts (BFA)", link: "https://www.shiksha.com/arts-fine-visual-performing/bfa-chp" },
+            { name: "BDes in Animation", link: "https://www.shiksha.com/animation/b-des-in-animation-chp" },
+            { name: "BA LLB", link: "https://www.shiksha.com/law/ba-llb-hons-chp" },
+            { name: "BDes in Design", link: "https://www.shiksha.com/design/b-des-chp" },
+            { name: "BSc in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bsc-in-hospitality-travel-chp" },
+            { name: "BSc in Design", link: "https://www.shiksha.com/design/bsc-in-design-chp" },
+            { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://www.shiksha.com/mass-communication-media/bjmc-chp" },
+            { name: "BHM in Hospitality & Travel", link: "https://wwws.shiksha.com/hospitality-travel/bhm-chp" },
+            { name: "Bachelor of Journalism (BJ)", link: "https://www.shiksha.com/mass-communication-media/bachelor-of-journalism-bj-chp" },
+            { name: "Bachelor of Mass Media (BMM)", link: "https://www.shiksha.com/mass-communication-media/bmm-chp" },
+            { name: "BA in Animation", link: "https://www.shiksha.com/animation/ba-in-animation-chp" },
+            { name: "Diploma in Education (DEd)", link: "https://www.shiksha.com/teaching-education/d-ed-chp" },
+        ],
+        exams: [
+            { name: "CLAT, AILET, LSAT", description: "For Law Admissions", link: "https://consortiumofnlus.ac.in/" },
+            { name: "NID/NIFT Entrance", description: "For Design Admissions", link: "https://admissions.nid.edu/" },
+            { name: "NCHMCT JEE", description: "For Hospitality Admissions", link: "https://nchmjee.nta.nic.in/" },
+            { name: "IIMC Entrance Exam", description: "For Mass Communication PG Courses", link: "https://iimc.nic.in/" },
+            { name: "JNUEE, DUET, PUBDET", description: "For various Humanities courses", link: "https://cuet.samarth.ac.in/" },
+        ]
+    }
+};
 
 
 export const colleges = [
