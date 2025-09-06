@@ -6,6 +6,7 @@ import { getSkillOfTheDay, SkillOfTheDayInput } from "@/ai/flows/skill-of-the-da
 import { getDayInTheLife, DayInTheLifeInput } from "@/ai/flows/day-in-the-life";
 import { generateStudySchedule, GenerateStudyScheduleInput } from "@/ai/flows/generate-study-schedule";
 import { generateFlashcards, GenerateFlashcardsInput } from "@/ai/flows/generate-flashcards";
+import { getCampusTour, CampusTourInput } from "@/ai/flows/campus-tour-guide";
 
 export async function getCourseRecommendations(input: PersonalizedCourseRecommendationsInput) {
   try {
@@ -65,4 +66,14 @@ export async function createFlashcards(input: GenerateFlashcardsInput) {
         console.error(error);
         return { success: false, error: "Failed to generate flashcards." };
     }
+}
+
+export async function fetchCampusTour(input: CampusTourInput) {
+  try {
+    const result = await getCampusTour(input);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: "Failed to get the tour." };
+  }
 }

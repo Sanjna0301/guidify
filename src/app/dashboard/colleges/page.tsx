@@ -6,17 +6,41 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { colleges as allColleges } from '@/lib/data';
-import { MapPin, Search } from 'lucide-react';
+import { fetchCampusTour } from '@/app/actions';
+import { MapPin, Search, Bot, Wand2, Loader2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CollegesPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [isTourLoading, setIsTourLoading] = useState(false);
+  const [tourScript, setTourScript] = useState<string | null>(null);
+  const { toast } = useToast();
+
 
   const filteredColleges = allColleges.filter(college =>
     college.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     college.location.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  
+  const handleTakeTour = async (collegeName: string) => {
+    setIsTourLoading(true);
+    setTourScript(null);
+    const response = await fetchCampusTour({ collegeName });
+    setIsTourLoading(false);
+
+    if (response.success && response.data) {
+      setTourScript(response.data.tourScript);
+    } else {
+       toast({
+        variant: "destructive",
+        title: "An error occurred",
+        description: response.error || "Could not fetch the tour. Please try again.",
+      });
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -61,7 +85,7 @@ export default function CollegesPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Dialog>
+              <Dialog onOpenChange={() => setTourScript(null)}>
                 <DialogTrigger asChild>
                   <Button variant="outline" className="w-full">View Details</Button>
                 </DialogTrigger>
@@ -90,6 +114,27 @@ export default function CollegesPage() {
                            <Badge key={facility} variant="outline">{facility}</Badge>
                          ))}
                        </div>
+                     </div>
+                     <Separator />
+                     <div className="space-y-4">
+                        {isTourLoading && (
+                            <div className="flex flex-col items-center justify-center gap-4 py-4">
+                                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                                <p className="text-muted-foreground">Our AI guide is getting ready...</p>
+                            </div>
+                        )}
+                        {tourScript && (
+                           <div className="p-4 bg-muted/50 rounded-lg space-y-3">
+                                <h4 className="font-semibold flex items-center gap-2"><Bot className="h-5 w-5 text-primary"/>AI Campus Tour</h4>
+                                <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">{tourScript}</p>
+                           </div>
+                        )}
+                        {!isTourLoading && !tourScript && (
+                            <Button className="w-full" onClick={() => handleTakeTour(college.name)}>
+                                <Wand2 className="mr-2 h-4 w-4" />
+                                Take AI-Powered Tour
+                            </Button>
+                        )}
                      </div>
                   </div>
                 </DialogContent>
