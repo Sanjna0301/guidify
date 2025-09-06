@@ -1,4 +1,4 @@
-import { GraduationCap, Briefcase, Building, FileText, FlaskConical, Landmark, DollarSign, Brain, Palette, Calculator, BookOpen, Microscope, BookCopy } from "lucide-react";
+import { GraduationCap, Briefcase, Building, FileText, FlaskConical, Landmark, DollarSign, Brain, Palette, Calculator, BookOpen, Microscope, BookCopy, HeartPulse, Gavel, Paintbrush, Hotel } from "lucide-react";
 import type { LucideIcon } from 'lucide-react';
 
 
@@ -63,6 +63,11 @@ export interface CareerPath {
     }[];
     higherEducation: string[];
     industries: string[];
+    governmentExams?: {
+        name: string;
+        body: string;
+        eligibility: string;
+    }[];
 }
 
 export const careerPaths: CareerPath[] = [
@@ -79,7 +84,33 @@ export const careerPaths: CareerPath[] = [
       { title: "Cybersecurity Analyst", avgSalary: "₹6-12 LPA" }
     ],
     higherEducation: ["M.Tech in Computer Science", "MS from abroad", "MBA"],
-    industries: ["Information Technology", "E-commerce", "Fintech", "Healthcare Tech", "Consulting"]
+    industries: ["Information Technology", "E-commerce", "Fintech", "Healthcare Tech", "Consulting"],
+    governmentExams: [
+        { name: "UPSC Civil Services Exam (IAS/IPS/IFS)", body: "UPSC", eligibility: "After graduation" },
+        { name: "SSC Combined Graduate Level (CGL)", body: "SSC", eligibility: "After graduation" },
+        { name: "GATE", body: "IITs/IISc", eligibility: "For M.Tech admissions and PSU jobs" },
+        { name: "ISRO/DRDO Scientist", body: "ISRO/DRDO", eligibility: "After B.Tech/M.Tech, specific criteria apply" }
+    ]
+  },
+   {
+    degree: "Bachelor of Medicine, Bachelor of Surgery (MBBS)",
+    icon: HeartPulse,
+    description: "The foundational medical degree to become a doctor, covering anatomy, pharmacology, and clinical practice.",
+    subjects: ["Anatomy", "Physiology", "Biochemistry", "Pharmacology", "Pathology", "Community Medicine", "Surgery", "Pediatrics"],
+    topColleges: ["AIIMS Delhi", "CMC Vellore", "AFMC Pune", "JIPMER Puducherry"],
+    potentialJobs: [
+      { title: "General Physician", avgSalary: "₹6-12 LPA" },
+      { title: "Specialist Doctor (e.g., Cardiologist)", avgSalary: "₹15-50+ LPA" },
+      { title: "Medical Officer (Government)", avgSalary: "₹8-15 LPA" },
+      { title: "Hospital Administrator", avgSalary: "₹10-25 LPA" }
+    ],
+    higherEducation: ["MD/MS (Doctor of Medicine/Master of Surgery)", "Diploma Courses", "Fellowships"],
+    industries: ["Hospitals (Public & Private)", "Private Practice", "Medical Research", "Pharmaceuticals", "Healthcare Management"],
+    governmentExams: [
+        { name: "UPSC Combined Medical Services (CMS)", body: "UPSC", eligibility: "Final year or after MBBS" },
+        { name: "State Public Service Commission (PSC) Medical Officer", body: "State PSCs", eligibility: "After MBBS" },
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After MBBS" }
+    ]
   },
   {
     degree: "Bachelor of Commerce (B.Com Hons)",
@@ -94,7 +125,13 @@ export const careerPaths: CareerPath[] = [
       { title: "Tax Consultant", avgSalary: "₹6-15 LPA" }
     ],
     higherEducation: ["M.Com", "MBA (Finance)", "Chartered Accountancy (CA)", "CFA"],
-    industries: ["Banking & Finance", "Accounting & Auditing Firms (Big 4)", "Investment Banking", "Insurance", "Management Consulting"]
+    industries: ["Banking & Finance", "Accounting & Auditing Firms (Big 4)", "Investment Banking", "Insurance", "Management Consulting"],
+     governmentExams: [
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "SSC Combined Graduate Level (CGL)", body: "SSC", eligibility: "After graduation" },
+        { name: "RBI Grade B Officer", body: "RBI", eligibility: "After graduation" },
+        { name: "IBPS PO / Clerk", body: "IBPS", eligibility: "After graduation" }
+    ]
   },
   {
     degree: "Bachelor of Arts (B.A Hons) - Economics",
@@ -109,7 +146,33 @@ export const careerPaths: CareerPath[] = [
       { title: "Management Consultant", avgSalary: "₹12-25 LPA+" }
     ],
     higherEducation: ["M.A. in Economics (DSE, ISI)", "MBA", "Ph.D. in Economics"],
-    industries: ["Consulting", "Finance", "Research & Think Tanks", "Government (RBI, NITI Aayog)", "Data Analytics"]
+    industries: ["Consulting", "Finance", "Research & Think Tanks", "Government (RBI, NITI Aayog)", "Data Analytics"],
+     governmentExams: [
+        { name: "Indian Economic Service (IES)", body: "UPSC", eligibility: "After Post-graduation in Economics" },
+        { name: "RBI Grade B (DEPR)", body: "RBI", eligibility: "After Post-graduation in Economics" },
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "NITI Aayog Young Professional", body: "NITI Aayog", eligibility: "Varies, often requires Masters" }
+    ]
+  },
+   {
+    degree: "Bachelor of Laws (LLB / BA LLB)",
+    icon: Gavel,
+    description: "A professional degree that trains students in legal principles, jurisprudence, and litigation.",
+    subjects: ["Constitutional Law", "Criminal Law", "Contract Law", "Family Law", "Corporate Law", "Law of Torts", "Evidence Act"],
+    topColleges: ["National Law School of India University (NLSIU), Bangalore", "NALSAR University of Law, Hyderabad", "Faculty of Law, DU"],
+    potentialJobs: [
+      { title: "Corporate Lawyer", avgSalary: "₹7-18 LPA" },
+      { title: "Litigation Lawyer", avgSalary: "Varies widely" },
+      { title: "Judicial Officer / Judge", avgSalary: "₹10-25 LPA" },
+      { title: "Legal Advisor", avgSalary: "₹6-15 LPA" }
+    ],
+    higherEducation: ["LLM (Master of Laws)", "MBA", "Specialized Diplomas"],
+    industries: ["Law Firms", "Corporate Legal Departments", "Judiciary", "Consulting", "Intellectual Property Rights"],
+    governmentExams: [
+        { name: "Judicial Services Examination (PCS-J)", body: "State High Courts", eligibility: "After LLB" },
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "JAG Officer (Judge Advocate General)", body: "Indian Armed Forces", eligibility: "After LLB" }
+    ]
   },
   {
     degree: "Bachelor of Business Administration (BBA)",
@@ -124,7 +187,31 @@ export const careerPaths: CareerPath[] = [
       { title: "HR Business Partner", avgSalary: "₹6-14 LPA" }
     ],
     higherEducation: ["Master of Business Administration (MBA)", "Post Graduate Diploma in Management (PGDM)"],
-    industries: ["General Management", "Marketing & Sales", "FMCG", "Retail", "Startups"]
+    industries: ["General Management", "Marketing & Sales", "FMCG", "Retail", "Startups"],
+     governmentExams: [
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "SSC CGL", body: "SSC", eligibility: "After graduation" },
+        { name: "Bank PO", body: "IBPS/SBI", eligibility: "After graduation" }
+    ]
+  },
+    {
+    degree: "Bachelor of Design (B.Des)",
+    icon: Paintbrush,
+    description: "A creative degree focused on various design disciplines like graphic, product, fashion, and user experience (UX) design.",
+    subjects: ["Design Fundamentals", "Visual Communication", "Ergonomics", "Design Thinking", "Material Studies", "User Interface Design"],
+    topColleges: ["National Institute of Design (NID)", "Industrial Design Centre (IDC), IIT Bombay", "NIFT"],
+    potentialJobs: [
+      { title: "UX/UI Designer", avgSalary: "₹6-18 LPA" },
+      { title: "Graphic Designer", avgSalary: "₹4-10 LPA" },
+      { title: "Product Designer", avgSalary: "₹7-20 LPA" },
+      { title: "Fashion Designer", avgSalary: "Varies widely" }
+    ],
+    higherEducation: ["M.Des (Master of Design)", "Specialized courses in UX/UI"],
+    industries: ["Information Technology", "E-commerce", "Advertising", "Fashion & Apparel", "Product Manufacturing"],
+    governmentExams: [
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "CEED", body: "IIT Bombay", eligibility: "For M.Des admissions" }
+    ]
   },
   {
     degree: "Bachelor of Science (B.Sc) - Physics",
@@ -139,7 +226,12 @@ export const careerPaths: CareerPath[] = [
       { title: "Physics Teacher/Professor", avgSalary: "₹5-12 LPA+" }
     ],
     higherEducation: ["M.Sc. in Physics", "Ph.D. in Physics", "M.Tech in related fields", "MCA"],
-    industries: ["Research & Development (R&D)", "Education", "Government Scientific Organizations", "Data Science", "Energy Sector"]
+    industries: ["Research & Development (R&D)", "Education", "Government Scientific Organizations", "Data Science", "Energy Sector"],
+     governmentExams: [
+        { name: "BARC Scientist", body: "BARC", eligibility: "After M.Sc. Physics" },
+        { name: "UPSC Geoscientist Exam", body: "UPSC", eligibility: "After M.Sc. Physics" },
+        { name: "ISRO/DRDO Scientist", body: "ISRO/DRDO", eligibility: "After M.Sc. Physics" }
+    ]
   },
   {
     degree: "Bachelor of Arts (B.A) - Journalism & Mass Comm",
@@ -154,7 +246,31 @@ export const careerPaths: CareerPath[] = [
       { title: "Social Media Manager", avgSalary: "₹4-9 LPA" }
     ],
     higherEducation: ["M.A. in Journalism & Mass Communication", "PG Diploma in Advertising/PR"],
-    industries: ["Media & News Houses", "Advertising Agencies", "Public Relations Firms", "Corporate Communications", "Digital Marketing"]
+    industries: ["Media & News Houses", "Advertising Agencies", "Public Relations Firms", "Corporate Communications", "Digital Marketing"],
+     governmentExams: [
+        { name: "IIMC PG Diploma Entrance", body: "IIMC", eligibility: "For post-graduate courses" },
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" }
+    ]
+  },
+    {
+    degree: "Bachelor of Hotel Management (BHM)",
+    icon: Hotel,
+    description: "A professional degree focusing on the hospitality industry, including hotel operations, food production, and event management.",
+    subjects: ["Food Production", "Front Office Operations", "Housekeeping", "Food & Beverage Service", "Hotel Accountancy", "Event Management"],
+    topColleges: ["IHM Pusa (Delhi)", "IHM Mumbai", "WGSHA Manipal"],
+    potentialJobs: [
+      { title: "Hotel Manager", avgSalary: "₹5-15 LPA" },
+      { title: "Event Manager", avgSalary: "₹4-10 LPA" },
+      { title: "Chef", avgSalary: "Varies widely" },
+      { title: "Airline Cabin Crew", avgSalary: "₹5-12 LPA" }
+    ],
+    higherEducation: ["M.Sc. in Hotel Management", "MBA in Hospitality Management"],
+    industries: ["Hotels & Resorts", "Aviation", "Cruise Lines", "Event Management", "Quick Service Restaurants (QSRs)"],
+    governmentExams: [
+        { name: "UPSC Civil Services Exam", body: "UPSC", eligibility: "After graduation" },
+        { name: "FCI Manager", body: "FCI", eligibility: "After graduation" },
+        { name: "State Tourism Department Roles", body: "State PSCs", eligibility: "After graduation" }
+    ]
   }
 ];
 

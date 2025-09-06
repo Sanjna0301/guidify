@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { streams, careerPaths, type CareerPath } from "@/lib/data";
 import { fetchDayInTheLife } from '@/app/actions';
-import { Briefcase, Building, University, Sparkles, Loader2, BookOpen, Trophy, School, DollarSign } from "lucide-react";
+import { Briefcase, Building, University, Sparkles, Loader2, BookOpen, Trophy, School, DollarSign, Goal } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
 
 function DayInTheLifeDialog({ jobTitle, degree, children }: { jobTitle: string, degree: string, children: React.ReactNode }) {
@@ -130,13 +130,29 @@ function CourseDeepDiveDialog({ path, children }: { path: CareerPath, children: 
                         </div>
                     </div>
                     <Separator />
-                    {/* Industries */}
+                     {/* Industries */}
                     <div>
                         <h4 className="font-semibold mb-2 text-lg flex items-center gap-2"><Building className="h-5 w-5 text-accent"/>Industries</h4>
                         <div className="flex flex-wrap gap-2">
                             {path.industries.map((item) => <Badge key={item} variant="outline">{item}</Badge>)}
                         </div>
                     </div>
+                    {path.governmentExams && path.governmentExams.length > 0 && (
+                        <>
+                            <Separator />
+                            <div>
+                                <h4 className="font-semibold mb-2 text-lg flex items-center gap-2"><Goal className="h-5 w-5 text-accent"/>Government Exams</h4>
+                                <div className="space-y-2">
+                                {path.governmentExams.map((exam) => (
+                                    <div key={exam.name} className="text-sm p-2 bg-muted/50 rounded-md">
+                                        <p className="font-semibold">{exam.name} <span className="text-xs font-normal text-muted-foreground">({exam.body})</span></p>
+                                        <p className="text-xs text-foreground/80">{exam.eligibility}</p>
+                                    </div>
+                                ))}
+                                </div>
+                            </div>
+                        </>
+                    )}
                 </div>
             </DialogContent>
         </Dialog>
