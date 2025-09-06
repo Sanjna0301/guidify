@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -5,12 +6,13 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Loader2, Sparkles, ExternalLink } from 'lucide-react';
+import { Loader2, Sparkles, ExternalLink, RefreshCw } from 'lucide-react';
 import { getStudySuggestions } from '@/app/actions';
 import type { StudyMaterialSuggestionsOutput } from '@/ai/flows/ai-study-material-suggestions';
 import { useToast } from '@/hooks/use-toast';
@@ -132,37 +134,45 @@ export function SuggestionForm() {
                         Suggested Study Materials
                     </h3>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
+                <motion.div 
+                    className="grid gap-4 md:grid-cols-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1, transition: { staggerChildren: 0.1 } }}
+                >
                     {results.suggestedMaterials.map((material, index) => (
-                        <Card key={index} className="shadow-sm">
-                            <CardHeader>
-                                <CardTitle className="text-lg flex justify-between items-start">
-                                    {material.title}
-                                    {material.url && (
-                                        <Button variant="ghost" size="icon" asChild>
-                                            <Link href={material.url} target="_blank">
-                                                <ExternalLink className="h-4 w-4 text-muted-foreground" />
-                                            </Link>
-                                        </Button>
-                                    )}
-                                </CardTitle>
-                                <CardDescription className="capitalize font-medium text-primary">{material.type}</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-sm text-muted-foreground">{material.description}</p>
-                            </CardContent>
-                        </Card>
+                        <motion.div key={index} variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
+                            <Card className="shadow-sm h-full hover:shadow-md transition-shadow">
+                                <CardHeader>
+                                    <CardTitle className="text-lg flex justify-between items-start">
+                                        {material.title}
+                                        {material.url && (
+                                            <Button variant="ghost" size="icon" asChild>
+                                                <Link href={material.url} target="_blank">
+                                                    <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                                                </Link>
+                                            </Button>
+                                        )}
+                                    </CardTitle>
+                                    <CardDescription className="capitalize font-medium text-primary">{material.type}</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-sm text-muted-foreground">{material.description}</p>
+                                </CardContent>
+                            </Card>
+                        </motion.div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         )}
 
         <CardFooter className="flex justify-end pt-6">
             {results ? (
-                 <Button type="button" onClick={resetForm}>Search Again</Button>
+                 <Button type="button" variant="outline" onClick={resetForm}>
+                    <RefreshCw /> Search Again
+                 </Button>
             ) : (
                 <Button type="submit" disabled={isLoading}>
-                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
                     Get Suggestions
                 </Button>
             )}

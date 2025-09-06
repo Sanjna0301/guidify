@@ -1,16 +1,18 @@
+
 'use client';
 
 import { useState } from 'react';
 import { useForm, FormProvider, useFormContext } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Loader2, Sparkles, BookCheck } from 'lucide-react';
+import { Loader2, Sparkles, BookCheck, ArrowLeft, ArrowRight } from 'lucide-react';
 import { getCourseRecommendations } from '@/app/actions';
 import type { PersonalizedCourseRecommendationsOutput } from '@/ai/flows/personalized-course-recommendations';
 import { useToast } from '@/hooks/use-toast';
@@ -104,29 +106,36 @@ export function QuizForm() {
   if (results) {
     return (
       <CardContent className="p-6">
-        <div className="text-center mb-6">
-            <h3 className="text-2xl font-bold flex items-center justify-center gap-2">
-                <Sparkles className="h-6 w-6 text-primary" />
-                Your Personalized Recommendations
-            </h3>
-        </div>
-        <div className="space-y-6">
-          <div>
-            <h4 className="font-semibold text-lg mb-2 flex items-center gap-2"><BookCheck className="text-accent"/>Recommended Courses</h4>
-            <ul className="list-disc list-inside space-y-1 text-foreground/90 pl-2">
-              {results.recommendedCourses.map((course, index) => (
-                <li key={index}>{course}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-2">Reasoning</h4>
-            <p className="text-foreground/90 whitespace-pre-wrap">{results.reasoning}</p>
-          </div>
-        </div>
-        <div className="text-center mt-8">
-            <Button onClick={resetForm}>Take the Quiz Again</Button>
-        </div>
+        <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="space-y-6"
+        >
+            <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold flex items-center justify-center gap-2">
+                    <Sparkles className="h-6 w-6 text-primary" />
+                    Your Personalized Recommendations
+                </h3>
+            </div>
+            <div className="space-y-6">
+              <div>
+                <h4 className="font-semibold text-lg mb-2 flex items-center gap-2"><BookCheck className="text-accent"/>Recommended Courses</h4>
+                <ul className="list-disc list-inside space-y-1 text-foreground/90 pl-2">
+                  {results.recommendedCourses.map((course, index) => (
+                    <li key={index}>{course}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-lg mb-2">Reasoning</h4>
+                <p className="text-foreground/90 whitespace-pre-wrap">{results.reasoning}</p>
+              </div>
+            </div>
+            <div className="text-center mt-8">
+                <Button onClick={resetForm} variant="outline">Take the Quiz Again</Button>
+            </div>
+        </motion.div>
       </CardContent>
     );
   }
@@ -136,9 +145,11 @@ export function QuizForm() {
       <form>
         <CardContent className="p-6 space-y-6">
           <div className="relative h-2 w-full bg-muted rounded-full overflow-hidden">
-            <div
-              className="absolute top-0 left-0 h-full bg-primary transition-all duration-300"
-              style={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
+            <motion.div
+              className="absolute top-0 left-0 h-full bg-primary"
+              initial={{ width: `${(currentStep / steps.length) * 100}%` }}
+              animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
+              transition={{ ease: "easeInOut", duration: 0.5 }}
             />
           </div>
           <h3 className="text-xl font-semibold text-center">{steps[currentStep].title}</h3>
@@ -208,11 +219,18 @@ export function QuizForm() {
         </CardContent>
         <CardFooter className="flex justify-between">
           <Button type="button" variant="outline" onClick={handlePrev} disabled={currentStep === 0}>
-            Back
+            <ArrowLeft/> Back
           </Button>
-          <Button type="button" onClick={handleNext}>
-            {currentStep === steps.length - 1 ? 'Get Recommendations' : 'Next'}
-          </Button>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button type="button" onClick={handleNext} disabled={isLoading}>
+                {isLoading && currentStep === steps.length -1 ? (
+                    <Loader2 className="animate-spin" />
+                ) : (
+                    currentStep === steps.length - 1 ? 'Get Recommendations' : 'Next'
+                )}
+                {currentStep !== steps.length - 1 && <ArrowRight />}
+            </Button>
+          </motion.div>
         </CardFooter>
       </form>
     </FormProvider>
