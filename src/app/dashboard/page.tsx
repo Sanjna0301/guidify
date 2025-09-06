@@ -40,20 +40,22 @@ export default function DashboardPage() {
           <Card key={feature.title} className="flex flex-col justify-between shadow-sm hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="flex items-start justify-between">
-                <CardTitle className="text-xl">{feature.title}</CardTitle>
+                <div>
+                    <CardTitle className="text-xl">{feature.title}</CardTitle>
+                    <CardDescription>{feature.description}</CardDescription>
+                </div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <feature.icon className="h-6 w-6" />
                 </div>
               </div>
-              <CardDescription>{feature.description}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Link href={feature.href} passHref legacyBehavior>
-                <Button className="w-full">
+              <Button asChild className="w-full">
+                <Link href={feature.href}>
                   {feature.cta}
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         ))}
@@ -73,12 +75,12 @@ export default function DashboardPage() {
         </CardHeader>
         <CardContent>
            <p className="text-sm text-muted-foreground mb-4">You have 3 upcoming deadlines this month. View your personalized timeline to stay on track.</p>
-            <Link href="/dashboard/timeline" passHref legacyBehavior>
-                <Button variant="outline">
+            <Button variant="outline" asChild>
+                <Link href="/dashboard/timeline">
                   View Timeline
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-            </Link>
+                </Link>
+            </Button>
         </CardContent>
       </Card>
     </div>

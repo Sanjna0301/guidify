@@ -39,11 +39,11 @@ export default function LoginPage() {
                 <Input id="password" type="password" placeholder="••••••••" className="pl-10" />
               </div>
             </div>
-            <Link href="/dashboard" legacyBehavior>
-              <Button type="submit" className="w-full text-lg" size="lg">
-                Sign In
-              </Button>
-            </Link>
+            <Button type="submit" className="w-full text-lg" size="lg" asChild>
+                <Link href="/dashboard">
+                    Sign In
+                </Link>
+            </Button>
           </form>
           <div className="mt-6 text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{' '}

@@ -65,23 +65,23 @@ function AppSidebar() {
         <SidebarMenu>
           {navigationItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
+              <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.label}>
+                <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <Link href="/" legacyBehavior passHref>
-          <SidebarMenuButton>
-            <LogOut />
-            <span>Logout</span>
-          </SidebarMenuButton>
-        </Link>
+        <SidebarMenuButton asChild>
+            <Link href="/">
+                <LogOut />
+                <span>Logout</span>
+            </Link>
+        </SidebarMenuButton>
       </SidebarFooter>
     </Sidebar>
   );
@@ -119,12 +119,12 @@ function AppHeader() {
             <span>Profile</span>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <Link href="/" legacyBehavior>
-            <DropdownMenuItem>
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Log out</span>
+            <DropdownMenuItem asChild>
+              <Link href="/">
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Log out</span>
+              </Link>
             </DropdownMenuItem>
-          </Link>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>
