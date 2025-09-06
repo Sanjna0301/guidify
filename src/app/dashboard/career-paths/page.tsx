@@ -1,9 +1,43 @@
+'use client';
+
+import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
 import { careerPaths } from "@/lib/data";
-import { Briefcase, Building, University } from "lucide-react";
+import { fetchDayInTheLife } from '@/app/actions';
+import { Briefcase, Building, University, Sparkles, Loader2 } from "lucide-react";
+import { useToast } from '@/hooks/use-toast';
 
 export default function CareerPathsPage() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [story, setStory] = useState<string | null>(null);
+  const [selectedJob, setSelectedJob] = useState<string | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleShowStory = async (jobTitle: string, degree: string) => {
+    setSelectedJob(jobTitle);
+    setIsLoading(true);
+    setStory(null);
+    setDialogOpen(true);
+    
+    const response = await fetchDayInTheLife({ jobTitle, degree });
+    setIsLoading(false);
+
+    if (response.success && response.data) {
+      setStory(response.data.story);
+    } else {
+      setDialogOpen(false);
+      toast({
+        variant: "destructive",
+        title: "An error occurred",
+        description: response.error || "Could not fetch the story. Please try again.",
+      });
+    }
+  };
+
   return (
     <div className="space-y-8">
        <div>
@@ -38,8 +72,16 @@ export default function CareerPathsPage() {
                 <AccordionItem value="jobs">
                   <AccordionTrigger className="font-semibold"><Briefcase className="mr-2 h-4 w-4"/>Potential Jobs</AccordionTrigger>
                   <AccordionContent>
-                    <ul className="list-disc space-y-1 pl-5">
-                      {path.details.jobs.map((item) => <li key={item}>{item}</li>)}
+                    <ul className="space-y-2 pl-2">
+                      {path.details.jobs.map((item) => (
+                        <li key={item} className="flex items-center justify-between">
+                          <span>{item}</span>
+                          <Button variant="outline" size="sm" onClick={() => handleShowStory(item, path.degree)}>
+                              <Sparkles className="mr-2 h-4 w-4"/>
+                              Day in the Life
+                          </Button>
+                        </li>
+                      ))}
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
@@ -56,6 +98,28 @@ export default function CareerPathsPage() {
           </Card>
         ))}
       </div>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center gap-2">
+                <Sparkles className="h-6 w-6 text-primary"/>
+                A Day in the Life of a {selectedJob}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-4">
+            {isLoading && (
+              <div className="flex flex-col items-center justify-center gap-4 py-8">
+                <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                <p className="text-muted-foreground">Our AI is writing a story for you...</p>
+              </div>
+            )}
+            {story && (
+              <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">{story}</p>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
