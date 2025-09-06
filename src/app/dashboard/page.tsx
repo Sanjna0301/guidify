@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -5,7 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy, School } from 'lucide-react';
+import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy, School, Quote } from 'lucide-react';
 import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
@@ -35,6 +36,16 @@ const featureCards = [
     icon: School,
     cta: 'Search Colleges'
   },
+];
+
+const motivationalQuotes = [
+    "The secret to getting ahead is getting started.",
+    "The expert in anything was once a beginner.",
+    "Believe you can and you're halfway there.",
+    "The only way to do great work is to love what you do.",
+    "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    "Don't watch the clock; do what it does. Keep going.",
+    "The future belongs to those who believe in the beauty of their dreams."
 ];
 
 const containerVariants = {
@@ -147,11 +158,20 @@ function CareerReadinessScore() {
 
 
 export default function DashboardPage() {
+    const [quote, setQuote] = useState('');
+
+    useEffect(() => {
+        setQuote(motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]);
+    }, []);
+
   return (
     <div className="flex flex-col gap-8">
       <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Welcome to your Dashboard</h1>
-        <p className="text-muted-foreground mt-2">Here&apos;s a quick overview of your journey with Guidify.</p>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Welcome back, Student!</h1>
+        <p className="text-muted-foreground mt-2 flex items-center gap-2">
+            <Quote className="h-4 w-4" />
+            <em>{quote}</em>
+        </p>
       </motion.header>
 
       <motion.div 
