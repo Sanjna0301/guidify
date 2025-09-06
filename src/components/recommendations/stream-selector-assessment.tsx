@@ -8,12 +8,12 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getStreamRecommendations } from '@/app/actions';
 import type { StreamRecommendationOutput, StreamRecommendationInput } from '@/ai/schemas/recommendation-schemas';
-
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, UserCircle } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, UserCircle, CalendarCheck, RefreshCw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
@@ -80,12 +80,18 @@ const steps = [
 ];
 
 function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, onReset: () => void }) {
+    const router = useRouter();
     const chartData = [
         { subject: 'Science', score: data.scores.science, fullMark: 100 },
         { subject: 'Commerce', score: data.scores.commerce, fullMark: 100 },
         { subject: 'Arts', score: data.scores.arts, fullMark: 100 },
     ];
     const {primaryRecommendation: primary, secondaryRecommendation: secondary } = data;
+
+    const handleGenerateRoadmap = () => {
+      const goal = `Prepare for ${primary.stream} stream in 11th and 12th grade.`;
+      router.push(`/dashboard/roadmap?goal=${encodeURIComponent(goal)}`);
+    }
 
     return (
         <CardContent className="p-6">
@@ -176,8 +182,24 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
                 </Accordion>
 
 
+                <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 shadow-md">
+                    <CardHeader>
+                         <CardTitle className="flex items-center gap-2"><CalendarCheck className="text-primary"/>Your Next Step</CardTitle>
+                        <CardDescription>Ready to plan your studies? Let our AI build a personalized roadmap to help you excel in the {primary.stream} stream.</CardDescription>
+                    </CardHeader>
+                    <CardFooter>
+                        <Button onClick={handleGenerateRoadmap} className="w-full md:w-auto">
+                            <Sparkles className="mr-2 h-4 w-4" />
+                            Generate My 2-Year Roadmap
+                        </Button>
+                    </CardFooter>
+                </Card>
+
                 <div className="text-center pt-4">
-                    <Button onClick={onReset} variant="outline">Take the Assessment Again</Button>
+                    <Button onClick={onReset} variant="outline">
+                        <RefreshCw className="mr-2 h-4 w-4"/>
+                        Take Assessment Again
+                    </Button>
                 </div>
             </motion.div>
         </CardContent>
@@ -185,10 +207,9 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
 }
 
 
-export function StreamSelectorAssessment() {
+export function StreamSelectorAssessment({ results, onComplete, onReset }: { results: any, onComplete: (data: any) => void, onReset: () => void }) {
     const [currentStep, setCurrentStep] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
-    const [results, setResults] = useState<StreamRecommendationOutput | null>(null);
     const { toast } = useToast();
     const { completeTask } = useCareerReadiness();
 
@@ -196,7 +217,7 @@ export function StreamSelectorAssessment() {
         resolver: zodResolver(formSchema),
     });
 
-    const { trigger, handleSubmit, getValues } = methods;
+    const { trigger, handleSubmit } = methods;
 
     const handleNext = async () => {
         const stepId = steps[currentStep].id as keyof typeof questions;
@@ -219,8 +240,7 @@ export function StreamSelectorAssessment() {
 
     const processForm = async (data: FormData) => {
         setIsLoading(true);
-        setResults(null);
-
+        
         const formatAnswers = (keys: any[]) => keys.map(q => ({ question: q.q, answer: data[q.id as keyof FormData]}));
 
         const input: StreamRecommendationInput = {
@@ -235,8 +255,8 @@ export function StreamSelectorAssessment() {
         setIsLoading(false);
 
         if (response.success && response.data) {
-            setResults(response.data);
             completeTask('recommendationQuiz');
+            onComplete(response.data);
         } else {
             toast({
                 variant: "destructive",
@@ -245,13 +265,7 @@ export function StreamSelectorAssessment() {
             });
         }
     };
-
-    const resetForm = () => {
-        setResults(null);
-        setCurrentStep(0);
-        methods.reset();
-    }
-
+     
     if (isLoading) {
         return (
         <div className="flex flex-col items-center justify-center p-12 gap-4 min-h-[400px]">
@@ -263,7 +277,7 @@ export function StreamSelectorAssessment() {
     }
 
     if (results) {
-        return <ResultsDisplay data={results} onReset={resetForm} />;
+        return <ResultsDisplay data={results} onReset={onReset} />;
     }
 
     return (

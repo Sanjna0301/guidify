@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy, School, Quote } from 'lucide-react';
+import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy, School, Quote, CalendarCheck } from 'lucide-react';
 import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
@@ -129,7 +129,7 @@ function SkillOfTheDay() {
 
 function CareerReadinessScore() {
   const { score, completedTasks, totalTasks } = useCareerReadiness();
-  const progress = (completedTasks / totalTasks) * 100;
+  const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
 
   return (
     <Card>
@@ -221,15 +221,15 @@ export default function DashboardPage() {
          <Card className="shadow-sm hover:shadow-lg transition-shadow duration-300">
               <CardContent className="p-6 flex flex-col md:flex-row items-center gap-6">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary flex-shrink-0">
-                      <CalendarDays className="h-8 w-8" />
+                      <CalendarCheck className="h-8 w-8" />
                   </div>
                   <div className="flex-grow text-center md:text-left">
-                    <CardTitle className="text-xl">Timeline Tracker</CardTitle>
-                    <CardDescription className="mt-1">Stay updated with important admission dates and scholarship deadlines. Create a personalized timeline to stay on track.</CardDescription>
+                    <CardTitle className="text-xl">AI-Powered Roadmap</CardTitle>
+                    <CardDescription className="mt-1">Get a personalized timeline for any academic goal, from exam prep to college applications, based on your profile.</CardDescription>
                   </div>
                   <Button variant="outline" asChild className="w-full md:w-auto flex-shrink-0">
-                      <Link href="/dashboard/timeline">
-                        Generate Schedule
+                      <Link href="/dashboard/roadmap">
+                        Go to Roadmap
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                   </Button>

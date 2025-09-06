@@ -1,20 +1,19 @@
+
 'use server';
 /**
  * @fileOverview A flow for generating a personalized study schedule.
  *
- * - generateStudySchedule - A function that generates a study plan based on an exam.
+ * - generateStudySchedule - A function that generates a study plan based on an exam or goal.
  * - GenerateStudyScheduleInput - The input type for the function.
  * - GenerateStudyScheduleOutput - The return type for the function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { FileText, Landmark, TestTubeDiagonal, Dumbbell, BookOpen } from 'lucide-react';
-
 
 const GenerateStudyScheduleInputSchema = z.object({
-  examName: z.string().describe('The name of the exam (e.g., "Final Chemistry Exam").'),
-  examDate: z.string().describe('The date of the exam in YYYY-MM-DD format.'),
+  goal: z.string().describe('The academic goal or exam name (e.g., "Prepare for B.Tech in Computer Science", "Final Chemistry Exam").'),
+  durationInDays: z.number().optional().describe('The number of days to plan for. If not provided, assume a reasonable default based on the goal (e.g., 90 days for college prep, 30 for an exam).'),
 });
 export type GenerateStudyScheduleInput = z.infer<typeof GenerateStudyScheduleInputSchema>;
 
@@ -26,7 +25,7 @@ const StudyMilestoneSchema = z.object({
 });
 
 const GenerateStudyScheduleOutputSchema = z.object({
-  milestones: z.array(StudyMilestoneSchema).describe('A list of 5-7 key study milestones leading up to the exam.'),
+  milestones: z.array(StudyMilestoneSchema).describe('A list of 5-7 key study milestones leading up to the goal.'),
 });
 export type GenerateStudyScheduleOutput = z.infer<typeof GenerateStudyScheduleOutputSchema>;
 
@@ -40,15 +39,18 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateStudyScheduleOutputSchema},
   prompt: `You are an expert academic coach who creates encouraging and practical study schedules.
 
-A student needs a study plan for their upcoming exam.
-Exam Name: {{{examName}}}
-Exam Date: {{{examDate}}}
+A student needs a study plan for the following goal: {{{goal}}}
 Current Date: ${new Date().toISOString().split('T')[0]}
+{{#if durationInDays}}
+The student wants a plan for the next {{{durationInDays}}} days.
+{{/if}}
 
-Create a list of 5-7 key milestones for the student. The milestones should be spread out logically between today and the exam date.
+Create a list of 5-7 key milestones for the student. The milestones should be spread out logically over the specified duration, or a reasonable default duration if not provided.
 The tone should be positive and motivating. For each milestone, provide a title, a specific date (YYYY-MM-DD), a short description, and a relevant icon from this list: BookOpen, FileText, TestTubeDiagonal, Dumbbell, Landmark.
 
-Start with a broad topic review and get more specific, ending with a final review and a relaxation reminder right before the exam.
+Start with a broad topic review and get more specific, ending with a final review and a relaxation reminder right before the end date.
+For a goal like "Prepare for B.Tech in Computer Science," milestones could include strengthening fundamentals in Physics/Math, practicing mock entrance exams, researching colleges, and working on application essays.
+For a goal like "Final Chemistry Exam," milestones would focus on specific topics, revision, and practice tests.
 `,
 });
 

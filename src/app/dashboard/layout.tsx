@@ -23,6 +23,7 @@ import {
   Moon,
   Palette,
   Check,
+  CalendarCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -57,7 +58,7 @@ const navigationItems = [
   { href: "/dashboard/recommendations", icon: GraduationCap, label: "Recommendations" },
   { href: "/dashboard/career-paths", icon: Map, label: "Career Paths" },
   { href: "/dashboard/colleges", icon: School, label: "Colleges" },
-  { href: "/dashboard/timeline", icon: CalendarDays, label: "Timeline" },
+  { href: "/dashboard/roadmap", icon: CalendarCheck, label: "Roadmap" },
   { href: "/dashboard/study-materials", icon: BookOpen, label: "Study Materials" },
   { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
   { href: "/dashboard/mentors", icon: Users, label: "Mentors" },
@@ -80,7 +81,7 @@ function AppSidebar() {
         <SidebarMenu>
           {navigationItems.filter(item => item.href !== '/dashboard/profile').map((item) => (
             <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.label}>
+              <SidebarMenuButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
                 <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
@@ -124,23 +125,30 @@ function ThemeCustomizer() {
     const [activeColor, setActiveColor] = useState<string | null>(null);
 
     useEffect(() => {
+        const root = document.documentElement;
         const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+        root.classList.toggle('dark', savedTheme === 'dark');
 
-        const savedColor = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
-        const color = THEME_COLORS.find(c => c.name === savedColor) || THEME_COLORS[0];
+        const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
+        const color = THEME_COLORS.find(c => c.name === savedColorName) || THEME_COLORS[0];
+        
         setActiveColor(color.name);
-        document.documentElement.style.setProperty('--primary', color.hsl);
+        root.style.setProperty('--primary-hsl', color.hsl);
+        root.style.setProperty('--primary-foreground-hsl', color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%');
+
     }, []);
 
     const handleColorChange = (color: typeof THEME_COLORS[0]) => {
+        const root = document.documentElement;
         setActiveColor(color.name);
         localStorage.setItem('theme_color_name', color.name);
-        document.documentElement.style.setProperty('--primary', color.hsl);
+        root.style.setProperty('--primary-hsl', color.hsl);
+        // Adjust foreground for better contrast on lighter colors like Orange and Green
+        root.style.setProperty('--primary-foreground-hsl', color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%');
     }
 
     if (!activeColor) {
-        return null; // Don't render until the color is loaded from localStorage
+        return null;
     }
 
     return (
@@ -159,13 +167,14 @@ function ThemeCustomizer() {
                         }}
                         aria-label={`Select ${color.name} theme`}
                     >
-                        {activeColor === color.name && <Check className="h-4 w-4 text-primary-foreground" />}
+                        {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%'})`}} />}
                     </button>
                 ))}
             </div>
         </div>
     )
 }
+
 
 function ThemeToggle() {
     const [theme, setTheme] = useState<string | null>(null);

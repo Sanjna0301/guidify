@@ -8,17 +8,19 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getCareerCollegeRecommendations } from '@/app/actions';
 import type { CareerCollegeRecommendationOutput, CareerCollegeRecommendationInput } from '@/ai/schemas/recommendation-schemas';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp, CalendarCheck, RefreshCw } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const questions = {
   academicInterests: [
@@ -81,6 +83,7 @@ const steps = [
 ];
 
 function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOutput, onReset: () => void }) {
+    const router = useRouter();
     const chartData = [
         { subject: 'Tech', score: data.scores.technology, fullMark: 100 },
         { subject: 'Business', score: data.scores.business, fullMark: 100 },
@@ -88,6 +91,13 @@ function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOu
         { subject: 'Healthcare', score: data.scores.healthcare, fullMark: 100 },
         { subject: 'Vocational', score: data.scores.vocational, fullMark: 100 },
     ];
+
+    const handleGenerateRoadmap = () => {
+        const topRec = data.recommendations[0];
+        if (!topRec) return;
+        const goal = `Prepare for ${topRec.name}`;
+        router.push(`/dashboard/roadmap?goal=${encodeURIComponent(goal)}`);
+    }
 
     return (
         <CardContent className="p-6">
@@ -161,8 +171,24 @@ function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOu
                     </CardContent>
                 </Card>
 
+                <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 shadow-md">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><CalendarCheck className="text-primary"/>Your Next Step</CardTitle>
+                        <CardDescription>Ready to plan for college? Let our AI build a personalized roadmap to help you prepare for admission to your top recommended course.</CardDescription>
+                    </CardHeader>
+                    <CardFooter>
+                         <Button onClick={handleGenerateRoadmap} className="w-full md:w-auto" disabled={!data.recommendations[0]}>
+                            <Sparkles className="mr-2 h-4 w-4" />
+                            Generate My Admission Roadmap
+                        </Button>
+                    </CardFooter>
+                </Card>
+
                 <div className="text-center pt-4 space-x-4">
-                    <Button onClick={onReset} variant="outline">Take the Assessment Again</Button>
+                    <Button onClick={onReset} variant="outline">
+                      <RefreshCw className="mr-2 h-4 w-4" />
+                      Take Assessment Again
+                    </Button>
                     <Button asChild>
                       <Link href="/dashboard/colleges">Explore Colleges <ArrowRight className="ml-2 h-4 w-4" /></Link>
                     </Button>
@@ -172,11 +198,11 @@ function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOu
     );
 }
 
-export function CareerCollegeSelectorAssessment() {
+export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }: { results: any, onComplete: (data: any) => void, onReset: () => void }) {
     const [currentStep, setCurrentStep] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
-    const [results, setResults] = useState<CareerCollegeRecommendationOutput | null>(null);
     const { toast } = useToast();
+    const { completeTask } = useCareerReadiness();
 
     const methods = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -205,7 +231,6 @@ export function CareerCollegeSelectorAssessment() {
 
     const processForm = async (data: FormData) => {
         setIsLoading(true);
-        setResults(null);
         
         const formatAnswers = (keys: any[]) => keys.map(q => ({ question: q.q, answer: data[q.id as keyof FormData]}));
 
@@ -221,7 +246,8 @@ export function CareerCollegeSelectorAssessment() {
         setIsLoading(false);
 
         if (response.success && response.data) {
-            setResults(response.data);
+            completeTask('recommendationQuiz');
+            onComplete(response.data);
         } else {
             toast({
                 variant: "destructive",
@@ -230,12 +256,6 @@ export function CareerCollegeSelectorAssessment() {
             });
         }
     };
-
-    const resetForm = () => {
-        setResults(null);
-        setCurrentStep(0);
-        methods.reset();
-    }
      
     if (isLoading) {
         return (
@@ -248,7 +268,7 @@ export function CareerCollegeSelectorAssessment() {
     }
 
     if (results) {
-        return <ResultsDisplay data={results} onReset={resetForm} />;
+        return <ResultsDisplay data={results} onReset={onReset} />;
     }
 
     return (
