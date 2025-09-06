@@ -1,0 +1,108 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
+import { colleges as allColleges } from '@/lib/data';
+import { MapPin, Search } from 'lucide-react';
+
+export default function CollegesPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredColleges = allColleges.filter(college =>
+    college.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    college.location.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">Government Colleges Directory</h1>
+        <p className="text-muted-foreground">Find information about government colleges near you.</p>
+      </div>
+
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <Input
+          type="text"
+          placeholder="Search by college name or location..."
+          className="w-full max-w-lg pl-10"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredColleges.map((college) => (
+          <Card key={college.id} className="overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col">
+            <div className="relative h-48 w-full">
+              <Image
+                src={college.image}
+                alt={college.name}
+                fill
+                className="object-cover"
+                data-ai-hint={college['data-ai-hint']}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              />
+            </div>
+            <CardHeader>
+              <CardTitle>{college.name}</CardTitle>
+              <p className="text-sm text-muted-foreground flex items-center gap-1"><MapPin className="h-4 w-4" />{college.location}</p>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <div className="flex flex-wrap gap-2">
+                {college.programs.map((prog) => (
+                  <Badge key={prog} variant="secondary">{prog}</Badge>
+                ))}
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline" className="w-full">View Details</Button>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-[600px]">
+                  <DialogHeader>
+                    <DialogTitle className="text-2xl">{college.name}</DialogTitle>
+                    <DialogDescription><MapPin className="inline h-4 w-4 mr-1"/>{college.location}</DialogDescription>
+                  </DialogHeader>
+                  <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-2 gap-2 text-sm">
+                      <p className="font-semibold">Admission / Cut-off:</p><p>{college.cutOff}</p>
+                      <p className="font-semibold">Medium of Instruction:</p><p>{college.medium}</p>
+                    </div>
+                     <div>
+                      <h4 className="font-semibold mb-2">Available Programs:</h4>
+                       <div className="flex flex-wrap gap-2">
+                         {college.programs.map((prog) => (
+                           <Badge key={prog} variant="outline">{prog}</Badge>
+                         ))}
+                       </div>
+                     </div>
+                     <div>
+                       <h4 className="font-semibold mb-2">Facilities:</h4>
+                       <div className="flex flex-wrap gap-2">
+                         {college.facilities.map((facility) => (
+                           <Badge key={facility} variant="outline">{facility}</Badge>
+                         ))}
+                       </div>
+                     </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </CardFooter>
+          </Card>
+        ))}
+        {filteredColleges.length === 0 && (
+            <div className="col-span-full text-center py-10">
+                <p className="text-lg text-muted-foreground">No colleges found matching your search.</p>
+            </div>
+        )}
+      </div>
+    </div>
+  );
+}
