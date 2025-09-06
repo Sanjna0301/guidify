@@ -12,6 +12,7 @@ import {
   User,
   LogOut,
   ChevronDown,
+  Layers
 } from "lucide-react";
 
 import {
@@ -46,6 +47,7 @@ const navigationItems = [
   { href: "/dashboard/colleges", icon: BookOpen, label: "Colleges" },
   { href: "/dashboard/timeline", icon: CalendarDays, label: "Timeline" },
   { href: "/dashboard/study-materials", icon: BookOpen, label: "Study Materials" },
+  { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
 ];
 
 function AppSidebar() {
@@ -88,7 +90,7 @@ function AppSidebar() {
 }
 
 function AppHeader() {
-  const { isMobile } = useSidebar();
+  const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
   const currentNavItem = navigationItems.find(item => item.href === pathname);
   const pageTitle = currentNavItem ? currentNavItem.label : "Dashboard";
@@ -96,7 +98,15 @@ function AppHeader() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
       <div className="flex items-center gap-2">
-        {isMobile && <SidebarTrigger><Menu /></SidebarTrigger>}
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
+          onClick={toggleSidebar}
+        >
+          <Menu className="h-6 w-6" />
+          <span className="sr-only">Toggle Sidebar</span>
+        </Button>
         <h1 className="text-xl font-semibold">{pageTitle}</h1>
       </div>
       <DropdownMenu>
