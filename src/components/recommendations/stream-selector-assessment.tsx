@@ -1,12 +1,12 @@
 
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { streamRecommendation } from '@/app/actions';
+import { getStreamRecommendations } from '@/app/actions';
 import type { StreamRecommendationOutput, StreamRecommendationInput } from '@/ai/flows/stream-recommendation';
 
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText,
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const questions = {
   interests: [
@@ -94,7 +95,7 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
 
     return (
         <CardContent className="p-6">
-             <motion.div 
+             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
@@ -106,7 +107,7 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
                         Your Personalized Stream Recommendations
                     </h3>
                 </div>
-                
+
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                     <Card className="shadow-md">
                         <CardHeader>
@@ -195,6 +196,7 @@ export function StreamSelectorAssessment() {
     const [isLoading, setIsLoading] = useState(false);
     const [results, setResults] = useState<StreamRecommendationOutput | null>(null);
     const { toast } = useToast();
+    const { completeTask } = useCareerReadiness();
 
     const methods = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -224,7 +226,7 @@ export function StreamSelectorAssessment() {
     const processForm = async (data: FormData) => {
         setIsLoading(true);
         setResults(null);
-        
+
         const formatAnswers = (keys: any[]) => keys.map(q => ({ question: q.q, answer: data[q.id as keyof FormData]}));
 
         const input: StreamRecommendationInput = {
@@ -235,11 +237,12 @@ export function StreamSelectorAssessment() {
             careerPreferences: formatAnswers(questions.careerPreferences),
         }
 
-        const response = await streamRecommendation(input);
+        const response = await getStreamRecommendations(input);
         setIsLoading(false);
 
         if (response.success && response.data) {
             setResults(response.data);
+            completeTask('recommendationQuiz');
         } else {
             toast({
                 variant: "destructive",
@@ -254,7 +257,7 @@ export function StreamSelectorAssessment() {
         setCurrentStep(0);
         methods.reset();
     }
-     
+
     if (isLoading) {
         return (
         <div className="flex flex-col items-center justify-center p-12 gap-4 min-h-[400px]">
@@ -339,7 +342,7 @@ export function StreamSelectorAssessment() {
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                         <Button type="button" onClick={handleNext}>
                             {currentStep === steps.length - 1 ? 'Get Recommendations' : 'Next'}
-                            {currentStep !== steps.length - 1 && <ArrowRight />}
+                            {currentStep === steps.length - 1 ? <Sparkles className="ml-2 h-4 w-4" /> : <ArrowRight className="ml-2 h-4 w-4" />}
                         </Button>
                     </motion.div>
                 </CardFooter>
@@ -347,4 +350,3 @@ export function StreamSelectorAssessment() {
         </FormProvider>
     );
 }
-
