@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
@@ -9,6 +9,7 @@ import { careerPaths } from "@/lib/data";
 import { fetchDayInTheLife } from '@/app/actions';
 import { Briefcase, Building, University, Sparkles, Loader2 } from "lucide-react";
 import { useToast } from '@/hooks/use-toast';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 export default function CareerPathsPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -16,6 +17,13 @@ export default function CareerPathsPage() {
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const { toast } = useToast();
+  const { completeTask } = useCareerReadiness();
+
+  useEffect(() => {
+    // Mark the task as completed when the user visits the page
+    completeTask('exploreCareerPath');
+  }, [completeTask]);
+
 
   const handleShowStory = async (jobTitle: string, degree: string) => {
     setSelectedJob(jobTitle);

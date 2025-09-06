@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Loader2 } from 'lucide-react';
+import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy } from 'lucide-react';
 import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Progress } from '@/components/ui/progress';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const featureCards = [
   {
@@ -100,6 +102,36 @@ function SkillOfTheDay() {
   );
 }
 
+function CareerReadinessScore() {
+  const { score, completedTasks } = useCareerReadiness();
+  const totalTasks = 3;
+  const progress = (completedTasks / totalTasks) * 100;
+
+  return (
+    <Card className="shadow-sm hover:shadow-lg transition-shadow">
+      <CardHeader>
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+            <Trophy className="h-6 w-6" />
+          </div>
+          <div>
+            <CardTitle className="text-xl">Career Readiness</CardTitle>
+            <CardDescription>Complete tasks to boost your score.</CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-sm font-medium text-muted-foreground">Progress</p>
+          <p className="text-lg font-bold text-accent">{score} Points</p>
+        </div>
+        <Progress value={progress} className="w-full" />
+        <p className="text-xs text-muted-foreground mt-2 text-center">{completedTasks} of {totalTasks} tasks completed</p>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function DashboardPage() {
   return (
@@ -111,28 +143,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
          <SkillOfTheDay />
-         <Card className="shadow-sm hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
-                    <CalendarDays className="h-6 w-6" />
-                </div>
-                <div>
-                  <CardTitle className="text-xl">Timeline Tracker</CardTitle>
-                  <CardDescription>Stay updated with important admission dates and scholarship deadlines.</CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent>
-               <p className="text-sm text-muted-foreground mb-4">You have 3 upcoming deadlines this month. View your personalized timeline to stay on track.</p>
-                <Button variant="outline" asChild>
-                    <Link href="/dashboard/timeline">
-                      View Timeline
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                </Button>
-            </CardContent>
-        </Card>
+         <CareerReadinessScore />
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -160,6 +171,29 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
+      
+       <Card className="shadow-sm hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <CalendarDays className="h-6 w-6" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl">Timeline Tracker</CardTitle>
+                  <CardDescription>Stay updated with important admission dates and scholarship deadlines.</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+               <p className="text-sm text-muted-foreground mb-4">Create a personalized timeline to stay on track for your exams.</p>
+                <Button variant="outline" asChild>
+                    <Link href="/dashboard/timeline">
+                      Generate Schedule
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </CardContent>
+        </Card>
     </div>
   );
 }

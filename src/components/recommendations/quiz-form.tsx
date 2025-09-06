@@ -14,6 +14,7 @@ import { Loader2, Sparkles, BookCheck } from 'lucide-react';
 import { getCourseRecommendations } from '@/app/actions';
 import type { PersonalizedCourseRecommendationsOutput } from '@/ai/flows/personalized-course-recommendations';
 import { useToast } from '@/hooks/use-toast';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const formSchema = z.object({
   interests: z.string().min(10, 'Please describe your interests in a bit more detail.'),
@@ -35,6 +36,7 @@ export function QuizForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [results, setResults] = useState<PersonalizedCourseRecommendationsOutput | null>(null);
   const { toast } = useToast();
+  const { completeTask } = useCareerReadiness();
 
   const methods = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -73,6 +75,7 @@ export function QuizForm() {
 
     if (response.success && response.data) {
       setResults(response.data);
+      completeTask('recommendationQuiz');
     } else {
       toast({
         variant: "destructive",

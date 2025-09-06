@@ -18,6 +18,8 @@ import type { GenerateStudyScheduleOutput } from '@/ai/flows/generate-study-sche
 import { useToast } from '@/hooks/use-toast';
 import { CalendarIcon, Loader2, Sparkles } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
+import { useCareerReadiness } from '@/hooks/use-career-readiness';
+
 
 const formSchema = z.object({
   examName: z.string().min(3, 'Please enter a valid exam name.'),
@@ -32,6 +34,8 @@ export default function TimelinePage() {
   const [isLoading, setIsLoading] = useState(false);
   const [schedule, setSchedule] = useState<GenerateStudyScheduleOutput | null>(null);
   const { toast } = useToast();
+  const { completeTask } = useCareerReadiness();
+
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -48,6 +52,7 @@ export default function TimelinePage() {
 
     if (response.success && response.data) {
       setSchedule(response.data);
+      completeTask('generateSchedule');
     } else {
       toast({
         variant: 'destructive',
