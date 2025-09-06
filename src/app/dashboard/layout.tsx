@@ -1,7 +1,9 @@
-"use client";
+
+'use client';
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import React, { useState, useEffect } from "react";
 import {
   Compass,
   GraduationCap,
@@ -17,6 +19,8 @@ import {
   UsersRound,
   Sparkles,
   School,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -111,6 +115,31 @@ function AppSidebar() {
   );
 }
 
+function ThemeToggle() {
+    const [theme, setTheme] = useState('light');
+
+    useEffect(() => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    }, []);
+
+    const toggleTheme = () => {
+        const newTheme = theme === 'light' ? 'dark' : 'light';
+        setTheme(newTheme);
+        localStorage.setItem('theme', newTheme);
+        document.documentElement.classList.toggle('dark', newTheme === 'dark');
+    };
+
+    return (
+        <Button variant="ghost" size="icon" onClick={toggleTheme}>
+            <Sun className="h-6 w-6 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+        </Button>
+    );
+}
+
 function AppHeader() {
   const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
@@ -131,34 +160,37 @@ function AppHeader() {
         </Button>
          <h1 className="text-xl font-semibold tracking-tight">{pageTitle}</h1>
       </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-           <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Avatar className="h-10 w-10 border-2 border-primary/50">
-              <AvatarImage src="https://picsum.photos/100/100" alt="User Avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-          </motion.button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel>
-            <p>Signed in as</p>
-            <p className="font-medium">student@guidify.com</p>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>
-            <User className="mr-2 h-4 w-4" />
-            <span>Profile</span>
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link href="/">
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Log out</span>
-              </Link>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Avatar className="h-10 w-10 border-2 border-primary/50">
+                <AvatarImage src="https://picsum.photos/100/100" alt="User Avatar" />
+                <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+            </motion.button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuLabel>
+                <p>Signed in as</p>
+                <p className="font-medium">student@guidify.com</p>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+                <User className="mr-2 h-4 w-4" />
+                <span>Profile</span>
             </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                <Link href="/">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                </Link>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+       </div>
     </header>
   );
 }
