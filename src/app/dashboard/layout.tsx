@@ -13,7 +13,8 @@ import {
   LogOut,
   ChevronDown,
   Layers,
-  Users
+  Users,
+  UsersRound,
 } from "lucide-react";
 
 import {
@@ -50,6 +51,7 @@ const navigationItems = [
   { href: "/dashboard/study-materials", icon: BookOpen, label: "Study Materials" },
   { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
   { href: "/dashboard/mentors", icon: Users, label: "Mentors" },
+  { href: "/dashboard/study-buddies", icon: UsersRound, label: "Study Buddies" },
 ];
 
 function AppSidebar() {
