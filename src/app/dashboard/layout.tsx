@@ -71,7 +71,7 @@ function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <Sidebar>
+    <Sidebar variant="inset" collapsible="icon">
       <SidebarHeader>
         <Logo />
       </SidebarHeader>
