@@ -15,6 +15,7 @@ import {
   Layers,
   Users,
   UsersRound,
+  Sparkles,
 } from "lucide-react";
 
 import {
@@ -54,6 +55,9 @@ const navigationItems = [
   { href: "/dashboard/study-buddies", icon: UsersRound, label: "Study Buddies" },
 ];
 
+const premiumItem = { href: "/dashboard/premium", icon: Sparkles, label: "Go Premium" };
+
+
 function AppSidebar() {
   const pathname = usePathname();
 
@@ -82,6 +86,16 @@ function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
+        <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === premiumItem.href} tooltip={premiumItem.label} className="bg-accent/50 text-accent-foreground hover:bg-accent">
+                    <Link href={premiumItem.href}>
+                        <premiumItem.icon />
+                        <span>{premiumItem.label}</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
         <SidebarMenuButton asChild>
             <Link href="/">
                 <LogOut />
@@ -96,7 +110,7 @@ function AppSidebar() {
 function AppHeader() {
   const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
-  const currentNavItem = navigationItems.find(item => item.href === pathname);
+  const currentNavItem = [...navigationItems, premiumItem].find(item => item.href === pathname);
   const pageTitle = currentNavItem ? currentNavItem.label : "Dashboard";
 
   return (
