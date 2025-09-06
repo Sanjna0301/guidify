@@ -167,3 +167,66 @@ export const timelineEvents = [
 export const subjects = ["Physics", "Chemistry", "Mathematics", "Biology", "History", "Geography", "Economics", "Political Science", "Accountancy", "Business Studies"];
 export const gradeLevels = ["11th Grade", "12th Grade", "Undergraduate"];
 export const learningStyles = ["Visual", "Auditory", "Kinesthetic", "Reading/Writing"];
+
+export const mentors = [
+  {
+    id: 1,
+    name: "Aditya Sharma",
+    title: "Senior Software Engineer",
+    company: "Google",
+    bio: "Aditya is a seasoned software engineer with over 10 years of experience in building scalable systems. He is passionate about mentoring young talent and helping them navigate the tech industry.",
+    expertise: ["System Design", "Cloud Computing", "Career Growth in Tech"],
+    image: "https://picsum.photos/200/200?random=11",
+    "data-ai-hint": "professional headshot"
+  },
+  {
+    id: 2,
+    name: "Priya Singh",
+    title: "Product Manager",
+    company: "Microsoft",
+    bio: "Priya has a knack for understanding user needs and translating them into successful products. She has launched several high-impact features and enjoys sharing her product management knowledge.",
+    expertise: ["Product Strategy", "User Research", "Agile Methodologies"],
+    image: "https://picsum.photos/200/200?random=12",
+    "data-ai-hint": "professional headshot"
+  },
+  {
+    id: 3,
+    name: "Rahul Verma",
+    title: "Data Scientist",
+    company: "Amazon",
+    bio: "Rahul specializes in machine learning and data analytics. He is driven by data and is always exploring new ways to extract meaningful insights. He can guide students interested in a data-centric career.",
+    expertise: ["Machine Learning", "Data Visualization", "Python"],
+    image: "https://picsum.photos/200/200?random=13",
+    "data-ai-hint": "professional headshot"
+  },
+  {
+    id: 4,
+    name: "Sneha Reddy",
+    title: "Chartered Accountant",
+    company: "Deloitte",
+    bio: "Sneha is a qualified CA with extensive experience in auditing and taxation. She provides practical advice for students aspiring to build a career in finance and accounting.",
+    expertise: ["Auditing", "Corporate Finance", "Taxation"],
+    image: "https://picsum.photos/200/200?random=14",
+    "data-ai-hint": "professional headshot"
+  },
+  {
+    id: 5,
+    name: "Vikram Kumar",
+    title: "Marketing Director",
+    company: "Procter & Gamble",
+    bio: "Vikram is a marketing veteran with a deep understanding of brand building and digital marketing. He loves to mentor students on creating compelling marketing campaigns.",
+    expertise: ["Brand Management", "Digital Marketing", "Consumer Behavior"],
+    image: "https://picsum.photos/200/200?random=15",
+    "data-ai-hint": "professional headshot"
+  },
+  {
+    id: 6,
+    name: "Anjali Mehta",
+    title: "Journalist",
+    company: "The Times of India",
+    bio: "Anjali has been a journalist for over 15 years, covering everything from politics to human-interest stories. She is a strong advocate for ethical journalism and can guide aspiring writers.",
+    expertise: ["Investigative Journalism", "Content Writing", "Media Ethics"],
+    image: "https://picsum.photos/200/200?random=16",
+    "data-ai-hint": "professional headshot"
+  }
+];
