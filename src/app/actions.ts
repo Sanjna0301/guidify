@@ -4,6 +4,7 @@ import { personalizedCourseRecommendations, PersonalizedCourseRecommendationsInp
 import { getStudyMaterialSuggestions, StudyMaterialSuggestionsInput } from "@/ai/flows/ai-study-material-suggestions";
 import { getSkillOfTheDay, SkillOfTheDayInput } from "@/ai/flows/skill-of-the-day";
 import { getDayInTheLife, DayInTheLifeInput } from "@/ai/flows/day-in-the-life";
+import { generateStudySchedule, GenerateStudyScheduleInput } from "@/ai/flows/generate-study-schedule";
 
 export async function getCourseRecommendations(input: PersonalizedCourseRecommendationsInput) {
   try {
@@ -43,4 +44,14 @@ export async function fetchDayInTheLife(input: DayInTheLifeInput) {
     console.error(error);
     return { success: false, error: "Failed to get the story." };
   }
+}
+
+export async function createStudySchedule(input: GenerateStudyScheduleInput) {
+    try {
+        const result = await generateStudySchedule(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to generate study schedule." };
+    }
 }
