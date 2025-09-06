@@ -55,65 +55,49 @@ export const streams = [
 export const post12thPaths = {
     science: {
         courses: [
-            { name: "BE/B.Tech", link: "https://www.shiksha.com/engineering/be-btech-chp" },
-            { name: "Bachelor of Architecture (B.Arch)", link: "https://www.shiksha.com/architecture-planning/b-arch-chp" },
-            { name: "BSc (Science)", link: "https://www.shiksha.com/science/bsc-chp" },
-            { name: "BCA (IT & Software)", link: "https://www.shiksha.com/it-software/bca-chp" },
-            { name: "BSc (IT & Software)", link: "https://www.shiksha.com/it-software/bsc-it-chp" },
-            { name: "MBBS", link: "https://www.shiksha.com/medicine-health-sciences/mbbs-chp" },
-            { name: "BSc (Non-Math subjects)", link: "https://www.shiksha.com/science/bsc-chp" },
-            { name: "BSc Post Basic Nursing", link: "https://www.shiksha.com/nursing/post-basic-b-sc-nursing-chp" },
-            { name: "Bachelor of Pharmacy (B.Pharma)", link: "https://www.shiksha.com/medicine-health-sciences/b-pharma-chp" }
+            { name: "BE/B.Tech", link: "https://www.shiksha.com/engineering/b-tech-bachelor-of-technology-chp", specializations: ["Computer Science", "Mechanical", "Electrical", "Civil", "IT", "Aerospace"] },
+            { name: "Bachelor of Architecture (B.Arch)", link: "https://www.shiksha.com/architecture-planning/b-arch-bachelor-of-architecture-chp" },
+            { name: "BSc (Science)", link: "https://www.shiksha.com/science/bsc-bachelor-of-science-chp", specializations: ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology"] },
+            { name: "BCA (IT & Software)", link: "https://www.shiksha.com/it-software/bca-bachelor-of-computer-applications-chp" },
+            { name: "MBBS", link: "https://www.shiksha.com/medicine-health-sciences/mbbs-bachelor-of-medicine-bachelor-of-surgery-chp" },
+            { name: "Bachelor of Pharmacy (B.Pharma)", link: "https://www.shiksha.com/medicine-health-sciences/bpharma-bachelor-of-pharmacy-chp" }
         ],
         exams: [
             { name: "JEE Main & Advanced", description: "For Engineering (IITs, NITs)", link: "https://jeemain.nta.nic.in/" },
-            { name: "NEET UG & PG", description: "For Medical and Dental", link: "https://neet.nta.nic.in/" },
-            { name: "AIIMS MBBS", description: "For admission to AIIMS", link: "https://www.aiimsexams.ac.in/" },
+            { name: "NEET UG", description: "For Medical and Dental", link: "https://exams.nta.ac.in/NEET/" },
+            { name: "NATA", description: "For Architecture", link: "https://www.nata.in/" },
+            { name: "CUET", description: "For Central Universities", link: "https://cuet.samarth.ac.in/" },
             { name: "NEST", description: "For Science Education & Research", link: "https://www.nestexam.in/" },
-            { name: "IIT JAM", description: "For M.Sc. in IITs", link: "https://jam.iitm.ac.in/" },
-            { name: "JEST", description: "For Ph.D in Physics, CompSci", link: "https://www.jest.org.in/" },
         ]
     },
     commerce: {
         courses: [
             { name: "BCom (Hons)", link: "https://www.shiksha.com/accounting-commerce/b-com-hons-chp" },
-            { name: "BCom (General)", link: "https://www.shiksha.com/accounting-commerce/b-com-chp" },
-            { name: "BCom in Accounting and Commerce", link: "https://www.shiksha.com/accounting-commerce/b-com-in-accounting-and-commerce-chp" },
-            { name: "BBA LLB", link: "https://www.shiksha.com/law/bba-llb-hons-chp" },
-            { name: "BBA/BMS", link: "https://www.shiksha.com/bba/bms-chp" },
-            { name: "BCA (IT and Software)", link: "https://www.shiksha.com/it-software/bca-chp" },
-            { name: "Chartered Accountancy (CA)", link: "https://www.shiksha.com/accounting-commerce/ca-chp" },
-            { name: "Company Secretary (CS)", link: "https://www.shiksha.com/accounting-commerce/company-secretary-chp" }
+            { name: "BCom (General)", link: "https://www.shiksha.com/accounting-commerce/b-com-bachelor-of-commerce-chp" },
+            { name: "BBA/BMS", link: "https://www.shiksha.com/bba/bba-bachelor-of-business-administration-chp", specializations: ["Finance", "Marketing", "Human Resources"] },
+            { name: "Chartered Accountancy (CA)", link: "https://www.icai.org/" },
+            { name: "Company Secretary (CS)", link: "https://www.icsi.edu/" }
         ],
         exams: [
-            { name: "ICAI", description: "For Chartered Accountancy", link: "https://www.icai.org/" },
-            { name: "ICSI", description: "For Company Secretary", link: "https://www.icsi.edu/" },
-            { name: "ICWAI (ICMAI)", description: "For Cost and Management Accountancy", link: "https://icmai.in/icmai/" },
+            { name: "CA Foundation", description: "For Chartered Accountancy", link: "https://www.icai.org/" },
+            { name: "CS Executive Entrance Test (CSEET)", description: "For Company Secretary", link: "https://www.icsi.edu/" },
+            { name: "CUET", description: "For Central Universities", link: "https://cuet.samarth.ac.in/" },
         ]
     },
     arts: {
         courses: [
-            { name: "BA in Humanities & Social Sciences", link: "https://www.shiksha.com/humanities-social-sciences/ba-chp" },
-            { name: "BA in Arts (Fine/Visual/Performing)", link: "https://www.shiksha.com/arts-fine-visual-performing/ba-chp" },
-            { name: "Bachelor of Fine Arts (BFA)", link: "https://www.shiksha.com/arts-fine-visual-performing/bfa-chp" },
-            { name: "BDes in Animation", link: "https://www.shiksha.com/animation/b-des-in-animation-chp" },
-            { name: "BA LLB", link: "https://www.shiksha.com/law/ba-llb-hons-chp" },
-            { name: "BDes in Design", link: "https://www.shiksha.com/design/b-des-chp" },
-            { name: "BSc in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bsc-in-hospitality-travel-chp" },
-            { name: "BSc in Design", link: "https://www.shiksha.com/design/bsc-in-design-chp" },
-            { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://www.shiksha.com/mass-communication-media/bjmc-chp" },
-            { name: "BHM in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bhm-chp" },
-            { name: "Bachelor of Journalism (BJ)", link: "https://www.shiksha.com/mass-communication-media/bachelor-of-journalism-bj-chp" },
-            { name: "Bachelor of Mass Media (BMM)", link: "https://www.shiksha.com/mass-communication-media/bmm-chp" },
-            { name: "BA in Animation", link: "https://www.shiksha.com/animation/ba-in-animation-chp" },
-            { name: "Diploma in Education (DEd)", link: "https://www.shiksha.com/teaching-education/d-ed-chp" },
+            { name: "BA (Humanities & Social Sciences)", link: "https://www.shiksha.com/humanities-social-sciences/ba-bachelor-of-arts-chp", specializations: ["History", "Political Science", "Sociology", "Psychology", "Economics"] },
+            { name: "BA in Arts (Fine/Visual/Performing)", link: "https://www.shiksha.com/arts-fine-visual-performing/bachelor-of-fine-arts-bfa-chp" },
+            { name: "BDes in Design", link: "https://www.shiksha.com/design/b-des-bachelor-of-design-chp", specializations: ["Fashion Design", "Product Design", "Graphic Design"] },
+            { name: "BA LLB (Integrated Law)", link: "https://www.shiksha.com/law/ba-llb-chp" },
+            { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://www.shiksha.com/mass-communication-media/bjmc-bachelor-of-journalism-and-mass-communication-chp" },
+            { name: "BHM in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bhm-bachelor-of-hotel-management-chp" },
         ],
         exams: [
             { name: "CLAT, AILET, LSAT", description: "For Law Admissions", link: "https://consortiumofnlus.ac.in/" },
-            { name: "NID/NIFT Entrance", description: "For Design Admissions", link: "https://admissions.nid.edu/" },
+            { name: "NID/NIFT/UCEED", description: "For Design Admissions", link: "https://admissions.nid.edu/" },
             { name: "NCHMCT JEE", description: "For Hospitality Admissions", link: "https://nchmjee.nta.nic.in/" },
-            { name: "IIMC Entrance Exam", description: "For Mass Communication PG Courses", link: "https://iimc.nic.in/" },
-            { name: "JNUEE, DUET, PUBDET", description: "For various Humanities courses", link: "https://cuet.samarth.ac.in/" },
+            { name: "CUET", description: "For Central Universities", link: "https://cuet.samarth.ac.in/" },
         ]
     }
 };
@@ -369,3 +353,5 @@ export const studyBuddies = [
     "data-ai-hint": "student studying"
   }
 ];
+
+    

@@ -73,12 +73,21 @@ function Post12thContent() {
                             <AccordionTrigger className="text-lg font-semibold">Popular Courses</AccordionTrigger>
                             <AccordionContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
                                 {post12thPaths.science.courses.map(course => (
-                                    <Button asChild key={course.name} variant="outline" className="justify-between h-auto py-3">
-                                        <Link href={course.link} target="_blank">
-                                            {course.name}
-                                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                                        </Link>
-                                    </Button>
+                                    <Card key={course.name} className="p-4 flex flex-col justify-between">
+                                       <div>
+                                            <Link href={course.link} target="_blank" className="font-semibold hover:underline flex items-center justify-between">
+                                                {course.name}
+                                                <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                                            </Link>
+                                            {course.specializations && (
+                                                <div className="mt-2 flex flex-wrap gap-1">
+                                                    {course.specializations.map(spec => (
+                                                        <Badge key={spec} variant="outline" className="text-xs">{spec}</Badge>
+                                                    ))}
+                                                </div>
+                                            )}
+                                       </div>
+                                    </Card>
                                 ))}
                             </AccordionContent>
                         </AccordionItem>
@@ -123,12 +132,21 @@ function Post12thContent() {
                             <AccordionTrigger className="text-lg font-semibold">Popular Courses</AccordionTrigger>
                              <AccordionContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
                                 {post12thPaths.commerce.courses.map(course => (
-                                    <Button asChild key={course.name} variant="outline" className="justify-between h-auto py-3">
-                                        <Link href={course.link} target="_blank">
-                                            {course.name}
-                                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                                        </Link>
-                                    </Button>
+                                     <Card key={course.name} className="p-4 flex flex-col justify-between">
+                                       <div>
+                                            <Link href={course.link} target="_blank" className="font-semibold hover:underline flex items-center justify-between">
+                                                {course.name}
+                                                <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                                            </Link>
+                                            {course.specializations && (
+                                                <div className="mt-2 flex flex-wrap gap-1">
+                                                    {course.specializations.map(spec => (
+                                                        <Badge key={spec} variant="outline" className="text-xs">{spec}</Badge>
+                                                    ))}
+                                                </div>
+                                            )}
+                                       </div>
+                                    </Card>
                                 ))}
                             </AccordionContent>
                         </AccordionItem>
@@ -173,12 +191,21 @@ function Post12thContent() {
                             <AccordionTrigger className="text-lg font-semibold">Popular Courses</AccordionTrigger>
                              <AccordionContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
                                 {post12thPaths.arts.courses.map(course => (
-                                    <Button asChild key={course.name} variant="outline" className="justify-between h-auto py-3">
-                                        <Link href={course.link} target="_blank">
-                                            {course.name}
-                                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
-                                        </Link>
-                                    </Button>
+                                     <Card key={course.name} className="p-4 flex flex-col justify-between">
+                                       <div>
+                                            <Link href={course.link} target="_blank" className="font-semibold hover:underline flex items-center justify-between">
+                                                {course.name}
+                                                <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                                            </Link>
+                                            {course.specializations && (
+                                                <div className="mt-2 flex flex-wrap gap-1">
+                                                    {course.specializations.map(spec => (
+                                                        <Badge key={spec} variant="outline" className="text-xs">{spec}</Badge>
+                                                    ))}
+                                                </div>
+                                            )}
+                                       </div>
+                                    </Card>
                                 ))}
                             </AccordionContent>
                         </AccordionItem>
@@ -233,3 +260,5 @@ export default function CareerPathsPage() {
     </div>
   );
 }
+
+    
