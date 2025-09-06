@@ -2,11 +2,17 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { Inter as FontSans } from "next/font/google";
 
 export const metadata: Metadata = {
   title: 'Guidify',
   description: 'Your personal guide to a brighter future.',
 };
+
+const fontSans = FontSans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 export default function RootLayout({
   children,
@@ -15,16 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body
-        className={cn('min-h-screen bg-background font-body antialiased')}
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          fontSans.variable
+          )}
       >
         {children}
         <Toaster />

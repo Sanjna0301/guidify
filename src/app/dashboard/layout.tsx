@@ -16,7 +16,9 @@ import {
   Users,
   UsersRound,
   Sparkles,
+  School,
 } from "lucide-react";
+import { motion, AnimatePresence } from 'framer-motion';
 
 import {
   SidebarProvider,
@@ -47,7 +49,7 @@ const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
   { href: "/dashboard/recommendations", icon: GraduationCap, label: "Recommendations" },
   { href: "/dashboard/career-paths", icon: Map, label: "Career Paths" },
-  { href: "/dashboard/colleges", icon: BookOpen, label: "Colleges" },
+  { href: "/dashboard/colleges", icon: School, label: "Colleges" },
   { href: "/dashboard/timeline", icon: CalendarDays, label: "Timeline" },
   { href: "/dashboard/study-materials", icon: BookOpen, label: "Study Materials" },
   { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
@@ -64,11 +66,13 @@ function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md">
             <Compass className="h-6 w-6" />
           </div>
-          <span className="text-lg font-semibold">Guidify</span>
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.3 }}>
+            <span className="text-xl font-bold tracking-tight">Guidify</span>
+          </motion.div>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -88,7 +92,7 @@ function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === premiumItem.href} tooltip={premiumItem.label} className="bg-accent/50 text-accent-foreground hover:bg-accent">
+                <SidebarMenuButton asChild isActive={pathname === premiumItem.href} tooltip={premiumItem.label} className="bg-accent/20 text-accent-foreground hover:bg-accent/30">
                     <Link href={premiumItem.href}>
                         <premiumItem.icon />
                         <span>{premiumItem.label}</span>
@@ -110,7 +114,7 @@ function AppSidebar() {
 function AppHeader() {
   const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
-  const currentNavItem = [...navigationItems, premiumItem].find(item => item.href === pathname);
+  const currentNavItem = [...navigationItems, premiumItem].find(item => pathname.startsWith(item.href));
   const pageTitle = currentNavItem ? currentNavItem.label : "Dashboard";
 
   return (
@@ -125,16 +129,16 @@ function AppHeader() {
           <Menu className="h-6 w-6" />
           <span className="sr-only">Toggle Sidebar</span>
         </Button>
-        <h1 className="text-xl font-semibold">{pageTitle}</h1>
+         <h1 className="text-xl font-semibold tracking-tight">{pageTitle}</h1>
       </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-            <Avatar className="h-10 w-10">
+           <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Avatar className="h-10 w-10 border-2 border-primary/50">
               <AvatarImage src="https://picsum.photos/100/100" alt="User Avatar" />
               <AvatarFallback>U</AvatarFallback>
             </Avatar>
-          </Button>
+          </motion.button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuLabel>
@@ -164,12 +168,25 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
   return (
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
-        <main className="flex-1 p-4 md:p-6">{children}</main>
+        <main className="flex-1 p-4 md:p-6 lg:p-8">
+           <AnimatePresence mode="wait">
+              <motion.div
+                key={pathname}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );
