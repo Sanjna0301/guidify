@@ -31,7 +31,7 @@ export default function CareerPathsPage() {
                   <AccordionTrigger className="font-semibold"><Building className="mr-2 h-4 w-4"/>Industries</AccordionTrigger>
                   <AccordionContent>
                     <ul className="list-disc space-y-1 pl-5">
-                      {path.details.industries.map((item, index) => <li key={index}>{item}</li>)}
+                      {path.details.industries.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
@@ -39,7 +39,7 @@ export default function CareerPathsPage() {
                   <AccordionTrigger className="font-semibold"><Briefcase className="mr-2 h-4 w-4"/>Potential Jobs</AccordionTrigger>
                   <AccordionContent>
                     <ul className="list-disc space-y-1 pl-5">
-                      {path.details.jobs.map((item, index) => <li key={index}>{item}</li>)}
+                      {path.details.jobs.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
@@ -47,7 +47,7 @@ export default function CareerPathsPage() {
                   <AccordionTrigger className="font-semibold"><University className="mr-2 h-4 w-4"/>Higher Education</AccordionTrigger>
                   <AccordionContent>
                     <ul className="list-disc space-y-1 pl-5">
-                      {path.details.higherEducation.map((item, index) => <li key={index}>{item}</li>)}
+                      {path.details.higherEducation.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
