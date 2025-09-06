@@ -83,8 +83,7 @@ export const post12thPaths = {
             { name: "BBA/BMS", link: "https://www.shiksha.com/bba/bms-chp" },
             { name: "BCA (IT and Software)", link: "https://www.shiksha.com/it-software/bca-chp" },
             { name: "Chartered Accountancy (CA)", link: "https://www.shiksha.com/accounting-commerce/ca-chp" },
-            { name: "Company Secretary (CS)", link: "https://www
-.shiksha.com/accounting-commerce/company-secretary-chp" }
+            { name: "Company Secretary (CS)", link: "https://www.shiksha.com/accounting-commerce/company-secretary-chp" }
         ],
         exams: [
             { name: "ICAI", description: "For Chartered Accountancy", link: "https://www.icai.org/" },
@@ -103,7 +102,7 @@ export const post12thPaths = {
             { name: "BSc in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bsc-in-hospitality-travel-chp" },
             { name: "BSc in Design", link: "https://www.shiksha.com/design/bsc-in-design-chp" },
             { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://www.shiksha.com/mass-communication-media/bjmc-chp" },
-            { name: "BHM in Hospitality & Travel", link: "https://wwws.shiksha.com/hospitality-travel/bhm-chp" },
+            { name: "BHM in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bhm-chp" },
             { name: "Bachelor of Journalism (BJ)", link: "https://www.shiksha.com/mass-communication-media/bachelor-of-journalism-bj-chp" },
             { name: "Bachelor of Mass Media (BMM)", link: "https://www.shiksha.com/mass-communication-media/bmm-chp" },
             { name: "BA in Animation", link: "https://www.shiksha.com/animation/ba-in-animation-chp" },
