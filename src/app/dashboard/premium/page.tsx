@@ -1,5 +1,12 @@
+
+'use client';
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { CheckCircle } from "lucide-react";
 
 const premiumFeatures = [
@@ -12,6 +19,8 @@ const premiumFeatures = [
 ];
 
 export default function PremiumPage() {
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annually">("monthly");
+
   return (
     <div className="max-w-4xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -29,10 +38,24 @@ export default function PremiumPage() {
                 <CardTitle className="text-3xl font-bold">Guidify Premium</CardTitle>
                 <CardDescription>Supercharge your learning experience.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
+                <div className="flex items-center justify-center space-x-4">
+                    <Label htmlFor="billing-cycle" className={billingCycle === 'monthly' ? 'text-foreground' : 'text-muted-foreground'}>Monthly</Label>
+                    <Switch 
+                        id="billing-cycle" 
+                        checked={billingCycle === 'annually'}
+                        onCheckedChange={(checked) => setBillingCycle(checked ? 'annually' : 'monthly')}
+                    />
+                    <Label htmlFor="billing-cycle" className={billingCycle === 'annually' ? 'text-foreground' : 'text-muted-foreground'}>Annually</Label>
+                    <Badge variant="secondary">Save 20%</Badge>
+                </div>
+
                 <div className="text-center">
-                    <p><span className="text-4xl font-extrabold">$9.99</span><span className="text-muted-foreground">/month</span></p>
-                    <p className="text-sm text-muted-foreground mt-1">or $99 annually (Save 20%)</p>
+                    {billingCycle === 'monthly' ? (
+                        <p><span className="text-4xl font-extrabold">$9.99</span><span className="text-muted-foreground">/month</span></p>
+                    ) : (
+                        <p><span className="text-4xl font-extrabold">$99</span><span className="text-muted-foreground">/year</span></p>
+                    )}
                 </div>
                 <ul className="space-y-3">
                     {premiumFeatures.map((feature, index) => (
