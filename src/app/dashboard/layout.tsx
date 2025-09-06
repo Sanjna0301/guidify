@@ -62,6 +62,7 @@ const navigationItems = [
   { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
   { href: "/dashboard/mentors", icon: Users, label: "Mentors" },
   { href: "/dashboard/study-buddies", icon: UsersRound, label: "Study Buddies" },
+  { href: "/dashboard/profile", icon: User, label: "Profile" },
 ];
 
 const premiumItem = { href: "/dashboard/premium", icon: Sparkles, label: "Go Premium" };
@@ -77,7 +78,7 @@ function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {navigationItems.map((item) => (
+          {navigationItems.filter(item => item.href !== '/dashboard/profile').map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton asChild isActive={pathname === item.href} tooltip={item.label}>
                 <Link href={item.href}>
@@ -232,9 +233,11 @@ function AppHeader() {
                 <p className="font-medium">student@guidify.com</p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/profile">
                 <User className="mr-2 h-4 w-4" />
                 <span>Profile</span>
+              </Link>
             </DropdownMenuItem>
             <ThemeCustomizer />
             <DropdownMenuSeparator />
