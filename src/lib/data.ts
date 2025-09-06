@@ -55,12 +55,12 @@ export const streams = [
 export const post12thPaths = {
     science: {
         courses: [
-            { name: "BE/B.Tech", link: "https://www.shiksha.com/engineering/b-tech-bachelor-of-technology-chp", specializations: ["Computer Science", "Mechanical", "Electrical", "Civil", "IT", "Aerospace"] },
-            { name: "Bachelor of Architecture (B.Arch)", link: "https://www.shiksha.com/architecture-planning/b-arch-bachelor-of-architecture-chp" },
-            { name: "BSc (Science)", link: "https://www.shiksha.com/science/bsc-bachelor-of-science-chp", specializations: ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology"] },
-            { name: "BCA (IT & Software)", link: "https://www.shiksha.com/it-software/bca-bachelor-of-computer-applications-chp" },
-            { name: "MBBS", link: "https://www.shiksha.com/medicine-health-sciences/mbbs-bachelor-of-medicine-bachelor-of-surgery-chp" },
-            { name: "Bachelor of Pharmacy (B.Pharma)", link: "https://www.shiksha.com/medicine-health-sciences/bpharma-bachelor-of-pharmacy-chp" }
+            { name: "BE/B.Tech", link: "https://www.careers360.com/courses/b-tech-bachelor-of-technology", specializations: ["Computer Science", "Mechanical", "Electrical", "Civil", "IT", "Aerospace"] },
+            { name: "Bachelor of Architecture (B.Arch)", link: "https://www.careers360.com/courses/b-arch-bachelor-of-architecture" },
+            { name: "BSc (Science)", link: "https://collegedunia.com/courses/bachelor-of-science-bsc", specializations: ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology"] },
+            { name: "BCA (IT & Software)", link: "https://www.careers360.com/courses/bca-bachelor-of-computer-applications" },
+            { name: "MBBS", link: "https://collegedunia.com/courses/bachelor-of-medicine-bachelor-of-surgery-mbbs" },
+            { name: "Bachelor of Pharmacy (B.Pharma)", link: "https://www.careers360.com/courses/b-pharm-bachelor-of-pharmacy" }
         ],
         exams: [
             { name: "JEE Main & Advanced", description: "For Engineering (IITs, NITs)", link: "https://jeemain.nta.nic.in/" },
@@ -72,9 +72,9 @@ export const post12thPaths = {
     },
     commerce: {
         courses: [
-            { name: "BCom (Hons)", link: "https://www.shiksha.com/accounting-commerce/b-com-hons-chp" },
-            { name: "BCom (General)", link: "https://www.shiksha.com/accounting-commerce/b-com-bachelor-of-commerce-chp" },
-            { name: "BBA/BMS", link: "https://www.shiksha.com/bba/bba-bachelor-of-business-administration-chp", specializations: ["Finance", "Marketing", "Human Resources"] },
+            { name: "BCom (Hons)", link: "https://collegedunia.com/courses/bachelor-of-commerce-bcom-hons" },
+            { name: "BCom (General)", link: "https://www.careers360.com/courses/bcom-bachelor-of-commerce" },
+            { name: "BBA/BMS", link: "https://www.careers360.com/courses/bba-bachelor-of-business-administration", specializations: ["Finance", "Marketing", "Human Resources"] },
             { name: "Chartered Accountancy (CA)", link: "https://www.icai.org/" },
             { name: "Company Secretary (CS)", link: "https://www.icsi.edu/" }
         ],
@@ -86,12 +86,12 @@ export const post12thPaths = {
     },
     arts: {
         courses: [
-            { name: "BA (Humanities & Social Sciences)", link: "https://www.shiksha.com/humanities-social-sciences/ba-bachelor-of-arts-chp", specializations: ["History", "Political Science", "Sociology", "Psychology", "Economics"] },
-            { name: "BA in Arts (Fine/Visual/Performing)", link: "https://www.shiksha.com/arts-fine-visual-performing/bachelor-of-fine-arts-bfa-chp" },
-            { name: "BDes in Design", link: "https://www.shiksha.com/design/b-des-bachelor-of-design-chp", specializations: ["Fashion Design", "Product Design", "Graphic Design"] },
-            { name: "BA LLB (Integrated Law)", link: "https://www.shiksha.com/law/ba-llb-chp" },
-            { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://www.shiksha.com/mass-communication-media/bjmc-bachelor-of-journalism-and-mass-communication-chp" },
-            { name: "BHM in Hospitality & Travel", link: "https://www.shiksha.com/hospitality-travel/bhm-bachelor-of-hotel-management-chp" },
+            { name: "BA (Humanities & Social Sciences)", link: "https://www.careers360.com/courses/bachelor-of-arts-ba", specializations: ["History", "Political Science", "Sociology", "Psychology", "Economics"] },
+            { name: "BA in Arts (Fine/Visual/Performing)", link: "https://collegedunia.com/courses/bachelor-of-arts-ba-fine-arts" },
+            { name: "BDes in Design", link: "https://www.careers360.com/courses/b-des-bachelor-of-design", specializations: ["Fashion Design", "Product Design", "Graphic Design"] },
+            { name: "BA LLB (Integrated Law)", link: "https://www.careers360.com/courses/ba-llb-dual-degree" },
+            { name: "Bachelor of Journalism & Mass Communication (BJMC)", link: "https://collegedunia.com/courses/bachelor-of-journalism-and-mass-communication-bjmc" },
+            { name: "BHM in Hospitality & Travel", link: "https://www.careers360.com/courses/bhm-bachelor-of-hotel-management" },
         ],
         exams: [
             { name: "CLAT, AILET, LSAT", description: "For Law Admissions", link: "https://consortiumofnlus.ac.in/" },
