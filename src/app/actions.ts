@@ -2,6 +2,7 @@
 
 import { personalizedCourseRecommendations, PersonalizedCourseRecommendationsInput } from "@/ai/flows/personalized-course-recommendations";
 import { getStudyMaterialSuggestions, StudyMaterialSuggestionsInput } from "@/ai/flows/ai-study-material-suggestions";
+import { getSkillOfTheDay, SkillOfTheDayInput } from "@/ai/flows/skill-of-the-day";
 
 export async function getCourseRecommendations(input: PersonalizedCourseRecommendationsInput) {
   try {
@@ -20,5 +21,15 @@ export async function getStudySuggestions(input: StudyMaterialSuggestionsInput) 
   } catch (error) {
     console.error(error);
     return { success: false, error: "Failed to get study material suggestions." };
+  }
+}
+
+export async function fetchSkillOfTheDay(input: SkillOfTheDayInput) {
+  try {
+    const result = await getSkillOfTheDay(input);
+    return { success: true, data: result };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: "Failed to get skill of the day." };
   }
 }
