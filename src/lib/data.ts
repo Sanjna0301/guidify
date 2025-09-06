@@ -106,36 +106,39 @@ export const post12thPaths = {
 export const colleges = [
   {
     id: 1,
-    name: "Delhi University",
+    name: "University of Delhi (DU)",
     location: "New Delhi, Delhi",
     cutOff: "95-99%",
     medium: "English, Hindi",
-    facilities: ["Hostel", "Library", "Labs", "Wi-Fi"],
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Sports"],
     programs: ["B.Sc.", "B.Com.", "B.A."],
     image: "https://picsum.photos/600/400?random=1",
-    "data-ai-hint": "university campus"
+    "data-ai-hint": "university campus",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14002.52766324673!2d77.2029517444319!3d28.67087958448984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd068ae3ef1d%3A0x8673321494a8785!2sUniversity%20of%20Delhi!5e0!3m2!1sen!2sin!4v1700000000001"
   },
   {
     id: 2,
-    name: "Mumbai University",
+    name: "University of Mumbai",
     location: "Mumbai, Maharashtra",
     cutOff: "92-98%",
     medium: "English, Marathi",
-    facilities: ["Library", "Labs", "Wi-Fi"],
+    facilities: ["Library", "Labs", "Wi-Fi", "Canteen"],
     programs: ["B.Sc.", "B.Com.", "BBA"],
     image: "https://picsum.photos/600/400?random=2",
-    "data-ai-hint": "college building"
+    "data-ai-hint": "college building",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.673891458925!2d72.8336338148998!3d18.98935398713745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ceec3c8f8d67%3A0x4c2174a73644b77!2sUniversity%20of%20Mumbai!5e0!3m2!1sen!2sin!4v1700000000002"
   },
   {
     id: 3,
-    name: "Banaras Hindu University",
+    name: "Banaras Hindu University (BHU)",
     location: "Varanasi, Uttar Pradesh",
     cutOff: "Entrance Exam Based",
     medium: "English, Hindi",
     facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Hospital"],
-    programs: ["B.Sc.", "B.A.", "B.Com."],
+    programs: ["B.Sc.", "B.A.", "B.Com.", "B.Tech"],
     image: "https://picsum.photos/600/400?random=3",
-    "data-ai-hint": "historic university"
+    "data-ai-hint": "historic university",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115408.35829910419!2d82.89801014335937!3d25.26767570000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e322364211111%3A0x51a6699335d5756a!2sBanaras%20Hindu%20University!5e0!3m2!1sen!2sin!4v1700000000003"
   },
   {
     id: 4,
@@ -143,10 +146,11 @@ export const colleges = [
     location: "Kolkata, West Bengal",
     cutOff: "90-97%",
     medium: "English, Bengali",
-    facilities: ["Library", "Labs"],
+    facilities: ["Library", "Labs", "Hostel"],
     programs: ["B.Sc.", "B.A.", "B.Com."],
     image: "https://picsum.photos/600/400?random=4",
-    "data-ai-hint": "old campus"
+    "data-ai-hint": "old campus",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.159334795914!2d88.3614828154133!3d22.57321078518296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027641865c4f6d%3A0x1d368943f11059c2!2sUniversity%20of%20Calcutta!5e0!3m2!1sen!2sin!4v1700000000004"
   },
    {
     id: 5,
@@ -157,7 +161,8 @@ export const colleges = [
     facilities: ["Hostel", "Library", "Wi-Fi", "Sports Complex"],
     programs: ["B.A. (Hons.) in Foreign Languages", "Integrated B.Sc-M.Sc"],
     image: "https://picsum.photos/600/400?random=5",
-    "data-ai-hint": "modern university"
+    "data-ai-hint": "modern university",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14018.36855194488!2d77.1601614444274!3d28.55243144211153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1dfa9814a511%3A0x1aaa71342a433533!2sJawaharlal%20Nehru%20University!5e0!3m2!1sen!2sin!4v1700000000005"
   },
   {
     id: 6,
@@ -166,9 +171,46 @@ export const colleges = [
     cutOff: "Entrance Exam Based (TNEA)",
     medium: "English",
     facilities: ["Hostel", "Library", "Labs", "Wi-Fi"],
-    programs: ["B.E.", "B.Tech"],
+    programs: ["B.E.", "B.Tech", "M.Tech"],
     image: "https://picsum.photos/600/400?random=6",
-    "data-ai-hint": "engineering college"
+    "data-ai-hint": "engineering college",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.214151307133!2d80.2363114148225!3d13.02220499082264!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52679f0d4a72db%3A0x69315a5ba3eb4648!2sAnna%20University!5e0!3m2!1sen!2sin!4v1700000000006"
+  },
+  {
+    id: 7,
+    name: "IIT Bombay",
+    location: "Mumbai, Maharashtra",
+    cutOff: "JEE Advanced",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Sports"],
+    programs: ["B.Tech", "M.Tech", "B.Des"],
+    image: "https://picsum.photos/600/400?random=7",
+    "data-ai-hint": "tech institute",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.9696957813736!2d72.9135081148914!3d19.10901598706915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c7f353a55555%3A0xdd2427f7b34b86c!2sIndian%20Institute%20of%20Technology%20Bombay!5e0!3m2!1sen!2sin!4v1700000000007"
+  },
+  {
+    id: 8,
+    name: "IIT Madras",
+    location: "Chennai, Tamil Nadu",
+    cutOff: "JEE Advanced",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Research Park"],
+    programs: ["B.Tech", "Dual Degree", "M.Sc"],
+    image: "https://picsum.photos/600/400?random=8",
+    "data-ai-hint": "research park",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.618641778938!2d80.2295624148222!3d12.99628049084003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52670000000001%3A0x1b8cd33a61f8f537!2sIndian%20Institute%20of%20Technology%20Madras!5e0!3m2!1sen!2sin!4v1700000000008"
+  },
+  {
+    id: 9,
+    name: "Jadavpur University",
+    location: "Kolkata, West Bengal",
+    cutOff: "Entrance Exam (WBJEE)",
+    medium: "English, Bengali",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi"],
+    programs: ["B.E.", "B.A.", "B.Sc."],
+    image: "https://picsum.photos/600/400?random=9",
+    "data-ai-hint": "university building",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.452792336338!2d88.3683838154124!3d22.52488318520845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02713f2ff1123f%3A0x675a8947ac527c9!2sJadavpur%20University!5e0!3m2!1sen!2sin!4v1700000000009"
   }
 ];
 
