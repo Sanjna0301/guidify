@@ -50,6 +50,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/ui/logo";
 
 const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
@@ -72,14 +73,7 @@ function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md">
-            <Compass className="h-6 w-6" />
-          </div>
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 0.3 }}>
-            <span className="text-xl font-bold tracking-tight">Guidify</span>
-          </motion.div>
-        </div>
+        <Logo />
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
@@ -126,10 +120,13 @@ const THEME_COLORS = [
 ];
 
 function ThemeCustomizer() {
-    const [activeColor, setActiveColor] = useState(THEME_COLORS[0].name);
+    const [activeColor, setActiveColor] = useState<string | null>(null);
 
     useEffect(() => {
-        const savedColor = localStorage.getItem('theme_color') || THEME_COLORS[0].name;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+
+        const savedColor = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
         const color = THEME_COLORS.find(c => c.name === savedColor) || THEME_COLORS[0];
         setActiveColor(color.name);
         document.documentElement.style.setProperty('--primary', color.hsl);
@@ -137,8 +134,12 @@ function ThemeCustomizer() {
 
     const handleColorChange = (color: typeof THEME_COLORS[0]) => {
         setActiveColor(color.name);
-        localStorage.setItem('theme_color', color.name);
+        localStorage.setItem('theme_color_name', color.name);
         document.documentElement.style.setProperty('--primary', color.hsl);
+    }
+
+    if (!activeColor) {
+        return null; // Don't render until the color is loaded from localStorage
     }
 
     return (
@@ -150,8 +151,11 @@ function ThemeCustomizer() {
                      <button
                         key={color.name}
                         onClick={() => handleColorChange(color)}
-                        className="h-7 w-7 rounded-full border-2 transition-transform hover:scale-110"
-                        style={{ backgroundColor: `hsl(${color.hsl})`, borderColor: activeColor === color.name ? `hsl(${color.hsl})` : 'transparent' }}
+                        className="h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 flex items-center justify-center"
+                        style={{ 
+                            backgroundColor: `hsl(${color.hsl})`, 
+                            borderColor: activeColor === color.name ? `hsl(${color.hsl})` : 'transparent' 
+                        }}
                         aria-label={`Select ${color.name} theme`}
                     >
                         {activeColor === color.name && <Check className="h-4 w-4 text-primary-foreground" />}
@@ -163,7 +167,7 @@ function ThemeCustomizer() {
 }
 
 function ThemeToggle() {
-    const [theme, setTheme] = useState('light');
+    const [theme, setTheme] = useState<string | null>(null);
 
     useEffect(() => {
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -177,9 +181,13 @@ function ThemeToggle() {
         localStorage.setItem('theme', newTheme);
         document.documentElement.classList.toggle('dark', newTheme === 'dark');
     };
+    
+    if (theme === null) {
+      return null;
+    }
 
     return (
-        <Button variant="ghost" size="icon" onClick={toggleTheme}>
+        <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
             <Sun className="h-6 w-6 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             <span className="sr-only">Toggle theme</span>

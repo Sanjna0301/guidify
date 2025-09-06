@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { Compass, Mail, Lock } from 'lucide-react';
+import { Mail, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Logo } from '@/components/ui/logo';
 
 export default function LoginPage() {
   return (
@@ -18,13 +19,9 @@ export default function LoginPage() {
       >
       <Card className="w-full max-w-md shadow-2xl border-primary/20">
         <CardHeader className="text-center">
-            <motion.div 
-              className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary"
-              animate={{ rotate: [0, 360], scale: [1, 1.1, 1] }}
-              transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity, repeatDelay: 5 }}
-            >
-              <Compass className="h-8 w-8" />
-            </motion.div>
+            <div className="flex justify-center mb-4">
+                <Logo />
+            </div>
           <CardTitle className="text-3xl font-bold">Welcome to Guidify</CardTitle>
           <CardDescription>Your personal guide to a brighter future.</CardDescription>
         </CardHeader>
