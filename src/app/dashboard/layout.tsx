@@ -21,6 +21,8 @@ import {
   School,
   Sun,
   Moon,
+  Palette,
+  Check,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -115,6 +117,51 @@ function AppSidebar() {
   );
 }
 
+const THEME_COLORS = [
+    { name: 'Teal', hsl: '195 85% 41%' },
+    { name: 'Blue', hsl: '221 83% 53%' },
+    { name: 'Rose', hsl: '347 77% 50%' },
+    { name: 'Green', hsl: '142 71% 45%' },
+    { name: 'Orange', hsl: '25 95% 53%' },
+];
+
+function ThemeCustomizer() {
+    const [activeColor, setActiveColor] = useState(THEME_COLORS[0].name);
+
+    useEffect(() => {
+        const savedColor = localStorage.getItem('theme_color') || THEME_COLORS[0].name;
+        const color = THEME_COLORS.find(c => c.name === savedColor) || THEME_COLORS[0];
+        setActiveColor(color.name);
+        document.documentElement.style.setProperty('--primary', color.hsl);
+    }, []);
+
+    const handleColorChange = (color: typeof THEME_COLORS[0]) => {
+        setActiveColor(color.name);
+        localStorage.setItem('theme_color', color.name);
+        document.documentElement.style.setProperty('--primary', color.hsl);
+    }
+
+    return (
+        <div>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="flex items-center gap-2"><Palette className="h-4 w-4" /> Theme Color</DropdownMenuLabel>
+            <div className="grid grid-cols-5 gap-2 px-2 py-1.5">
+                {THEME_COLORS.map(color => (
+                     <button
+                        key={color.name}
+                        onClick={() => handleColorChange(color)}
+                        className="h-7 w-7 rounded-full border-2 transition-transform hover:scale-110"
+                        style={{ backgroundColor: `hsl(${color.hsl})`, borderColor: activeColor === color.name ? `hsl(${color.hsl})` : 'transparent' }}
+                        aria-label={`Select ${color.name} theme`}
+                    >
+                        {activeColor === color.name && <Check className="h-4 w-4 text-primary-foreground" />}
+                    </button>
+                ))}
+            </div>
+        </div>
+    )
+}
+
 function ThemeToggle() {
     const [theme, setTheme] = useState('light');
 
@@ -181,6 +228,7 @@ function AppHeader() {
                 <User className="mr-2 h-4 w-4" />
                 <span>Profile</span>
             </DropdownMenuItem>
+            <ThemeCustomizer />
             <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                 <Link href="/">
