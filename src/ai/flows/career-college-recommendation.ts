@@ -9,44 +9,14 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const QuestionAnswerSchema = z.object({
-  question: z.string(),
-  answer: z.string(),
-});
-
-export const CareerCollegeRecommendationInputSchema = z.object({
-  academicInterests: z.array(QuestionAnswerSchema),
-  skillsAssessment: z.array(QuestionAnswerSchema),
-  careerGoals: z.array(QuestionAnswerSchema),
-  workEnvironment: z.array(QuestionAnswerSchema),
-  futureAspirations: z.array(QuestionAnswerSchema),
-});
-export type CareerCollegeRecommendationInput = z.infer<typeof CareerCollegeRecommendationInputSchema>;
-
-const RecommendationSchema = z.object({
-    type: z.enum(['Bachelor Degree', 'Diploma Course', 'Professional Course', 'Skill-based Program']),
-    name: z.string().describe('The specific name of the course or program (e.g., "B.Tech in Computer Science", "Diploma in Digital Marketing").'),
-    reasoning: z.string().describe('A detailed explanation of why this course is recommended, linking back to the user\'s answers.'),
-    potentialCareers: z.array(z.string()).describe('A list of potential career paths after completing this course.'),
-});
-
-export const CareerCollegeRecommendationOutputSchema = z.object({
-  scores: z.object({
-    technology: z.number().describe('A score from 0 to 100 for the Technology/Engineering field.'),
-    business: z.number().describe('A score from 0 to 100 for the Business/Commerce field.'),
-    humanities: z.number().describe('A score from 0 to 100 for the Arts/Humanities field.'),
-    healthcare: z.number().describe('A score from 0 to 100 for the Healthcare/Medical field.'),
-    vocational: z.number().describe('A score from 0 to 100 for Vocational/Skill-based fields.'),
-  }),
-  recommendations: z.array(RecommendationSchema).describe('A list of 3-4 diverse and personalized recommendations.'),
-  actionableNextSteps: z.array(z.string()).describe('A list of 3-4 concrete, actionable steps the student can take next.'),
-});
-export type CareerCollegeRecommendationOutput = z.infer<typeof CareerCollegeRecommendationOutputSchema>;
+import { 
+    CareerCollegeRecommendationInputSchema, 
+    CareerCollegeRecommendationOutputSchema, 
+    type CareerCollegeRecommendationInput 
+} from '@/ai/schemas/recommendation-schemas';
 
 
-export async function careerCollegeRecommendation(input: CareerCollegeRecommendationInput): Promise<CareerCollegeRecommendationOutput> {
+export async function careerCollegeRecommendation(input: CareerCollegeRecommendationInput): Promise<import("@/ai/schemas/recommendation-schemas").CareerCollegeRecommendationOutput> {
   return careerCollegeRecommendationFlow(input);
 }
 

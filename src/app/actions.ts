@@ -1,14 +1,15 @@
 
 "use server";
 
-import { streamRecommendation, StreamRecommendationInput } from "@/ai/flows/stream-recommendation";
-import { careerCollegeRecommendation, CareerCollegeRecommendationInput } from "@/ai/flows/career-college-recommendation";
+import { streamRecommendation } from "@/ai/flows/stream-recommendation";
+import { careerCollegeRecommendation } from "@/ai/flows/career-college-recommendation";
 import { getStudyMaterialSuggestions, StudyMaterialSuggestionsInput } from "@/ai/flows/ai-study-material-suggestions";
 import { getSkillOfTheDay, SkillOfTheDayInput } from "@/ai/flows/skill-of-the-day";
 import { getDayInTheLife, DayInTheLifeInput } from "@/ai/flows/day-in-the-life";
 import { generateStudySchedule, GenerateStudyScheduleInput } from "@/ai/flows/generate-study-schedule";
 import { generateFlashcards, GenerateFlashcardsInput } from "@/ai/flows/generate-flashcards";
 import { getCampusTour, CampusTourInput } from "@/ai/flows/campus-tour-guide";
+import { StreamRecommendationInput, CareerCollegeRecommendationInput } from "@/ai/schemas/recommendation-schemas";
 
 
 export async function getStreamRecommendations(input: StreamRecommendationInput) {

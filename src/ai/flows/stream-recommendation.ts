@@ -9,43 +9,13 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {
+    StreamRecommendationInputSchema,
+    StreamRecommendationOutputSchema,
+    type StreamRecommendationInput
+} from '@/ai/schemas/recommendation-schemas';
 
-const QuestionAnswerSchema = z.object({
-  question: z.string(),
-  answer: z.string(),
-});
-
-export const StreamRecommendationInputSchema = z.object({
-  interests: z.array(QuestionAnswerSchema),
-  aptitude: z.array(QuestionAnswerSchema),
-  personality: z.array(QuestionAnswerSchema),
-  learningStyle: z.array(QuestionAnswerSchema),
-  careerPreferences: z.array(QuestionAnswerSchema),
-});
-export type StreamRecommendationInput = z.infer<typeof StreamRecommendationInputSchema>;
-
-export const StreamRecommendationOutputSchema = z.object({
-  scores: z.object({
-    science: z.number().describe('A score from 0 to 100 indicating suitability for the Science stream.'),
-    commerce: z.number().describe('A score from 0 to 100 indicating suitability for the Commerce stream.'),
-    arts: z.number().describe('A score from 0 to 100 indicating suitability for the Arts/Humanities stream.'),
-  }),
-  primaryRecommendation: z.object({
-    stream: z.enum(['Science', 'Commerce', 'Arts/Humanities', 'Vocational']),
-    reasoning: z.string().describe('A detailed explanation of why this is the top recommended stream, based on the user\'s answers.'),
-    suggestedSubjects: z.array(z.string()).describe('A list of suggested core and elective subjects for this stream.'),
-    potentialCareers: z.array(z.string()).describe('A list of potential career paths related to this stream.'),
-  }),
-  secondaryRecommendation: z.object({
-    stream: z.enum(['Science', 'Commerce', 'Arts/Humanities', 'Vocational']),
-    reasoning: z.string().describe('A detailed explanation of why this is a good alternative stream.'),
-  }).optional(),
-  actionableNextSteps: z.array(z.string()).describe('A list of 3-4 concrete, actionable steps the student can take next.'),
-});
-export type StreamRecommendationOutput = z.infer<typeof StreamRecommendationOutputSchema>;
-
-export async function streamRecommendation(input: StreamRecommendationInput): Promise<StreamRecommendationOutput> {
+export async function streamRecommendation(input: StreamRecommendationInput): Promise<import("@/ai/schemas/recommendation-schemas").StreamRecommendationOutput> {
   return streamRecommendationFlow(input);
 }
 

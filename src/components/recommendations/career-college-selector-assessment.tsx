@@ -6,8 +6,8 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { careerCollegeRecommendation } from '@/app/actions';
-import type { CareerCollegeRecommendationOutput, CareerCollegeRecommendationInput } from '@/ai/flows/career-college-recommendation';
+import { getCareerCollegeRecommendations } from '@/app/actions';
+import type { CareerCollegeRecommendationOutput, CareerCollegeRecommendationInput } from '@/ai/schemas/recommendation-schemas';
 
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -217,7 +217,7 @@ export function CareerCollegeSelectorAssessment() {
             futureAspirations: formatAnswers(questions.futureAspirations),
         }
 
-        const response = await careerCollegeRecommendation(input);
+        const response = await getCareerCollegeRecommendations(input);
         setIsLoading(false);
 
         if (response.success && response.data) {
@@ -329,4 +329,3 @@ export function CareerCollegeSelectorAssessment() {
         </FormProvider>
     );
 }
-

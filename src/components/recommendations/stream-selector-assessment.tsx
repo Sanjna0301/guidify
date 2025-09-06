@@ -7,13 +7,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getStreamRecommendations } from '@/app/actions';
-import type { StreamRecommendationOutput, StreamRecommendationInput } from '@/ai/flows/stream-recommendation';
+import type { StreamRecommendationOutput, StreamRecommendationInput } from '@/ai/schemas/recommendation-schemas';
 
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, UserCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
@@ -52,7 +52,7 @@ const questions = {
     { id: 'C1', q: 'Ideally, you would like a career that involves:', o: ['Innovation and creating new things', 'Helping and serving people', 'Managing and leading teams', 'Analyzing information and solving problems'] },
     { id: 'C2', q: 'Which work environment sounds most appealing?', o: ['A quiet office or library', 'A bustling, collaborative workspace', 'A laboratory or research facility', 'Out in the field or traveling'] },
     { id: 'C3', q: 'You are most motivated by:', o: ['Financial success and stability', 'Making a positive impact on society', 'Intellectual challenges and learning', 'Creative freedom and self-expression'] },
-    { id:C4, q: 'You prefer tasks that are:', o: ['Structured and predictable', 'Varied and unpredictable', 'Challenging and require deep thinking', 'Creative and allow for interpretation'] },
+    { id: 'C4', q: 'You prefer tasks that are:', o: ['Structured and predictable', 'Varied and unpredictable', 'Challenging and require deep thinking', 'Creative and allow for interpretation'] },
     { id: 'C5', q: 'In the future, you see yourself as:', o: ['An expert in a specialized field', 'An entrepreneur or business owner', 'A creative artist or writer', 'A social activist or community leader'] },
   ],
 };
@@ -78,12 +78,6 @@ const steps = [
   { id: 'learningStyle', title: 'Your Learning Style', icon: BookOpen },
   { id: 'careerPreferences', title: 'Career Preferences', icon: Goal },
 ];
-
-function UserCircle({className}: {className?: string}) {
-  return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg>
-  )
-}
 
 function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, onReset: () => void }) {
     const chartData = [
