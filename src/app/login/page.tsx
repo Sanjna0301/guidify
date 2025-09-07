@@ -13,78 +13,64 @@ import { Logo } from '@/components/ui/logo';
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col lg:flex-row bg-background">
-      <div className="flex flex-1 items-center justify-center p-6 lg:p-8">
-         <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="w-full max-w-md"
-          >
-          <Card className="shadow-2xl lg:shadow-none lg:border-none lg:bg-transparent">
-            <CardHeader className="text-center">
-              <CardTitle className="text-3xl font-bold">Welcome Back</CardTitle>
-              <CardDescription>Sign in to continue your journey.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="email" type="email" placeholder="name@example.com" className="pl-10" defaultValue="student@guidify.com"/>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password">Password</Label>
-                    <Link href="#" className="text-sm font-medium text-primary hover:underline">
-                      Forgot password?
-                    </Link>
-                  </div>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="password" type="password" placeholder="••••••••" className="pl-10" defaultValue="password"/>
-                  </div>
-                </div>
-                <Button type="submit" className="w-full text-lg" size="lg" asChild>
-                    <Link href="/dashboard">
-                        Sign In
-                    </Link>
-                </Button>
-              </form>
-              <div className="mt-6 text-center text-sm text-muted-foreground">
-                Don&apos;t have an account?{' '}
-                <Link href="/signup" className="font-semibold text-primary hover:underline">
-                  Sign up
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+      <div className="flex items-center justify-center py-12">
+        <div className="mx-auto grid w-[350px] gap-6">
+          <div className="grid gap-2 text-center">
+            <Logo className="mb-4" />
+            <h1 className="text-3xl font-bold">Login</h1>
+            <p className="text-balance text-muted-foreground">
+              Enter your email below to login to your account
+            </p>
+          </div>
+          <div className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="m@example.com"
+                required
+                defaultValue="student@guidify.com"
+              />
+            </div>
+            <div className="grid gap-2">
+              <div className="flex items-center">
+                <Label htmlFor="password">Password</Label>
+                <Link
+                  href="/forgot-password"
+                  className="ml-auto inline-block text-sm underline"
+                >
+                  Forgot your password?
                 </Link>
               </div>
-            </CardContent>
-          </Card>
-          </motion.div>
-      </div>
-      <div className="relative hidden flex-1 items-center justify-center bg-gradient-to-br from-blue-100 via-teal-50 to-purple-100 dark:from-blue-900/20 dark:via-teal-900/10 dark:to-purple-900/20 p-10 text-primary-foreground lg:flex">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="absolute inset-0 z-0"
-            >
-            </motion.div>
-             <div className="relative z-10 flex flex-col items-center text-center">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  <Logo />
-                </motion.div>
-                <h1 className="mt-6 text-4xl font-bold text-foreground">Your Future Awaits</h1>
-                <p className="mt-2 max-w-sm text-foreground/80">
-                    Discover your path, connect with mentors, and achieve your academic goals with Guidify.
-                </p>
+              <Input id="password" type="password" required defaultValue="password"/>
             </div>
+            <Button type="submit" className="w-full" asChild>
+                <Link href="/dashboard">Login</Link>
+            </Button>
+            <Button variant="outline" className="w-full">
+              Login with Google
+            </Button>
+          </div>
+          <div className="mt-4 text-center text-sm">
+            Don&apos;t have an account?{' '}
+            <Link href="/signup" className="underline">
+              Sign up
+            </Link>
+          </div>
         </div>
+      </div>
+      <div className="hidden bg-muted lg:block">
+        <Image
+          src="https://picsum.photos/1200/800"
+          alt="Image"
+          width="1920"
+          height="1080"
+          className="h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+          data-ai-hint="happy students"
+        />
+      </div>
     </div>
-  );
+  )
 }
