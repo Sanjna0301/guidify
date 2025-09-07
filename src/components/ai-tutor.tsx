@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Bot, User, Send, Loader2, Sparkles } from "lucide-react";
 import { askAiTutor } from "@/app/actions";
-import { useToast } from "@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 type Message = {
