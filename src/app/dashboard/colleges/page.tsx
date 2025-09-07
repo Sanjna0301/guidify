@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,10 +10,19 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogClose } from '@/components/ui/dialog';
 import { colleges as allColleges } from '@/lib/data';
 import { fetchCampusTour } from '@/app/actions';
-import { MapPin, Search, Bot, Wand2, Loader2, School, Map } from 'lucide-react';
+import { MapPin, Search, Bot, Wand2, Loader2, School, Map, Filter, ArrowUpDown } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { EmptyState } from '@/components/ui/empty-state';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+
+type College = typeof allColleges[0];
+type SortKey = 'name_asc' | 'name_desc' | 'fees_asc' | 'fees_desc' | 'rank_asc' | 'rank_desc';
+
+
+const allPrograms = [...new Set(allColleges.flatMap(c => c.programs))];
+const allFacilities = [...new Set(allColleges.flatMap(c => c.facilities))];
 
 export default function CollegesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -22,11 +31,32 @@ export default function CollegesPage() {
   const [currentCollege, setCurrentCollege] = useState<string | null>(null);
   const { toast } = useToast();
 
+  const [selectedProgram, setSelectedProgram] = useState('all');
+  const [selectedFacility, setSelectedFacility] = useState('all');
+  const [sortKey, setSortKey] = useState<SortKey>('rank_asc');
 
-  const filteredColleges = allColleges.filter(college =>
-    college.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    college.location.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredAndSortedColleges = useMemo(() => {
+    let colleges = allColleges.filter(college =>
+      (college.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      college.location.toLowerCase().includes(searchTerm.toLowerCase())) &&
+      (selectedProgram === 'all' || college.programs.includes(selectedProgram)) &&
+      (selectedFacility === 'all' || college.facilities.includes(selectedFacility))
+    );
+
+    colleges.sort((a, b) => {
+        switch (sortKey) {
+            case 'name_asc': return a.name.localeCompare(b.name);
+            case 'name_desc': return b.name.localeCompare(a.name);
+            case 'fees_asc': return a.fees - b.fees;
+            case 'fees_desc': return b.fees - a.fees;
+            case 'rank_asc': return a.ranking - b.ranking;
+            case 'rank_desc': return b.ranking - a.ranking;
+            default: return 0;
+        }
+    });
+
+    return colleges;
+  }, [searchTerm, selectedProgram, selectedFacility, sortKey]);
   
   const handleTakeTour = async (collegeName: string) => {
     setIsTourLoading(true);
@@ -50,23 +80,71 @@ export default function CollegesPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Government Colleges Directory</h1>
-        <p className="text-muted-foreground">Find information about government colleges near you.</p>
+        <p className="text-muted-foreground">Find information about government colleges across India.</p>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-        <Input
-          type="text"
-          placeholder="Search by college name or location..."
-          className="w-full max-w-lg pl-10"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+      <Card className="p-4 sm:p-6 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div className="lg:col-span-2 space-y-2">
+                <Label htmlFor='search-college'>Search College</Label>
+                <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input
+                        id="search-college"
+                        type="text"
+                        placeholder="Search by college name or location..."
+                        className="w-full pl-10"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
+            </div>
+            <div className="space-y-2">
+                 <Label>Filter by Program</Label>
+                 <Select value={selectedProgram} onValueChange={setSelectedProgram}>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="All Programs" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="all">All Programs</SelectItem>
+                        {allPrograms.map(prog => <SelectItem key={prog} value={prog}>{prog}</SelectItem>)}
+                    </SelectContent>
+                </Select>
+            </div>
+             <div className="space-y-2">
+                 <Label>Filter by Facility</Label>
+                 <Select value={selectedFacility} onValueChange={setSelectedFacility}>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="All Facilities" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="all">All Facilities</SelectItem>
+                        {allFacilities.map(fac => <SelectItem key={fac} value={fac}>{fac}</SelectItem>)}
+                    </SelectContent>
+                </Select>
+            </div>
+             <div className="lg:col-start-4 space-y-2">
+                 <Label>Sort By</Label>
+                 <Select value={sortKey} onValueChange={(value) => setSortKey(value as SortKey)}>
+                    <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Sort by..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="rank_asc">Ranking: Low to High</SelectItem>
+                        <SelectItem value="rank_desc">Ranking: High to Low</SelectItem>
+                        <SelectItem value="name_asc">Name: A to Z</SelectItem>
+                        <SelectItem value="name_desc">Name: Z to A</SelectItem>
+                        <SelectItem value="fees_asc">Fees: Low to High</SelectItem>
+                        <SelectItem value="fees_desc">Fees: High to Low</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+        </div>
+      </Card>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredColleges.length > 0 ? (
-          filteredColleges.map((college) => (
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {filteredAndSortedColleges.length > 0 ? (
+          filteredAndSortedColleges.map((college) => (
             <Card key={college.id} className="overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col">
               <div className="relative h-48 w-full">
                 <Image
@@ -81,12 +159,17 @@ export default function CollegesPage() {
               <CardHeader>
                 <CardTitle>{college.name}</CardTitle>
                 <p className="text-sm text-muted-foreground flex items-center gap-1"><MapPin className="h-4 w-4" />{college.location}</p>
+                 <div className="flex items-center gap-4 text-xs text-muted-foreground pt-1">
+                    <span>Rank: #{college.ranking}</span>
+                    <span>Fees: ₹{college.fees.toLocaleString()}/year</span>
+                </div>
               </CardHeader>
               <CardContent className="flex-grow">
                 <div className="flex flex-wrap gap-2">
-                  {college.programs.map((prog) => (
+                  {college.programs.slice(0, 4).map((prog) => (
                     <Badge key={prog} variant="secondary">{prog}</Badge>
                   ))}
+                  {college.programs.length > 4 && <Badge variant="secondary">+{college.programs.length - 4} more</Badge>}
                 </div>
               </CardContent>
               <CardFooter>
@@ -102,6 +185,8 @@ export default function CollegesPage() {
                     <div className="grid md:grid-cols-2 gap-8 py-4">
                       <div className="space-y-4">
                           <div className="grid grid-cols-2 gap-2 text-sm">
+                            <p className="font-semibold">NIRF Ranking:</p><p>#{college.ranking}</p>
+                            <p className="font-semibold">Avg. Annual Fees:</p><p>₹{college.fees.toLocaleString()}</p>
                             <p className="font-semibold">Admission / Cut-off:</p><p>{college.cutOff}</p>
                             <p className="font-semibold">Medium of Instruction:</p><p>{college.medium}</p>
                           </div>
@@ -160,7 +245,7 @@ export default function CollegesPage() {
             </Card>
           ))
         ) : (
-            <EmptyState icon={School} title="No Colleges Found" description="No colleges matched your search. Try a different college name or location." />
+            <EmptyState icon={School} title="No Colleges Found" description="No colleges matched your search or filters. Try a different query." />
         )}
       </div>
     </div>
