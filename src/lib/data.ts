@@ -1,3 +1,4 @@
+
 import { GraduationCap, Briefcase, Building, FileText, FlaskConical, Landmark, DollarSign, Brain, Palette, Calculator, BookOpen, Microscope, BookCopy, HeartPulse, Gavel, Paintbrush, Hotel } from "lucide-react";
 import type { LucideIcon } from 'lucide-react';
 
@@ -148,21 +149,21 @@ export const colleges = [
   },
   {
     id: 4,
-    name: "All India Institute of Medical Sciences (AIIMS) Delhi",
+    name: "All India Institute of Medical Sciences, Delhi",
     location: "New Delhi, Delhi",
     ranking: 1,
     fees: 6875,
     cutOff: "NEET UG",
     medium: "English",
     facilities: ["Hostel", "Library", "Labs", "Hospital"],
-    programs: ["MBBS", "B.Sc (Hons) Nursing"],
+    programs: ["MBBS", "B.Sc (Hons) Nursing", "B.Sc Paramedical"],
     image: "https://picsum.photos/600/400?random=4",
     "data-ai-hint": "hospital building",
     googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.702951163457!2d77.2064978150814!3d28.57865298243915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce27d8fffffff%3A0x28da5e5108f95a43!2sAll%20India%20Institute%20of%20Medical%20Sciences%2C%20New%20Delhi!5e0!3m2!1sen!2sin!4v1700000000011"
   },
   {
     id: 5,
-    name: "University of Delhi (DU)",
+    name: "University of Delhi",
     location: "New Delhi, Delhi",
     ranking: 11,
     fees: 20000,
@@ -176,7 +177,7 @@ export const colleges = [
   },
   {
     id: 6,
-    name: "Banaras Hindu University (BHU)",
+    name: "Banaras Hindu University",
     location: "Varanasi, Uttar Pradesh",
     ranking: 5,
     fees: 15000,
@@ -204,14 +205,14 @@ export const colleges = [
   },
   {
     id: 8,
-    name: "National Law School of India University (NLSIU)",
+    name: "National Law School of India University",
     location: "Bengaluru, Karnataka",
     ranking: 1,
     fees: 375000,
     cutOff: "CLAT",
     medium: "English",
     facilities: ["Hostel", "Library", "Wi-Fi", "Moot Court Hall"],
-    programs: ["B.A. LL.B (Hons.)"],
+    programs: ["B.A. LL.B (Hons.)", "LL.M."],
     image: "https://picsum.photos/600/400?random=8",
     "data-ai-hint": "law school",
     googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.196316275817!2d77.5024458148218!3d12.95932499086438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3f2a74c2d3b5%3A0x1d49e89791b869a8!2sNational%20Law%20School%20of%20India%20University!5e0!3m2!1sen!2sin!4v1700000000012"
@@ -260,17 +261,129 @@ export const colleges = [
   },
   {
     id: 12,
-    name: "Vellore Institute of Technology (VIT)",
-    location: "Vellore, Tamil Nadu",
-    ranking: 11,
-    fees: 198000,
-    cutOff: "VITEEE",
+    name: "Indian Institute of Science",
+    location: "Bengaluru, Karnataka",
+    ranking: 1,
+    fees: 18000,
+    cutOff: "JEE Main/Advanced, NEET",
     medium: "English",
-    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Sports", "Food Courts"],
-    programs: ["B.Tech", "B.Des", "BBA"],
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Sports"],
+    programs: ["B.S. (Research)", "Integrated M.Sc."],
     image: "https://picsum.photos/600/400?random=12",
-    "data-ai-hint": "private university",
-    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.42398506541!2d79.1557458148216!3d12.9449299908734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad47a36f78f9ff%3A0x1d21e8d8869f829!2sVellore%20Institute%20of%20Technology!5e0!3m2!1sen!2sin!4v1700000000016"
+    "data-ai-hint": "science institute",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.2798157745776!2d77.5649988148225!3d13.0177778908253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17d7b325b5fb%3A0x6567568589c3140!2sIndian%20Institute%20of%20Science!5e0!3m2!1sen!2sin!4v1700000000016"
+  },
+  {
+    id: 13,
+    name: "Jawaharlal Nehru University",
+    location: "New Delhi, Delhi",
+    ranking: 10,
+    fees: 1350,
+    cutOff: "CUET",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Cafeteria"],
+    programs: ["B.A. (Hons) Foreign Languages", "Integrated M.Sc."],
+    image: "https://picsum.photos/600/400?random=13",
+    "data-ai-hint": "university protest",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.428739987823!2d77.16524381508092!3d28.55683998244933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1df6f5f5f5f5%3A0x2c1b979512345678!2sJawaharlal%20Nehru%20University!5e0!3m2!1sen!2sin!4v1700000000017"
+  },
+  {
+    id: 14,
+    name: "Indian Institute of Technology Kanpur",
+    location: "Kanpur, Uttar Pradesh",
+    ranking: 4,
+    fees: 229200,
+    cutOff: "JEE Advanced",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Aerodrome"],
+    programs: ["B.Tech", "B.S.", "Dual Degree"],
+    image: "https://picsum.photos/600/400?random=14",
+    "data-ai-hint": "institute campus",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.494793444053!2d80.2312218150359!3d26.47154498331998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c37d656333333%3A0x25143f635a964253!2sIndian%20Institute%20of%20Technology%20Kanpur!5e0!3m2!1sen!2sin!4v1700000000018"
+  },
+  {
+    id: 15,
+    name: "Indian Institute of Technology Kharagpur",
+    location: "Kharagpur, West Bengal",
+    ranking: 6,
+    fees: 224000,
+    cutOff: "JEE Advanced",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Hospital"],
+    programs: ["B.Tech", "B.Arch", "Dual Degree"],
+    image: "https://picsum.photos/600/400?random=15",
+    "data-ai-hint": "campus building",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.669866878951!2d87.3094898154133!3d22.32832998530937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1d441dfffffffd%3A0x5a21bce4bce376a7!2sIndian%20Institute%20of%20Technology%20Kharagpur!5e0!3m2!1sen!2sin!4v1700000000019"
+  },
+  {
+    id: 16,
+    name: "Christian Medical College",
+    location: "Vellore, Tamil Nadu",
+    ranking: 3,
+    fees: 153000,
+    cutOff: "NEET UG",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Hospital"],
+    programs: ["MBBS", "B.Sc Nursing", "BPT"],
+    image: "https://picsum.photos/600/400?random=16",
+    "data-ai-hint": "medical college",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.42398506541!2d79.1557458148216!3d12.9449299908734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad47a36f78f9ff%3A0x1d21e8d8869f829!2sChristian%20Medical%20College%20Vellore!5e0!3m2!1sen!2sin!4v1700000000020"
+  },
+  {
+    id: 17,
+    name: "Miranda House",
+    location: "New Delhi, Delhi",
+    ranking: 1,
+    fees: 19800,
+    cutOff: "CUET",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Cafeteria"],
+    programs: ["B.A. (Hons)", "B.Sc (Hons)"],
+    image: "https://picsum.photos/600/400?random=17",
+    "data-ai-hint": "womens college",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.198920198888!2d77.2105128150838!3d28.6837889823963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd9d88888889%3A0x6a0dce8d88888888!2sMiranda%20House!5e0!3m2!1sen!2sin!4v1700000000021"
+  },
+  {
+    id: 18,
+    name: "Loyola College",
+    location: "Chennai, Tamil Nadu",
+    ranking: 7,
+    fees: 21000,
+    cutOff: "Merit-based",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Sports"],
+    programs: ["B.A.", "B.Sc", "B.Com", "B.Voc"],
+    image: "https://picsum.photos/600/400?random=18",
+    "data-ai-hint": "college campus",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.678985160862!2d80.2319983148229!3d13.0563459907999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5266144aaaaaab%3A0x89f8d5ed4f601e3c!2sLoyola%20College!5e0!3m2!1sen!2sin!4v1700000000022"
+  },
+  {
+    id: 19,
+    name: "Shri Ram College of Commerce",
+    location: "New Delhi, Delhi",
+    ranking: 1,
+    fees: 30000,
+    cutOff: "CUET",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Wi-Fi", "Sports", "Auditorium"],
+    programs: ["B.Com (Hons)", "B.A. (Hons) Economics"],
+    image: "https://picsum.photos/600/400?random=19",
+    "data-ai-hint": "commerce college",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.198920198888!2d77.2105128150838!3d28.6837889823963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd9d88888889%3A0x6a0dce8d88888888!2sShri%20Ram%20College%20of%20Commerce!5e0!3m2!1sen!2sin!4v1700000000023"
+  },
+  {
+    id: 20,
+    name: "Lady Shri Ram College for Women",
+    location: "New Delhi, Delhi",
+    ranking: 5,
+    fees: 21000,
+    cutOff: "CUET",
+    medium: "English",
+    facilities: ["Hostel", "Library", "Labs", "Wi-Fi", "Cafeteria"],
+    programs: ["B.A. (Hons)", "B.Com (Hons)", "B.Sc (Hons)"],
+    image: "https://picsum.photos/600/400?random=20",
+    "data-ai-hint": "women college building",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.702951163457!2d77.2064978150814!3d28.57865298243915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce27d8fffffff%3A0x28da5e5108f95a43!2sLady%20Shri%20Ram%20College%20for%20Women!5e0!3m2!1sen!2sin!4v1700000000024"
   }
 ];
 
@@ -456,5 +569,3 @@ export const studyBuddies = [
     "data-ai-hint": "student studying"
   }
 ];
-
-    
