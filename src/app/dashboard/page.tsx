@@ -6,13 +6,12 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, BookOpen, CalendarDays, Lightbulb, Trophy, School, Quote, CalendarCheck } from 'lucide-react';
+import { ArrowRight, GraduationCap, Map, BookOpen, Lightbulb, School, Quote, CalendarCheck } from 'lucide-react';
 import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Progress } from '@/components/ui/progress';
-import { useCareerReadiness } from '@/hooks/use-career-readiness';
+import { AiTutor } from '@/components/ai-tutor';
 
 const featureCards = [
   {
@@ -127,35 +126,6 @@ function SkillOfTheDay() {
   );
 }
 
-function CareerReadinessScore() {
-  const { score, completedTasks, totalTasks } = useCareerReadiness();
-  const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
-            <Trophy className="h-6 w-6" />
-          </div>
-          <div>
-            <CardTitle className="text-xl">Career Readiness</CardTitle>
-            <CardDescription>Complete tasks to boost your score.</CardDescription>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-sm font-medium text-muted-foreground">Progress</p>
-          <p className="text-lg font-bold text-primary">{score} Points</p>
-        </div>
-        <Progress value={progress} className="w-full h-2" />
-        <p className="text-xs text-muted-foreground mt-2 text-center">{completedTasks} of {totalTasks} tasks completed</p>
-      </CardContent>
-    </Card>
-  );
-}
-
 
 export default function DashboardPage() {
     const [quote, setQuote] = useState('');
@@ -174,15 +144,11 @@ export default function DashboardPage() {
         </p>
       </motion.header>
 
-      <motion.div 
-        className="grid gap-6 md:grid-cols-2"
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-      >
-         <motion.div variants={itemVariants}><SkillOfTheDay /></motion.div>
-         <motion.div variants={itemVariants}><CareerReadinessScore /></motion.div>
-      </motion.div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <SkillOfTheDay />
+        <AiTutor />
+      </div>
+      
 
       <motion.div 
         className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"

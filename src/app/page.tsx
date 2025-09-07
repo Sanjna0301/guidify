@@ -3,90 +3,118 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Lock, Compass } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/ui/logo';
+import { ArrowRight, BookOpen, Compass, GraduationCap, School, Users } from 'lucide-react';
 
-export default function LoginPage() {
+const features = [
+  {
+    icon: Compass,
+    title: 'Personalized Guidance',
+    description: 'Our AI-powered assessments help you discover the perfect stream, college, and career path based on your unique strengths and interests.',
+  },
+  {
+    icon: School,
+    title: 'College & Career Explorer',
+    description: 'Access a comprehensive directory of colleges and explore detailed career paths, from required degrees to job prospects.',
+  },
+  {
+    icon: BookOpen,
+    title: 'AI-Powered Study Tools',
+    description: 'Generate flashcards, get study material suggestions, and create personalized roadmaps to achieve your academic goals.',
+  },
+  {
+    icon: Users,
+    title: 'Connect & Grow',
+    description: 'Find mentors in your desired field and connect with study buddies to collaborate and learn together.',
+  },
+];
+
+export default function WelcomePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col lg:flex-row">
-       <div className="relative hidden flex-1 items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 p-10 text-primary-foreground lg:flex">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="absolute inset-0 z-0"
-            >
+    <div className="flex min-h-screen w-full flex-col bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 flex h-20 items-center justify-between border-b bg-background/80 px-4 md:px-8 backdrop-blur-sm">
+        <Logo />
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" asChild>
+            <Link href="/login">Sign In</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/login">Sign Up</Link>
+          </Button>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center px-4">
+           <div className="absolute inset-0 z-0">
               <Image
-                src="https://picsum.photos/1200/1800"
-                alt="Students studying"
+                src="https://picsum.photos/1800/1200"
+                alt="Students collaborating"
                 fill
                 className="object-cover opacity-10"
-                data-ai-hint="students learning"
+                data-ai-hint="happy students"
               />
-            </motion.div>
-             <div className="relative z-10 flex flex-col items-center text-center">
-                <Logo />
-                <h1 className="mt-6 text-4xl font-bold text-foreground">Your Future Awaits</h1>
-                <p className="mt-2 max-w-sm text-foreground/80">
-                    Discover your path, connect with mentors, and achieve your academic goals with Guidify.
-                </p>
-            </div>
-        </div>
-
-      <div className="flex flex-1 items-center justify-center p-6 lg:p-8">
-         <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="w-full max-w-md"
-          >
-          <Card className="shadow-2xl lg:shadow-none lg:border-none">
-            <CardHeader className="text-center">
-              <CardTitle className="text-3xl font-bold">Welcome Back</CardTitle>
-              <CardDescription>Sign in to continue your journey.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="email" type="email" placeholder="name@example.com" className="pl-10" defaultValue="student@guidify.com"/>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password">Password</Label>
-                    <Link href="#" className="text-sm font-medium text-primary hover:underline">
-                      Forgot password?
-                    </Link>
-                  </div>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="password" type="password" placeholder="••••••••" className="pl-10" defaultValue="password"/>
-                  </div>
-                </div>
-                <Button type="submit" className="w-full text-lg" size="lg" asChild>
-                    <Link href="/dashboard">
-                        Sign In
-                    </Link>
-                </Button>
-              </form>
-              <div className="mt-6 text-center text-sm text-muted-foreground">
-                Don&apos;t have an account?{' '}
-                <Link href="#" className="font-semibold text-primary hover:underline">
-                  Sign up
+              <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+           </div>
+           <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="relative z-10 space-y-6"
+           >
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground">
+                Your Personal Guide to a Brighter Future
+              </h1>
+              <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+                Guidify combines AI-powered tools and comprehensive resources to help you navigate your academic and career journey with confidence.
+              </p>
+              <Button size="lg" asChild>
+                <Link href="/login">
+                  Get Started for Free <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
-              </div>
-            </CardContent>
-          </Card>
-          </motion.div>
-      </div>
+              </Button>
+           </motion.div>
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className="py-16 md:py-24 px-4 bg-background">
+          <div className="container mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold">Everything You Need to Succeed</h2>
+              <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+                From personalized recommendations to powerful study tools, Guidify has you covered.
+              </p>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+              {features.map((feature) => (
+                <Card key={feature.title} className="text-center shadow-sm hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                        <feature.icon className="h-8 w-8" />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <CardTitle className="text-xl">{feature.title}</CardTitle>
+                    <CardDescription className="mt-2">{feature.description}</CardDescription>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+       {/* Footer */}
+      <footer className="py-8 border-t bg-muted/40">
+        <div className="container mx-auto text-center text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} Guidify. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }

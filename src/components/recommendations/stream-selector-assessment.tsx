@@ -17,7 +17,6 @@ import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText,
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
-import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const questions = {
   interests: [
@@ -211,7 +210,6 @@ export function StreamSelectorAssessment({ results, onComplete, onReset }: { res
     const [currentStep, setCurrentStep] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
-    const { completeTask } = useCareerReadiness();
 
     const methods = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -255,7 +253,6 @@ export function StreamSelectorAssessment({ results, onComplete, onReset }: { res
         setIsLoading(false);
 
         if (response.success && response.data) {
-            completeTask('recommendationQuiz');
             onComplete(response.data);
         } else {
             toast({

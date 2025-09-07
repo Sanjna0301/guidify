@@ -20,7 +20,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 const questions = {
   academicInterests: [
@@ -202,7 +201,6 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
     const [currentStep, setCurrentStep] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
-    const { completeTask } = useCareerReadiness();
 
     const methods = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -246,7 +244,6 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
         setIsLoading(false);
 
         if (response.success && response.data) {
-            completeTask('recommendationQuiz');
             onComplete(response.data);
         } else {
             toast({

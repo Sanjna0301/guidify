@@ -16,7 +16,6 @@ import { Loader2, Sparkles, RefreshCw } from 'lucide-react';
 import { createFlashcards } from '@/app/actions';
 import type { GenerateFlashcardsOutput } from '@/ai/flows/generate-flashcards';
 import { useToast } from '@/hooks/use-toast';
-import { useCareerReadiness } from '@/hooks/use-career-readiness';
 
 
 const formSchema = z.object({
@@ -56,7 +55,6 @@ export function FlashcardGenerator() {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const { completeTask } = useCareerReadiness();
 
   const { toast } = useToast();
 
@@ -75,7 +73,6 @@ export function FlashcardGenerator() {
 
     if (response.success && response.data) {
       setResults(response.data);
-      completeTask('generateFlashcards');
     } else {
       toast({
         variant: "destructive",

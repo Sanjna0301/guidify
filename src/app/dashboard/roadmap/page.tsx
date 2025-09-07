@@ -12,7 +12,6 @@ import type { GenerateStudyScheduleOutput } from '@/ai/flows/generate-study-sche
 import { useToast } from '@/hooks/use-toast';
 import { CalendarCheck, Loader2, Sparkles, AlertTriangle, FileQuestion } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
-import { useCareerReadiness } from '@/hooks/use-career-readiness';
 import Link from 'next/link';
 
 function RoadmapContent() {
@@ -22,7 +21,6 @@ function RoadmapContent() {
   const [isLoading, setIsLoading] = useState(true);
   const [schedule, setSchedule] = useState<GenerateStudyScheduleOutput | null>(null);
   const { toast } = useToast();
-  const { completeTask } = useCareerReadiness();
 
   useEffect(() => {
     if (!goal) {
@@ -38,7 +36,6 @@ function RoadmapContent() {
 
       if (response.success && response.data) {
         setSchedule(response.data);
-        completeTask('generateSchedule');
       } else {
         toast({
           variant: 'destructive',
@@ -49,7 +46,7 @@ function RoadmapContent() {
     };
 
     generateRoadmap();
-  }, [goal, toast, completeTask]);
+  }, [goal, toast]);
 
   if (isLoading) {
     return (

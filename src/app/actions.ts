@@ -10,6 +10,7 @@ import { generateStudySchedule, GenerateStudyScheduleInput } from "@/ai/flows/ge
 import { generateFlashcards, GenerateFlashcardsInput } from "@/ai/flows/generate-flashcards";
 import { getCampusTour, CampusTourInput } from "@/ai/flows/campus-tour-guide";
 import { StreamRecommendationInput, CareerCollegeRecommendationInput } from "@/ai/schemas/recommendation-schemas";
+import { aiTutor, AiTutorInput } from "@/ai/flows/ai-tutor-flow";
 
 
 export async function getStreamRecommendations(input: StreamRecommendationInput) {
@@ -90,4 +91,14 @@ export async function fetchCampusTour(input: CampusTourInput) {
     console.error(error);
     return { success: false, error: "Failed to get the tour." };
   }
+}
+
+export async function askAiTutor(input: AiTutorInput) {
+    try {
+        const result = await aiTutor(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to get answer from AI tutor." };
+    }
 }
