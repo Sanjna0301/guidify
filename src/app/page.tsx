@@ -91,7 +91,7 @@ export default function WelcomePage() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4">
-           <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-500 via-teal-500 to-purple-600" />
+           <div className="absolute inset-0 z-0 bg-gradient-to-br from-[var(--gradient-from)] via-[var(--gradient-via)] to-[var(--gradient-to)]" />
            <div className="absolute inset-0 z-10 bg-background/30 dark:bg-black/30" />
            <motion.div
             variants={containerVariants}
