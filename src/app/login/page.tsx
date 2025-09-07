@@ -13,31 +13,7 @@ import { Logo } from '@/components/ui/logo';
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen w-full flex-col lg:flex-row">
-       <div className="relative hidden flex-1 items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5 p-10 text-primary-foreground lg:flex">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="absolute inset-0 z-0"
-            >
-              <Image
-                src="https://picsum.photos/1200/1800"
-                alt="Students studying"
-                fill
-                className="object-cover opacity-10"
-                data-ai-hint="students learning"
-              />
-            </motion.div>
-             <div className="relative z-10 flex flex-col items-center text-center">
-                <Logo />
-                <h1 className="mt-6 text-4xl font-bold text-foreground">Your Future Awaits</h1>
-                <p className="mt-2 max-w-sm text-foreground/80">
-                    Discover your path, connect with mentors, and achieve your academic goals with Guidify.
-                </p>
-            </div>
-        </div>
-
+    <div className="flex min-h-screen w-full flex-col lg:flex-row bg-background">
       <div className="flex flex-1 items-center justify-center p-6 lg:p-8">
          <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -45,7 +21,7 @@ export default function LoginPage() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="w-full max-w-md"
           >
-          <Card className="shadow-2xl lg:shadow-none lg:border-none">
+          <Card className="shadow-2xl lg:shadow-none lg:border-none lg:bg-transparent">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-bold">Welcome Back</CardTitle>
               <CardDescription>Sign in to continue your journey.</CardDescription>
@@ -87,6 +63,28 @@ export default function LoginPage() {
           </Card>
           </motion.div>
       </div>
+      <div className="relative hidden flex-1 items-center justify-center bg-gradient-to-br from-blue-100 via-teal-50 to-purple-100 dark:from-blue-900/20 dark:via-teal-900/10 dark:to-purple-900/20 p-10 text-primary-foreground lg:flex">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="absolute inset-0 z-0"
+            >
+            </motion.div>
+             <div className="relative z-10 flex flex-col items-center text-center">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                  <Logo />
+                </motion.div>
+                <h1 className="mt-6 text-4xl font-bold text-foreground">Your Future Awaits</h1>
+                <p className="mt-2 max-w-sm text-foreground/80">
+                    Discover your path, connect with mentors, and achieve your academic goals with Guidify.
+                </p>
+            </div>
+        </div>
     </div>
   );
 }

@@ -59,7 +59,7 @@ function SkillOfTheDay() {
   
   if (isLoading) {
     return (
-      <Card>
+      <Card className="shadow-sm hover:shadow-md transition-shadow">
         <CardHeader>
           <div className="flex items-center gap-4">
              <Skeleton className="h-12 w-12 rounded-xl" />
@@ -81,7 +81,7 @@ function SkillOfTheDay() {
   const Icon = (LucideIcons as any)[skill.icon] || Lightbulb;
 
   return (
-    <Card className="bg-gradient-to-br from-primary/5 to-transparent">
+    <Card className="bg-gradient-to-br from-primary/5 to-transparent shadow-sm hover:shadow-md transition-shadow">
        <CardHeader>
         <div className="flex items-center gap-4">
            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -107,7 +107,6 @@ function DayInTheLife() {
   useEffect(() => {
     async function loadStory() {
       setIsLoading(true);
-      // Can be dynamic later based on user's interest
       const response = await fetchDayInTheLife({ jobTitle: 'Software Developer', degree: 'B.Tech in CS' });
       if (response.success && response.data) {
         setStory(response.data);
@@ -121,7 +120,7 @@ function DayInTheLife() {
 
   if (isLoading) {
     return (
-      <Card>
+      <Card className="shadow-sm hover:shadow-md transition-shadow">
         <CardHeader>
            <div className="flex items-center gap-4">
              <Skeleton className="h-12 w-12 rounded-xl" />
@@ -143,7 +142,7 @@ function DayInTheLife() {
   if (!story) return null;
 
   return (
-    <Card>
+    <Card className="shadow-sm hover:shadow-md transition-shadow">
       <CardHeader>
         <div className="flex items-center gap-4">
            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20 text-accent-foreground">
@@ -226,14 +225,18 @@ export default function DashboardPage() {
         </motion.div>
 
         <motion.div variants={itemVariants}>
-            <Card className='shadow-sm'>
+            <Card className='shadow-lg'>
                 <CardHeader>
                     <CardTitle>Your Guidify Tools</CardTitle>
                     <CardDescription>Everything you need to plan your academic and career journey.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                    {mainFeatures.map(feature => (
-                        <div key={feature.title} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg border">
+                        <motion.div 
+                          key={feature.title} 
+                          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg border bg-background hover:bg-secondary/80 transition-colors"
+                          whileHover={{ y: -2 }}
+                        >
                            <div className="flex items-center gap-4">
                              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary flex-shrink-0">
                                 <feature.icon className="h-6 w-6" />
@@ -246,7 +249,7 @@ export default function DashboardPage() {
                            <Button asChild variant="secondary" className='w-full sm:w-auto'>
                              <Link href={feature.href}>{feature.cta}</Link>
                            </Button>
-                        </div>
+                        </motion.div>
                    ))}
                 </CardContent>
             </Card>

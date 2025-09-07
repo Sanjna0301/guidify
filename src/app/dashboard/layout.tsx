@@ -117,8 +117,8 @@ function AppSidebar() {
 }
 
 const THEME_COLORS = [
-    { name: 'Teal', hsl: '195 85% 41%' },
     { name: 'Blue', hsl: '221 83% 53%' },
+    { name: 'Teal', hsl: '195 85% 41%' },
     { name: 'Rose', hsl: '347 77% 50%' },
     { name: 'Green', hsl: '142 71% 45%' },
     { name: 'Orange', hsl: '25 95% 53%' },
@@ -137,7 +137,8 @@ function ThemeCustomizer() {
         
         setActiveColor(color.name);
         root.style.setProperty('--primary-hsl', color.hsl);
-        root.style.setProperty('--primary-foreground-hsl', color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%');
+        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
+        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
 
     }, []);
 
@@ -146,8 +147,8 @@ function ThemeCustomizer() {
         setActiveColor(color.name);
         localStorage.setItem('theme_color_name', color.name);
         root.style.setProperty('--primary-hsl', color.hsl);
-        // Adjust foreground for better contrast on lighter colors like Orange and Green
-        root.style.setProperty('--primary-foreground-hsl', color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%');
+        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
+        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
     }
 
     if (!activeColor) {
@@ -170,7 +171,7 @@ function ThemeCustomizer() {
                         }}
                         aria-label={`Select ${color.name} theme`}
                     >
-                        {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '0 0% 100%'})`}} />}
+                         {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%'})`}} />}
                     </button>
                 ))}
             </div>

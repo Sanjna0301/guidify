@@ -82,7 +82,7 @@ export default function WelcomePage() {
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-teal-500/10" />
            </div>
            <motion.div
             variants={containerVariants}
@@ -113,7 +113,7 @@ export default function WelcomePage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="py-16 md:py-24 px-4 bg-background">
+        <section id="features" className="py-16 md:py-24 px-4 bg-secondary/50">
           <div className="container mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold">Everything You Need to Succeed</h2>
@@ -130,7 +130,7 @@ export default function WelcomePage() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="text-center shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 h-full">
+                  <Card className="text-center shadow-lg hover:shadow-xl hover:-translate-y-2 transition-all duration-300 h-full bg-card">
                     <CardHeader>
                       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                           <feature.icon className="h-8 w-8" />
