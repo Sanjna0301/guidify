@@ -91,18 +91,26 @@ export default function WelcomePage() {
               </p>
             </div>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {features.map((feature) => (
-                <Card key={feature.title} className="text-center shadow-sm hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                        <feature.icon className="h-8 w-8" />
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <CardTitle className="text-xl">{feature.title}</CardTitle>
-                    <CardDescription className="mt-2">{feature.description}</CardDescription>
-                  </CardContent>
-                </Card>
+              {features.map((feature, index) => (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Card className="text-center shadow-sm hover:shadow-lg transition-shadow h-full">
+                    <CardHeader>
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                          <feature.icon className="h-8 w-8" />
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle className="text-xl">{feature.title}</CardTitle>
+                      <CardDescription className="mt-2">{feature.description}</CardDescription>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               ))}
             </div>
           </div>

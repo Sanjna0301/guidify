@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, BookOpen, Lightbulb, School, Quote, CalendarCheck } from 'lucide-react';
+import { ArrowRight, GraduationCap, Map, School, Lightbulb, Quote, CalendarCheck } from 'lucide-react';
 import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
