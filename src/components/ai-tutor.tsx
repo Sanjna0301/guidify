@@ -16,7 +16,7 @@ type Message = {
     content: string;
 };
 
-export function AiTutor() {
+export function AiTutor({ isDialog = false }: { isDialog?: boolean }) {
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -51,20 +51,26 @@ export function AiTutor() {
         }
     };
 
+    const TutorContainer = isDialog ? React.Fragment : Card;
+    const containerProps = isDialog ? {} : { className: "flex flex-col h-[410px]" };
+
     return (
-        <Card className="flex flex-col h-[410px]">
-            <CardHeader>
-                <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Sparkles className="h-6 w-6" />
+        <TutorContainer {...containerProps}>
+            {!isDialog && (
+                 <CardHeader>
+                    <div className="flex items-center gap-4">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Sparkles className="h-6 w-6" />
+                        </div>
+                        <div>
+                            <CardTitle className="text-xl">AI Tutor</CardTitle>
+                            <CardDescription>Ask me anything about your studies!</CardDescription>
+                        </div>
                     </div>
-                    <div>
-                        <CardTitle className="text-xl">AI Tutor</CardTitle>
-                        <CardDescription>Ask me anything about your studies!</CardDescription>
-                    </div>
-                </div>
-            </CardHeader>
-            <CardContent className="flex-grow overflow-hidden flex flex-col">
+                </CardHeader>
+            )}
+           
+            <CardContent className={cn("flex-grow overflow-hidden flex flex-col", isDialog && "p-6")}>
                 <ScrollArea className="flex-grow pr-4 -mr-4">
                     <div className="space-y-4">
                         {messages.length === 0 && (
@@ -101,7 +107,7 @@ export function AiTutor() {
                     </div>
                 </ScrollArea>
             </CardContent>
-            <CardFooter className="border-t pt-4">
+            <CardFooter className={cn("border-t pt-4", isDialog && "p-6")}>
                 <div className="flex w-full items-center space-x-2">
                     <Input
                         id="message"
@@ -123,6 +129,6 @@ export function AiTutor() {
                     </Button>
                 </div>
             </CardFooter>
-        </Card>
+        </TutorContainer>
     );
 }

@@ -24,6 +24,7 @@ import {
   Palette,
   Check,
   CalendarCheck,
+  Bot,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -52,6 +53,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { AiTutor } from "@/components/ai-tutor";
 
 const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
@@ -263,6 +266,34 @@ function AppHeader() {
   );
 }
 
+function FloatingTutorButton() {
+    return (
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button
+                    className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50"
+                    size="icon"
+                >
+                    <Bot className="h-8 w-8" />
+                    <span className="sr-only">Open AI Tutor</span>
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-2xl h-[80vh] flex flex-col p-0">
+                <DialogHeader className="p-6 pb-2">
+                    <DialogTitle className="text-2xl flex items-center gap-2">
+                        <Sparkles className="h-6 w-6 text-primary" />
+                        AI Tutor
+                    </DialogTitle>
+                    <DialogDescription>
+                        Ask me anything about your studies! I can help with homework, explain concepts, and more.
+                    </DialogDescription>
+                </DialogHeader>
+                <AiTutor isDialog />
+            </DialogContent>
+        </Dialog>
+    );
+}
+
 export default function DashboardLayout({
   children,
 }: {
@@ -287,6 +318,7 @@ export default function DashboardLayout({
               </motion.div>
             </AnimatePresence>
         </main>
+        <FloatingTutorButton />
       </SidebarInset>
     </SidebarProvider>
   );

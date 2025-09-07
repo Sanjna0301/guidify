@@ -11,7 +11,7 @@ import { fetchSkillOfTheDay } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import * as LucideIcons from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AiTutor } from '@/components/ai-tutor';
+
 
 const featureCards = [
   {
@@ -144,9 +144,8 @@ export default function DashboardPage() {
         </p>
       </motion.header>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6">
         <SkillOfTheDay />
-        <AiTutor />
       </div>
       
 
