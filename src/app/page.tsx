@@ -60,10 +60,10 @@ export default function WelcomePage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center gap-2"
         >
-          <Button variant="ghost" asChild>
+          <Button variant="ghost" asChild className="transition-all hover:shadow-[0_0_15px_hsl(var(--primary-hsl))]">
             <Link href="/login">Sign In</Link>
           </Button>
-          <Button asChild>
+          <Button asChild className="transition-all hover:shadow-[0_0_15px_hsl(var(--primary-hsl))]">
             <Link href="/signup">Get Started</Link>
           </Button>
         </motion.div>
