@@ -71,39 +71,29 @@ export default function WelcomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4">
-           <div className="absolute inset-0 z-0">
-              <Image
-                src="https://picsum.photos/1800/1200"
-                alt="Students collaborating"
-                fill
-                className="object-cover"
-                data-ai-hint="happy students"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-teal-500/10" />
-           </div>
+        <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4 text-white">
+           <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-500 via-teal-500 to-purple-600" />
+           <div className="absolute inset-0 z-10 bg-black/30" />
            <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="show"
-            className="relative z-10 space-y-6"
+            className="relative z-20 space-y-6"
            >
               <motion.h1 
                 variants={itemVariants}
-                className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground"
+                className="text-4xl md:text-6xl font-extrabold tracking-tighter"
               >
                 Your Personal Guide to a Brighter Future
               </motion.h1>
               <motion.p 
                 variants={itemVariants}
-                className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground"
+                className="max-w-3xl mx-auto text-lg md:text-xl text-white/90"
               >
                 Guidify combines AI-powered tools and comprehensive resources to help you navigate your academic and career journey with confidence.
               </motion.p>
               <motion.div variants={itemVariants}>
-                <Button size="lg" asChild>
+                <Button size="lg" asChild className="bg-white text-black hover:bg-white/90">
                   <Link href="/signup">
                     Start Your Journey for Free <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
