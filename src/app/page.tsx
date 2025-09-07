@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/ui/logo';
 import { ArrowRight, BookOpen, Compass, GraduationCap, School, Users } from 'lucide-react';
+import { ThemeToggle } from '@/components/ui/theme-provider';
 
 const features = [
   {
@@ -60,6 +61,7 @@ export default function WelcomePage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center gap-2"
         >
+          <ThemeToggle />
           <Button variant="ghost" asChild className="transition-all hover:shadow-[0_0_15px_hsl(var(--primary-hsl))]">
             <Link href="/login">Sign In</Link>
           </Button>
@@ -71,9 +73,9 @@ export default function WelcomePage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4 text-white">
+        <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4">
            <div className="absolute inset-0 z-0 bg-gradient-to-br from-blue-500 via-teal-500 to-purple-600" />
-           <div className="absolute inset-0 z-10 bg-black/30" />
+           <div className="absolute inset-0 z-10 bg-background/30 dark:bg-black/30" />
            <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -82,7 +84,7 @@ export default function WelcomePage() {
            >
               <motion.h1 
                 variants={itemVariants}
-                className="text-4xl md:text-6xl font-extrabold tracking-tighter"
+                className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white"
               >
                 Your Personal Guide to a Brighter Future
               </motion.h1>
@@ -93,7 +95,7 @@ export default function WelcomePage() {
                 Guidify combines AI-powered tools and comprehensive resources to help you navigate your academic and career journey with confidence.
               </motion.p>
               <motion.div variants={itemVariants}>
-                <Button size="lg" asChild className="bg-white text-black hover:bg-white/90">
+                <Button size="lg" asChild>
                   <Link href="/signup">
                     Start Your Journey for Free <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>

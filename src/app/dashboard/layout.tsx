@@ -19,8 +19,6 @@ import {
   UsersRound,
   Sparkles,
   School,
-  Sun,
-  Moon,
   Palette,
   Check,
   CalendarCheck,
@@ -55,6 +53,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { AiTutor } from "@/components/ai-tutor";
+import { ThemeToggle, useTheme } from "@/components/ui/theme-provider";
 
 const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
@@ -131,25 +130,13 @@ const THEME_COLORS = [
 ];
 
 function ThemeCustomizer() {
-    const [activeColor, setActiveColor] = useState<string | null>(null);
-
-    useEffect(() => {
-        const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
-        setActiveColor(savedColorName);
-    }, []);
-
+    const { activeColor, setActiveColor } = useTheme();
+    
     const handleColorChange = (color: typeof THEME_COLORS[0]) => {
-        const root = document.documentElement;
-        setActiveColor(color.name);
-        localStorage.setItem('theme_color_name', color.name);
-        root.style.setProperty('--primary-hsl', color.hsl);
-        const primaryForeground = color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%';
-        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
+      setActiveColor(color.name);
     }
-
-    if (!activeColor) {
-        return null;
-    }
+    
+    if (!activeColor) return null;
 
     return (
         <div>
@@ -173,46 +160,6 @@ function ThemeCustomizer() {
             </div>
         </div>
     )
-}
-
-
-function ThemeToggle() {
-    const [theme, setTheme] = useState<string | null>(null);
-
-    useEffect(() => {
-        const root = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        
-        if (theme === null) {
-            setTheme(savedTheme);
-        }
-        root.classList.toggle('dark', savedTheme === 'dark');
-
-        const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
-        const color = THEME_COLORS.find(c => c.name === savedColorName) || THEME_COLORS[0];
-        root.style.setProperty('--primary-hsl', color.hsl);
-        const primaryForeground = color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%';
-        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
-    }, [theme]);
-
-
-    const toggleTheme = () => {
-        const newTheme = theme === 'light' ? 'dark' : 'light';
-        setTheme(newTheme);
-        localStorage.setItem('theme', newTheme);
-    };
-    
-    if (theme === null) {
-      return null;
-    }
-
-    return (
-        <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
-            <Sun className="h-6 w-6 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-6 w-6 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            <span className="sr-only">Toggle theme</span>
-        </Button>
-    );
 }
 
 function AppHeader() {
