@@ -12,7 +12,7 @@ import { CardContent, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
-import { Loader2, Sparkles, RefreshCw } from 'lucide-react';
+import { Loader2, Sparkles, RefreshCw, CheckCircle, PartyPopper } from 'lucide-react';
 import { createFlashcards } from '@/app/actions';
 import type { GenerateFlashcardsOutput } from '@/ai/flows/generate-flashcards';
 import { useToast } from '@/hooks/use-toast';
@@ -137,12 +137,12 @@ export function FlashcardGenerator() {
                 exit={{ opacity: 0, y: -20 }}
                 className="p-6 space-y-6"
             >
-                 <div className="text-center">
-                    <h3 className="text-2xl font-bold flex items-center justify-center gap-2">
-                        <Sparkles className="h-6 w-6 text-primary" />
+                 <div className="text-center p-6 bg-green-500/10 rounded-lg">
+                     <PartyPopper className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h3 className="text-2xl font-bold text-green-700 dark:text-green-400">
                         Your Flashcards are Ready!
                     </h3>
-                    <p className="text-muted-foreground text-sm mt-1">Click a card to flip it over.</p>
+                    <p className="text-muted-foreground text-sm mt-1">Great job! Click a card to flip it over and start studying.</p>
                 </div>
                  <Carousel setApi={setApi} className="w-full">
                     <CarouselContent>
@@ -167,11 +167,11 @@ export function FlashcardGenerator() {
         <CardFooter className="flex justify-end pt-6 border-t">
             {results ? (
                  <Button type="button" variant="outline" onClick={resetForm}>
-                    <RefreshCw /> Create New Set
+                    <RefreshCw className="mr-2 h-4 w-4" /> Create New Set
                  </Button>
             ) : (
                 <Button type="submit" disabled={isLoading}>
-                    {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
+                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
                     Generate Flashcards
                 </Button>
             )}

@@ -6,36 +6,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, School, Lightbulb, Quote, CalendarCheck } from 'lucide-react';
-import { fetchSkillOfTheDay } from '@/app/actions';
+import { ArrowRight, GraduationCap, Map, School, Lightbulb, Quote, CalendarCheck, Briefcase } from 'lucide-react';
+import { fetchSkillOfTheDay, fetchDayInTheLife } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
+import type { DayInTheLifeOutput } from '@/ai/flows/day-in-the-life';
 import * as LucideIcons from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-
-
-const featureCards = [
-  {
-    title: 'Personalized Recommendations',
-    description: 'Find courses and streams tailored to your interests and strengths.',
-    href: '/dashboard/recommendations',
-    icon: GraduationCap,
-    cta: 'Start Quiz'
-  },
-  {
-    title: 'Explore Career Paths',
-    description: 'Discover career options, from required degrees to job prospects.',
-    href: '/dashboard/career-paths',
-    icon: Map,
-    cta: 'Explore Paths'
-  },
-  {
-    title: 'Find Colleges',
-    description: 'Search for colleges, check their programs, and admission criteria.',
-    href: '/dashboard/colleges',
-    icon: School,
-    cta: 'Search Colleges'
-  },
-];
+import { Separator } from '@/components/ui/separator';
 
 const motivationalQuotes = [
     "The secret to getting ahead is getting started.",
@@ -52,7 +29,7 @@ const containerVariants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: 0.15
     }
   }
 };
@@ -69,7 +46,6 @@ function SkillOfTheDay() {
   useEffect(() => {
     async function loadSkill() {
       setIsLoading(true);
-      // For now, we'll hardcode "Technology". This can be dynamic later.
       const response = await fetchSkillOfTheDay({ fieldOfInterest: 'Technology' });
       if (response.success && response.data) {
         setSkill(response.data);
@@ -81,25 +57,23 @@ function SkillOfTheDay() {
     loadSkill();
   }, []);
   
-  const CardSkeleton = () => (
-     <Card>
+  if (isLoading) {
+    return (
+      <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="space-y-2">
-               <Skeleton className="h-5 w-32" />
-               <Skeleton className="h-4 w-48" />
-            </div>
-             <Skeleton className="h-12 w-12 rounded-full" />
+          <div className="flex items-center gap-4">
+             <Skeleton className="h-12 w-12 rounded-xl" />
+             <div className='space-y-2'>
+                <Skeleton className="h-5 w-40" />
+                <Skeleton className="h-4 w-52" />
+             </div>
           </div>
         </CardHeader>
         <CardContent>
-          <Skeleton className="h-8 w-full" />
+          <Skeleton className="h-6 w-full" />
         </CardContent>
       </Card>
-  )
-
-  if (isLoading) {
-    return <CardSkeleton />;
+    )
   }
 
   if (!skill) return null;
@@ -109,23 +83,116 @@ function SkillOfTheDay() {
   return (
     <Card className="bg-gradient-to-br from-primary/5 to-transparent">
        <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <Icon className="h-6 w-6" />
+          </div>
           <div>
             <CardTitle className="text-xl">Skill of the Day: {skill.skillName}</CardTitle>
-            <CardDescription>A daily dose of knowledge.</CardDescription>
-          </div>
-           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Icon className="h-6 w-6" />
+            <CardDescription>A daily dose of knowledge to keep you sharp.</CardDescription>
           </div>
         </div>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">{skill.description}</p>
+        <p className="text-muted-foreground">{skill.description}</p>
       </CardContent>
     </Card>
   );
 }
 
+function DayInTheLife() {
+  const [story, setStory] = useState<DayInTheLifeOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadStory() {
+      setIsLoading(true);
+      // Can be dynamic later based on user's interest
+      const response = await fetchDayInTheLife({ jobTitle: 'Software Developer', degree: 'B.Tech in CS' });
+      if (response.success && response.data) {
+        setStory(response.data);
+      } else {
+        console.error(response.error);
+      }
+      setIsLoading(false);
+    }
+    loadStory();
+  }, []);
+
+  if (isLoading) {
+    return (
+      <Card>
+        <CardHeader>
+           <div className="flex items-center gap-4">
+             <Skeleton className="h-12 w-12 rounded-xl" />
+             <div className='space-y-2'>
+                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-4 w-32" />
+             </div>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-2">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-3/4" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!story) return null;
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center gap-4">
+           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20 text-accent-foreground">
+              <Briefcase className="h-6 w-6" />
+          </div>
+          <div>
+            <CardTitle className="text-xl">A Day in the Life of a Software Developer</CardTitle>
+            <CardDescription>Get a glimpse into a real-world career.</CardDescription>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground italic leading-relaxed">"{story.story}"</p>
+      </CardContent>
+       <CardFooter>
+          <Button variant="outline" asChild>
+              <Link href="/dashboard/career-paths">
+                Explore More Careers
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+          </Button>
+      </CardFooter>
+    </Card>
+  )
+}
+
+const mainFeatures = [
+    {
+        title: "Get Course & Career Recommendations",
+        description: "Answer a few questions to find the perfect stream, college, or career path tailored to you.",
+        href: "/dashboard/recommendations",
+        icon: GraduationCap,
+        cta: "Start an Assessment"
+    },
+    {
+        title: "Create an AI-Powered Study Plan",
+        description: "Get a personalized timeline for any academic goal, from exam prep to college applications.",
+        href: "/dashboard/roadmap",
+        icon: CalendarCheck,
+        cta: "Generate a Roadmap"
+    },
+    {
+        title: "Explore Colleges & Career Paths",
+        description: "Search our directory of colleges and discover detailed information about different career options.",
+        href: "/dashboard/colleges",
+        icon: School,
+        cta: "Start Exploring"
+    }
+]
 
 export default function DashboardPage() {
     const [quote, setQuote] = useState('');
@@ -135,8 +202,12 @@ export default function DashboardPage() {
     }, []);
 
   return (
-    <div className="flex flex-col gap-8">
-      <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+    <div className="max-w-4xl mx-auto">
+      <motion.header 
+        initial={{ opacity: 0, y: -20 }} 
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-8"
+        >
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Welcome back, Student!</h1>
         <p className="text-muted-foreground mt-2 flex items-center gap-2">
             <Quote className="h-4 w-4" />
@@ -144,63 +215,48 @@ export default function DashboardPage() {
         </p>
       </motion.header>
 
-      <div className="grid gap-6">
-        <SkillOfTheDay />
-      </div>
-      
-
       <motion.div 
-        className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        className="space-y-6"
         variants={containerVariants}
         initial="hidden"
         animate="show"
       >
-        {featureCards.map((feature, i) => (
-          <motion.div key={feature.title} variants={itemVariants}>
-            <Card className="flex flex-col justify-between h-full shadow-sm hover:shadow-lg transition-shadow duration-300">
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div className="pr-4">
-                      <CardTitle className="text-xl">{feature.title}</CardTitle>
-                      <CardDescription className="mt-1">{feature.description}</CardDescription>
-                  </div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary flex-shrink-0">
-                    <feature.icon className="h-6 w-6" />
-                  </div>
-                </div>
-              </CardHeader>
-              <CardFooter>
-                <Button asChild className="w-full">
-                  <Link href={feature.href}>
-                    {feature.cta}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-           </motion.div>
-        ))}
-      </motion.div>
-      
-       <motion.div variants={itemVariants}>
-         <Card className="shadow-sm hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6 flex flex-col md:flex-row items-center gap-6">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary flex-shrink-0">
-                      <CalendarCheck className="h-8 w-8" />
-                  </div>
-                  <div className="flex-grow text-center md:text-left">
-                    <CardTitle className="text-xl">AI-Powered Roadmap</CardTitle>
-                    <CardDescription className="mt-1">Get a personalized timeline for any academic goal, from exam prep to college applications, based on your profile.</CardDescription>
-                  </div>
-                  <Button variant="outline" asChild className="w-full md:w-auto flex-shrink-0">
-                      <Link href="/dashboard/roadmap">
-                        Go to Roadmap
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                  </Button>
-              </CardContent>
-          </Card>
+        <motion.div variants={itemVariants}>
+            <SkillOfTheDay />
         </motion.div>
+
+        <motion.div variants={itemVariants}>
+            <Card className='shadow-sm'>
+                <CardHeader>
+                    <CardTitle>Your Guidify Tools</CardTitle>
+                    <CardDescription>Everything you need to plan your academic and career journey.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                   {mainFeatures.map(feature => (
+                        <div key={feature.title} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg border">
+                           <div className="flex items-center gap-4">
+                             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary flex-shrink-0">
+                                <feature.icon className="h-6 w-6" />
+                            </div>
+                            <div className="max-w-lg">
+                                <p className="font-semibold">{feature.title}</p>
+                                <p className="text-sm text-muted-foreground">{feature.description}</p>
+                            </div>
+                           </div>
+                           <Button asChild variant="secondary" className='w-full sm:w-auto'>
+                             <Link href={feature.href}>{feature.cta}</Link>
+                           </Button>
+                        </div>
+                   ))}
+                </CardContent>
+            </Card>
+        </motion.div>
+
+        <motion.div variants={itemVariants}>
+            <DayInTheLife />
+        </motion.div>
+
+      </motion.div>
     </div>
   );
 }
