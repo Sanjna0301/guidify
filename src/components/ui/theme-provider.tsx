@@ -3,7 +3,8 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Button } from './button';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Palette, Check } from 'lucide-react';
+import { DropdownMenuLabel, DropdownMenuSeparator } from './dropdown-menu';
 
 const THEME_COLORS = [
     { name: 'Vibrant Blue', hsl: '217 91% 60%' },
@@ -86,4 +87,38 @@ export function ThemeToggle() {
             <span className="sr-only">Toggle theme</span>
         </Button>
     );
+}
+
+
+export function ThemeCustomizer() {
+    const { activeColor, setActiveColor } = useTheme();
+    
+    const handleColorChange = (color: typeof THEME_COLORS[0]) => {
+      setActiveColor(color.name);
+    }
+    
+    if (!activeColor) return null;
+
+    return (
+        <div>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="flex items-center gap-2"><Palette className="h-4 w-4" /> Theme Color</DropdownMenuLabel>
+            <div className="grid grid-cols-5 gap-2 px-2 py-1.5">
+                {THEME_COLORS.map(color => (
+                     <button
+                        key={color.name}
+                        onClick={() => handleColorChange(color)}
+                        className="h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 flex items-center justify-center"
+                        style={{ 
+                            backgroundColor: `hsl(${color.hsl})`, 
+                            borderColor: activeColor === color.name ? `hsl(${color.hsl})` : 'transparent' 
+                        }}
+                        aria-label={`Select ${color.name} theme`}
+                    >
+                         {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%'})`}} />}
+                    </button>
+                ))}
+            </div>
+        </div>
+    )
 }

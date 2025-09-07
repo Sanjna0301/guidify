@@ -53,7 +53,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { AiTutor } from "@/components/ai-tutor";
-import { ThemeToggle, useTheme } from "@/components/ui/theme-provider";
+import { ThemeToggle, ThemeCustomizer } from "@/components/ui/theme-provider";
 
 const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
@@ -119,47 +119,6 @@ function AppSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
-}
-
-const THEME_COLORS = [
-    { name: 'Vibrant Blue', hsl: '217 91% 60%' },
-    { name: 'Magenta Pop', hsl: '320 85% 55%' },
-    { name: 'Lime Green', hsl: '142 76% 47%' },
-    { name: 'Sunny Orange', hsl: '35 96% 57%' },
-    { name: 'Cool Violet', hsl: '262 85% 60%' },
-];
-
-function ThemeCustomizer() {
-    const { activeColor, setActiveColor } = useTheme();
-    
-    const handleColorChange = (color: typeof THEME_COLORS[0]) => {
-      setActiveColor(color.name);
-    }
-    
-    if (!activeColor) return null;
-
-    return (
-        <div>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel className="flex items-center gap-2"><Palette className="h-4 w-4" /> Theme Color</DropdownMenuLabel>
-            <div className="grid grid-cols-5 gap-2 px-2 py-1.5">
-                {THEME_COLORS.map(color => (
-                     <button
-                        key={color.name}
-                        onClick={() => handleColorChange(color)}
-                        className="h-7 w-7 rounded-full border-2 transition-transform hover:scale-110 flex items-center justify-center"
-                        style={{ 
-                            backgroundColor: `hsl(${color.hsl})`, 
-                            borderColor: activeColor === color.name ? `hsl(${color.hsl})` : 'transparent' 
-                        }}
-                        aria-label={`Select ${color.name} theme`}
-                    >
-                         {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%'})`}} />}
-                    </button>
-                ))}
-            </div>
-        </div>
-    )
 }
 
 function AppHeader() {

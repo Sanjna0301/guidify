@@ -7,8 +7,14 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/ui/logo';
-import { ArrowRight, BookOpen, Compass, GraduationCap, School, Users } from 'lucide-react';
-import { ThemeToggle } from '@/components/ui/theme-provider';
+import { ArrowRight, BookOpen, Compass, GraduationCap, School, Users, Palette } from 'lucide-react';
+import { ThemeToggle, ThemeCustomizer } from '@/components/ui/theme-provider';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
 
 const features = [
   {
@@ -61,6 +67,17 @@ export default function WelcomePage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex items-center gap-2"
         >
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+               <Button variant="ghost" size="icon" aria-label="Customize theme">
+                  <Palette className="h-6 w-6" />
+               </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64">
+               <ThemeCustomizer />
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <ThemeToggle />
           <Button variant="ghost" asChild className="transition-all hover:shadow-[0_0_15px_hsl(var(--primary-hsl))]">
             <Link href="/login">Sign In</Link>
