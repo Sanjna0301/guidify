@@ -64,7 +64,7 @@ export default function WelcomePage() {
             <Link href="/login">Sign In</Link>
           </Button>
           <Button asChild>
-            <Link href="/login">Get Started</Link>
+            <Link href="/signup">Get Started</Link>
           </Button>
         </motion.div>
       </header>
@@ -104,7 +104,7 @@ export default function WelcomePage() {
               </motion.p>
               <motion.div variants={itemVariants}>
                 <Button size="lg" asChild>
-                  <Link href="/login">
+                  <Link href="/signup">
                     Start Your Journey for Free <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
