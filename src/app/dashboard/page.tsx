@@ -201,7 +201,7 @@ export default function DashboardPage() {
     }, []);
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="space-y-8">
       <motion.header 
         initial={{ opacity: 0, y: -20 }} 
         animate={{ opacity: 1, y: 0 }}
@@ -215,16 +215,12 @@ export default function DashboardPage() {
       </motion.header>
 
       <motion.div 
-        className="space-y-6"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6"
         variants={containerVariants}
         initial="hidden"
         animate="show"
       >
-        <motion.div variants={itemVariants}>
-            <SkillOfTheDay />
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
+        <motion.div className="lg:col-span-2 space-y-6" variants={itemVariants}>
             <Card className='shadow-lg'>
                 <CardHeader>
                     <CardTitle>Your Guidify Tools</CardTitle>
@@ -255,10 +251,11 @@ export default function DashboardPage() {
             </Card>
         </motion.div>
 
-        <motion.div variants={itemVariants}>
+        <motion.div className="space-y-6" variants={itemVariants}>
+            <SkillOfTheDay />
             <DayInTheLife />
         </motion.div>
-
+        
       </motion.div>
     </div>
   );
