@@ -32,52 +32,83 @@ const features = [
   },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  show: { y: 0, opacity: 1 },
+};
+
+
 export default function WelcomePage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 flex h-20 items-center justify-between border-b bg-background/80 px-4 md:px-8 backdrop-blur-sm">
         <Logo />
-        <div className="flex items-center gap-2">
+        <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex items-center gap-2"
+        >
           <Button variant="ghost" asChild>
             <Link href="/login">Sign In</Link>
           </Button>
           <Button asChild>
-            <Link href="/login">Sign Up</Link>
+            <Link href="/login">Get Started</Link>
           </Button>
-        </div>
+        </motion.div>
       </header>
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center px-4">
+        <section className="relative h-[70vh] md:h-[80vh] flex items-center justify-center text-center px-4">
            <div className="absolute inset-0 z-0">
               <Image
                 src="https://picsum.photos/1800/1200"
                 alt="Students collaborating"
                 fill
-                className="object-cover opacity-10"
+                className="object-cover"
                 data-ai-hint="happy students"
+                priority
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
            </div>
            <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="show"
             className="relative z-10 space-y-6"
            >
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground">
+              <motion.h1 
+                variants={itemVariants}
+                className="text-4xl md:text-6xl font-extrabold tracking-tighter text-foreground"
+              >
                 Your Personal Guide to a Brighter Future
-              </h1>
-              <p className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+              </motion.h1>
+              <motion.p 
+                variants={itemVariants}
+                className="max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground"
+              >
                 Guidify combines AI-powered tools and comprehensive resources to help you navigate your academic and career journey with confidence.
-              </p>
-              <Button size="lg" asChild>
-                <Link href="/login">
-                  Get Started for Free <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+              </motion.p>
+              <motion.div variants={itemVariants}>
+                <Button size="lg" asChild>
+                  <Link href="/login">
+                    Start Your Journey for Free <ArrowRight className="ml-2 h-5 w-5" />
+                  </Link>
+                </Button>
+              </motion.div>
            </motion.div>
         </section>
 
@@ -99,7 +130,7 @@ export default function WelcomePage() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <Card className="text-center shadow-sm hover:shadow-lg transition-shadow h-full">
+                  <Card className="text-center shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 h-full">
                     <CardHeader>
                       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                           <feature.icon className="h-8 w-8" />
@@ -119,8 +150,9 @@ export default function WelcomePage() {
 
        {/* Footer */}
       <footer className="py-8 border-t bg-muted/40">
-        <div className="container mx-auto text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Guidify. All rights reserved.</p>
+        <div className="container mx-auto text-center text-muted-foreground flex flex-col sm:flex-row justify-between items-center gap-4">
+           <Logo />
+          <p className="text-sm">&copy; {new Date().getFullYear()} Guidify. All rights reserved.</p>
         </div>
       </footer>
     </div>
