@@ -6,13 +6,12 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, GraduationCap, Map, School, Lightbulb, Quote, CalendarCheck, Briefcase } from 'lucide-react';
+import { ArrowRight, GraduationCap, School, Lightbulb, Quote, CalendarCheck, Briefcase } from 'lucide-react';
 import { fetchSkillOfTheDay, fetchDayInTheLife } from '@/app/actions';
 import type { SkillOfTheDayOutput } from '@/ai/flows/skill-of-the-day';
 import type { DayInTheLifeOutput } from '@/ai/flows/day-in-the-life';
 import * as LucideIcons from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Separator } from '@/components/ui/separator';
 
 const motivationalQuotes = [
     "The secret to getting ahead is getting started.",
