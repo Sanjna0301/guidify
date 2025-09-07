@@ -2,7 +2,7 @@
 'use client';
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import {
   Compass,
@@ -25,7 +25,6 @@ import {
   Bot,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
-
 import {
   SidebarProvider,
   Sidebar,
@@ -54,6 +53,9 @@ import { Logo } from "@/components/ui/logo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { AiTutor } from "@/components/ai-tutor";
 import { ThemeToggle, ThemeCustomizer } from "@/components/ui/theme-provider";
+import { auth } from "@/lib/firebase";
+import { useAuthState } from "react-firebase-hooks/auth";
+import { useToast } from "@/hooks/use-toast";
 
 const navigationItems = [
   { href: "/dashboard", icon: Compass, label: "Dashboard" },
@@ -73,6 +75,17 @@ const premiumItem = { href: "/dashboard/premium", icon: Sparkles, label: "Go Pre
 
 function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    await auth.signOut();
+    toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+    });
+    router.push('/');
+  }
 
   return (
     <Sidebar variant="inset" collapsible="icon">
@@ -110,11 +123,9 @@ function AppSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarMenuButton asChild>
-            <Link href="/">
-                <LogOut />
-                <span>Logout</span>
-            </Link>
+        <SidebarMenuButton onClick={handleLogout}>
+            <LogOut />
+            <span>Logout</span>
         </SidebarMenuButton>
       </SidebarFooter>
     </Sidebar>
@@ -124,8 +135,21 @@ function AppSidebar() {
 function AppHeader() {
   const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [user] = useAuthState(auth);
+  
   const currentNavItem = [...navigationItems, premiumItem].find(item => pathname.startsWith(item.href));
   const pageTitle = currentNavItem ? currentNavItem.label : "Dashboard";
+  
+  const handleLogout = async () => {
+    await auth.signOut();
+    toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+    });
+    router.push('/');
+  }
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
@@ -147,15 +171,15 @@ function AppHeader() {
             <DropdownMenuTrigger asChild>
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Avatar className="h-10 w-10 border-2 border-primary/50">
-                <AvatarImage src="https://picsum.photos/100/100" alt="User Avatar" />
-                <AvatarFallback>U</AvatarFallback>
+                <AvatarImage src={user?.photoURL || undefined} alt="User Avatar" />
+                <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
                 </Avatar>
             </motion.button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel>
                 <p>Signed in as</p>
-                <p className="font-medium">student@guidify.com</p>
+                <p className="font-medium">{user?.email || 'student@guidify.com'}</p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
@@ -166,11 +190,9 @@ function AppHeader() {
             </DropdownMenuItem>
             <ThemeCustomizer />
             <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                <Link href="/">
+                <DropdownMenuItem onClick={handleLogout}>
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
-                </Link>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
@@ -213,6 +235,23 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const [user, loading] = useAuthState(auth);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+        router.push('/login');
+    }
+  }, [user, loading, router]);
+  
+  if (loading || !user) {
+    return (
+        <div className="flex h-screen items-center justify-center">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+    )
+  }
+  
   return (
     <SidebarProvider>
       <AppSidebar />
