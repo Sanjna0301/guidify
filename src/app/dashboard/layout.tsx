@@ -23,6 +23,7 @@ import {
   Check,
   CalendarCheck,
   Bot,
+  Loader2,
 } from "lucide-react";
 import { motion, AnimatePresence } from 'framer-motion';
 import {
