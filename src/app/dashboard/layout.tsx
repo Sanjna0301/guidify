@@ -128,18 +128,9 @@ function ThemeCustomizer() {
     const [activeColor, setActiveColor] = useState<string | null>(null);
 
     useEffect(() => {
-        const root = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        root.classList.toggle('dark', savedTheme === 'dark');
-
+        // This effect runs once to set the initial active color state from localStorage
         const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
-        const color = THEME_COLORS.find(c => c.name === savedColorName) || THEME_COLORS[0];
-        
-        setActiveColor(color.name);
-        root.style.setProperty('--primary-hsl', color.hsl);
-        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
-        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
-
+        setActiveColor(savedColorName);
     }, []);
 
     const handleColorChange = (color: typeof THEME_COLORS[0]) => {
@@ -184,16 +175,23 @@ function ThemeToggle() {
     const [theme, setTheme] = useState<string | null>(null);
 
     useEffect(() => {
+        const root = document.documentElement;
         const savedTheme = localStorage.getItem('theme') || 'light';
         setTheme(savedTheme);
-        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    }, []);
+        root.classList.toggle('dark', savedTheme === 'dark');
+
+        const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
+        const color = THEME_COLORS.find(c => c.name === savedColorName) || THEME_COLORS[0];
+        root.style.setProperty('--primary-hsl', color.hsl);
+        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
+        root.style.setProperty('--primary-foreground-hsl', primaryForeground);
+    }, [theme]);
+
 
     const toggleTheme = () => {
         const newTheme = theme === 'light' ? 'dark' : 'light';
         setTheme(newTheme);
         localStorage.setItem('theme', newTheme);
-        document.documentElement.classList.toggle('dark', newTheme === 'dark');
     };
     
     if (theme === null) {
