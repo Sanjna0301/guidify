@@ -97,8 +97,14 @@ function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === premiumItem.href} tooltip={premiumItem.label} className="bg-accent/20 text-accent-foreground hover:bg-accent/30">
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname === premiumItem.href} 
+                  tooltip={premiumItem.label} 
+                  className="bg-primary/10 text-primary border border-primary/20 shadow-sm hover:bg-primary/20 relative overflow-hidden"
+                >
                     <Link href={premiumItem.href}>
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/20 to-transparent animate-[shimmer_2s_infinite]"/>
                         <premiumItem.icon />
                         <span>{premiumItem.label}</span>
                     </Link>
@@ -117,18 +123,17 @@ function AppSidebar() {
 }
 
 const THEME_COLORS = [
-    { name: 'Blue', hsl: '221 83% 53%' },
-    { name: 'Teal', hsl: '195 85% 41%' },
-    { name: 'Rose', hsl: '347 77% 50%' },
-    { name: 'Green', hsl: '142 71% 45%' },
-    { name: 'Orange', hsl: '25 95% 53%' },
+    { name: 'Vibrant Blue', hsl: '217 91% 60%' },
+    { name: 'Magenta Pop', hsl: '320 85% 55%' },
+    { name: 'Lime Green', hsl: '142 76% 47%' },
+    { name: 'Sunny Orange', hsl: '35 96% 57%' },
+    { name: 'Cool Violet', hsl: '262 85% 60%' },
 ];
 
 function ThemeCustomizer() {
     const [activeColor, setActiveColor] = useState<string | null>(null);
 
     useEffect(() => {
-        // This effect runs once to set the initial active color state from localStorage
         const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
         setActiveColor(savedColorName);
     }, []);
@@ -138,7 +143,7 @@ function ThemeCustomizer() {
         setActiveColor(color.name);
         localStorage.setItem('theme_color_name', color.name);
         root.style.setProperty('--primary-hsl', color.hsl);
-        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
+        const primaryForeground = color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%';
         root.style.setProperty('--primary-foreground-hsl', primaryForeground);
     }
 
@@ -162,7 +167,7 @@ function ThemeCustomizer() {
                         }}
                         aria-label={`Select ${color.name} theme`}
                     >
-                         {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%'})`}} />}
+                         {activeColor === color.name && <Check className="h-4 w-4" style={{color: `hsl(${color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%'})`}} />}
                     </button>
                 ))}
             </div>
@@ -177,13 +182,16 @@ function ThemeToggle() {
     useEffect(() => {
         const root = document.documentElement;
         const savedTheme = localStorage.getItem('theme') || 'light';
-        setTheme(savedTheme);
+        
+        if (theme === null) {
+            setTheme(savedTheme);
+        }
         root.classList.toggle('dark', savedTheme === 'dark');
 
         const savedColorName = localStorage.getItem('theme_color_name') || THEME_COLORS[0].name;
         const color = THEME_COLORS.find(c => c.name === savedColorName) || THEME_COLORS[0];
         root.style.setProperty('--primary-hsl', color.hsl);
-        const primaryForeground = color.name === 'Orange' || color.name === 'Green' ? '224 71.4% 4.1%' : '210 40% 98%';
+        const primaryForeground = color.name === 'Lime Green' || color.name === 'Sunny Orange' ? '224 71.4% 4.1%' : '210 40% 98%';
         root.style.setProperty('--primary-foreground-hsl', primaryForeground);
     }, [theme]);
 

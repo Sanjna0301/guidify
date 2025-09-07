@@ -10,10 +10,10 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary-hsl: 221 83% 53%;
+    --primary-hsl: 217 91% 60%;
     --primary-foreground-hsl: 210 40% 98%;
-    --primary: hsl(var(--primary-hsl));
-    --primary-foreground: hsl(var(--primary-foreground-hsl));
+    /* --primary: hsl(var(--primary-hsl)); */
+    /* --primary-foreground: hsl(var(--primary-foreground-hsl)); */
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
@@ -50,8 +50,8 @@
     --popover-foreground: 210 40% 98%;
     --primary-hsl: 217.2 91.2% 59.8%;
     --primary-foreground-hsl: 210 40% 98%;
-    --primary: hsl(var(--primary-hsl));
-    --primary-foreground: hsl(var(--primary-foreground-hsl));
+    /* --primary: hsl(var(--primary-hsl)); */
+    /* --primary-foreground: hsl(var(--primary-foreground-hsl)); */
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
