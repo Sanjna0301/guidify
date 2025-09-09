@@ -7,31 +7,47 @@ import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { createStudySchedule } from '@/app/actions';
+import { createStudySchedule, fetchUserRoadmap } from '@/app/actions';
 import type { GenerateStudyScheduleOutput } from '@/ai/flows/generate-study-schedule';
 import { useToast } from '@/hooks/use-toast';
 import { CalendarCheck, Loader2, Sparkles, AlertTriangle, FileQuestion } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 import Link from 'next/link';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/lib/firebase';
 
 function RoadmapContent() {
   const searchParams = useSearchParams();
   const goal = searchParams.get('goal');
+  const [user, authLoading] = useAuthState(auth);
   
   const [isLoading, setIsLoading] = useState(true);
   const [schedule, setSchedule] = useState<GenerateStudyScheduleOutput | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
-    if (!goal) {
+    if (authLoading) {
+      return;
+    }
+    if (!user || !goal) {
       setIsLoading(false);
       return;
     }
 
-    const generateRoadmap = async () => {
+    const generateOrFetchRoadmap = async () => {
       setIsLoading(true);
       setSchedule(null);
-      const response = await createStudySchedule({ goal });
+
+      // First, try to fetch an existing roadmap
+      const fetchResponse = await fetchUserRoadmap(user.uid, goal);
+      if (fetchResponse.success && fetchResponse.data) {
+        setSchedule(fetchResponse.data as GenerateStudyScheduleOutput);
+        setIsLoading(false);
+        return;
+      }
+
+      // If no roadmap exists, generate a new one
+      const response = await createStudySchedule(user.uid, { goal });
       setIsLoading(false);
 
       if (response.success && response.data) {
@@ -45,8 +61,8 @@ function RoadmapContent() {
       }
     };
 
-    generateRoadmap();
-  }, [goal, toast]);
+    generateOrFetchRoadmap();
+  }, [goal, toast, user, authLoading]);
 
   if (isLoading) {
     return (

@@ -11,11 +11,12 @@ import { generateFlashcards, GenerateFlashcardsInput } from "@/ai/flows/generate
 import { getCampusTour, CampusTourInput } from "@/ai/flows/campus-tour-guide";
 import { StreamRecommendationInput, CareerCollegeRecommendationInput } from "@/ai/schemas/recommendation-schemas";
 import { aiTutor, AiTutorInput } from "@/ai/flows/ai-tutor-flow";
+import { saveUserAssessment, getUserAssessment, saveUserRoadmap, getUserRoadmap } from "@/services/userData";
 
-
-export async function getStreamRecommendations(input: StreamRecommendationInput) {
+export async function getStreamRecommendations(userId: string, input: StreamRecommendationInput) {
     try {
         const result = await streamRecommendation(input);
+        await saveUserAssessment(userId, 'stream', result);
         return { success: true, data: result };
     } catch (error) {
         console.error(error);
@@ -23,15 +24,27 @@ export async function getStreamRecommendations(input: StreamRecommendationInput)
     }
 }
 
-export async function getCareerCollegeRecommendations(input: CareerCollegeRecommendationInput) {
+export async function getCareerCollegeRecommendations(userId: string, input: CareerCollegeRecommendationInput) {
     try {
         const result = await careerCollegeRecommendation(input);
+        await saveUserAssessment(userId, 'career', result);
         return { success: true, data: result };
     } catch (error) {
         console.error(error);
         return { success: false, error: "Failed to get career and college recommendations." };
     }
 }
+
+export async function fetchUserAssessment(userId: string, assessmentType: 'stream' | 'career') {
+    try {
+        const result = await getUserAssessment(userId, assessmentType);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to fetch assessment results." };
+    }
+}
+
 
 export async function getStudySuggestions(input: StudyMaterialSuggestionsInput) {
   try {
@@ -63,15 +76,29 @@ export async function fetchDayInTheLife(input: DayInTheLifeInput) {
   }
 }
 
-export async function createStudySchedule(input: GenerateStudyScheduleInput) {
+export async function createStudySchedule(userId: string, input: GenerateStudyScheduleInput) {
     try {
         const result = await generateStudySchedule(input);
+        if (input.goal) {
+            await saveUserRoadmap(userId, input.goal, result);
+        }
         return { success: true, data: result };
     } catch (error) {
         console.error(error);
         return { success: false, error: "Failed to generate study schedule." };
     }
 }
+
+export async function fetchUserRoadmap(userId: string, goal: string) {
+    try {
+        const result = await getUserRoadmap(userId, goal);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to fetch roadmap." };
+    }
+}
+
 
 export async function createFlashcards(input: GenerateFlashcardsInput) {
     try {

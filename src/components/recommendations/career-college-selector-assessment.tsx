@@ -9,6 +9,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { getCareerCollegeRecommendations } from '@/app/actions';
 import type { CareerCollegeRecommendationOutput, CareerCollegeRecommendationInput } from '@/ai/schemas/recommendation-schemas';
 import { useRouter } from 'next/navigation';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/lib/firebase';
 
 import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -201,6 +203,7 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
     const [currentStep, setCurrentStep] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
+    const [user] = useAuthState(auth);
 
     const methods = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -228,6 +231,14 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
     };
 
     const processForm = async (data: FormData) => {
+        if (!user) {
+            toast({
+                variant: "destructive",
+                title: "Not Authenticated",
+                description: "You must be logged in to complete an assessment.",
+            });
+            return;
+        }
         setIsLoading(true);
         
         const formatAnswers = (keys: any[]) => keys.map(q => ({ question: q.q, answer: data[q.id as keyof FormData]}));
@@ -240,7 +251,7 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
             futureAspirations: formatAnswers(questions.futureAspirations),
         }
 
-        const response = await getCareerCollegeRecommendations(input);
+        const response = await getCareerCollegeRecommendations(user.uid, input);
         setIsLoading(false);
 
         if (response.success && response.data) {
