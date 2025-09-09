@@ -1,0 +1,50 @@
+### How to Run Your Web App in VS Code
+
+Here is a step-by-step guide to get your Next.js application running on your computer.
+
+#### **Step 1: Prerequisites**
+
+Before you start, make sure you have the following installed on your computer:
+
+1.  **[Visual Studio Code](https://code.visualstudio.com/download):** Your code editor.
+2.  **[Node.js](https://nodejs.org/en/download/):** This is the JavaScript runtime that will execute your Next.js app. Installing Node.js will also automatically install `npm` (Node Package Manager), which you'll need. I recommend using the "LTS" (Long-Term Support) version.
+
+#### **Step 2: Get the Project Code**
+
+Download the project files and open the main folder in Visual Studio Code.
+
+#### **Step 3: Install Project Dependencies**
+
+Once you have the project open in VS Code, you need to install all the libraries and packages it depends on. These are listed in your `package.json` file.
+
+1.  Open the integrated terminal in VS Code. You can do this by going to the top menu and selecting `Terminal` -> `New Terminal`.
+2.  In the terminal, run the following command. This will read your `package.json` file and download all the necessary packages into a `node_modules` folder.
+
+    ```bash
+    npm install
+    ```
+
+    This process might take a few minutes.
+
+#### **Step 4: Set Up Environment Variables**
+
+Your application uses Firebase, which requires API keys and other configuration details. To keep these keys secure and manageable, you should use an environment variables file.
+
+1.  In the root directory of your project (the same level as `package.json`), create a new file and name it `.env.local`.
+2.  Open the `src/lib/firebase.ts` file. You will see a `firebaseConfig` object with all your project's keys.
+3.  Copy these keys into your new `.env.local` file. You need to format them with a `NEXT_PUBLIC_` prefix for Next.js to make them accessible in the browser. It should look like this:
+
+    ```
+    NEXT_PUBLIC_FIREBASE_PROJECT_ID="guidify-hq0q1"
+    NEXT_PUBLIC_FIREBASE_APP_ID="1:430691610398:web:aa1b4415e707c7dcdba30f"
+    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="guidify-hq0q1.firebasestorage.app"
+    NEXT_PUBLIC_FIREBASE_API_KEY="AIzaSyCi0e0p-YKYNQ76s1sS-AQIVyOiK7aSU_c"
+    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="guidify-hq0q1.firebaseapp.com"
+    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="430691610398"
+    ```
+
+    *Note: The `.env.local` file is listed in the `.gitignore` file by default in Next.js projects, which means it won't be committed to version control, keeping your keys safe.*
+
+#### **Step 5: Update Firebase Configuration to Use Environment Variables**
+
+Now, I will make a small code modification for you to replace the hardcoded keys in `src/lib/firebase.ts` with references to the environment variables you just set up. This is a best practice for security and portability.
