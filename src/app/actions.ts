@@ -37,7 +37,15 @@ export async function getCareerCollegeRecommendations(userId: string, input: Car
 
 export async function fetchUserAssessment(userId: string, assessmentType: 'stream' | 'career') {
     try {
-        const result = await getUserAssessment(userId, assessmentType);
+        let result = await getUserAssessment(userId, assessmentType);
+        if (result && result.completedAt) {
+            // Convert Firestore Timestamp to a serializable format (ISO string)
+            const { completedAt, ...rest } = result;
+            result = {
+                ...rest,
+                completedAt: completedAt.toDate().toISOString(),
+            };
+        }
         return { success: true, data: result };
     } catch (error) {
         console.error(error);
