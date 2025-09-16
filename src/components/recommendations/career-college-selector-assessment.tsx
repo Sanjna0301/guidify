@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -16,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp, CalendarCheck, RefreshCw } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp, CalendarCheck, RefreshCw, Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
@@ -99,6 +98,49 @@ function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOu
         const goal = `Prepare for ${topRec.name}`;
         router.push(`/dashboard/roadmap?goal=${encodeURIComponent(goal)}`);
     }
+
+    const handleDownload = () => {
+        let reportContent = `
+# Career & College Recommendation Report
+
+## Your Assessment Profile
+- Technology/Engineering Score: ${data.scores.technology}/100
+- Business/Commerce Score: ${data.scores.business}/100
+- Arts/Humanities Score: ${data.scores.humanities}/100
+- Healthcare/Medical Score: ${data.scores.healthcare}/100
+- Vocational/Skill-based Score: ${data.scores.vocational}/100
+
+---
+
+## Top Recommendations
+`;
+        data.recommendations.forEach((rec, index) => {
+            reportContent += `
+### Recommendation #${index + 1}: ${rec.name} (${rec.type})
+${rec.reasoning}
+
+**Potential Careers:**
+${rec.potentialCareers.map(c => `- ${c}`).join('\n')}
+
+`;
+        });
+
+        reportContent += `
+---
+
+## Your Actionable Next Steps
+${data.actionableNextSteps.map(step => `- ${step}`).join('\n')}
+`;
+        const blob = new Blob([reportContent.trim()], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Guidify_Career_College_Report.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
 
     return (
         <CardContent className="p-6">
@@ -185,10 +227,14 @@ function ResultsDisplay({ data, onReset }: { data: CareerCollegeRecommendationOu
                     </CardFooter>
                 </Card>
 
-                <div className="text-center pt-4 space-x-4">
+                <div className="text-center pt-4 flex flex-wrap justify-center gap-4">
                     <Button onClick={onReset} variant="outline">
                       <RefreshCw className="mr-2 h-4 w-4" />
                       Take Assessment Again
+                    </Button>
+                    <Button onClick={handleDownload} variant="outline">
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Report
                     </Button>
                     <Button asChild>
                       <Link href="/dashboard/colleges">Explore Colleges <ArrowRight className="ml-2 h-4 w-4" /></Link>

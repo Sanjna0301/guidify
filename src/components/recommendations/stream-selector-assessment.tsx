@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -16,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, UserCircle, CalendarCheck, RefreshCw } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, UserCircle, CalendarCheck, RefreshCw, Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
@@ -96,6 +95,51 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
       const goal = `Prepare for ${primary.stream} stream in 11th and 12th grade.`;
       router.push(`/dashboard/roadmap?goal=${encodeURIComponent(goal)}`);
     }
+
+    const handleDownload = () => {
+        let reportContent = `
+# Stream Recommendation Report
+
+## Your Assessment Profile
+- Science Score: ${data.scores.science}/100
+- Commerce Score: ${data.scores.commerce}/100
+- Arts Score: ${data.scores.arts}/100
+
+---
+
+## Top Recommendation: ${data.primaryRecommendation.stream}
+${data.primaryRecommendation.reasoning}
+
+### Suggested Subjects
+${data.primaryRecommendation.suggestedSubjects.map(s => `- ${s}`).join('\n')}
+
+### Potential Careers
+${data.primaryRecommendation.potentialCareers.map(c => `- ${c}`).join('\n')}
+
+---
+`;
+        if (data.secondaryRecommendation) {
+            reportContent += `
+## Alternative Option: ${data.secondaryRecommendation.stream}
+${data.secondaryRecommendation.reasoning}
+
+---
+`;
+        }
+        reportContent += `
+## Your Actionable Next Steps
+${data.actionableNextSteps.map(step => `- ${step}`).join('\n')}
+`;
+        const blob = new Blob([reportContent.trim()], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Guidify_Stream_Report.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    };
 
     return (
         <CardContent className="p-6">
@@ -199,10 +243,14 @@ function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, o
                     </CardFooter>
                 </Card>
 
-                <div className="text-center pt-4">
+                <div className="text-center pt-4 flex flex-wrap justify-center gap-4">
                     <Button onClick={onReset} variant="outline">
                         <RefreshCw className="mr-2 h-4 w-4"/>
                         Take Assessment Again
+                    </Button>
+                     <Button onClick={handleDownload} variant="outline">
+                        <Download className="mr-2 h-4 w-4" />
+                        Download Report
                     </Button>
                 </div>
             </motion.div>
