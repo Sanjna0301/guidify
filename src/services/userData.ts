@@ -1,4 +1,3 @@
-
 'use server';
 
 import { db } from '@/lib/firebase';
@@ -33,7 +32,8 @@ export async function saveUserRoadmap(userId: string, goal: string, data: any) {
     if (!userId) {
         throw new Error('User is not authenticated.');
     }
-    const roadmapDocRef = doc(db, 'users', userId, 'roadmaps', goal);
+    // We use a static ID to simplify retrieval. This assumes one active roadmap per user.
+    const roadmapDocRef = doc(db, 'users', userId, 'roadmaps', 'user_roadmap');
     await setDoc(roadmapDocRef, { ...data, goal, createdAt: serverTimestamp() }, { merge: true });
 }
 
@@ -42,12 +42,16 @@ export async function getUserRoadmap(userId: string, goal: string) {
     if (!userId) {
         throw new Error('User is not authenticated.');
     }
-    const roadmapDocRef = doc(db, 'users', userId, 'roadmaps', goal);
+    // We use a static ID to retrieve the user's latest roadmap.
+    const roadmapDocRef = doc(db, 'users', userId, 'roadmaps', 'user_roadmap');
     const docSnap = await getDoc(roadmapDocRef);
 
     if (docSnap.exists()) {
-        return docSnap.data();
-    } else {
-        return null;
+        const roadmapData = docSnap.data();
+        // Ensure the fetched roadmap is for the requested goal.
+        if (roadmapData.goal === goal) {
+            return roadmapData;
+        }
     }
+    return null;
 }
