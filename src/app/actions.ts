@@ -1,4 +1,3 @@
-
 "use server";
 
 import { streamRecommendation } from "@/ai/flows/stream-recommendation";
@@ -99,7 +98,15 @@ export async function createStudySchedule(userId: string, input: GenerateStudySc
 
 export async function fetchUserRoadmap(userId: string, goal: string) {
     try {
-        const result = await getUserRoadmap(userId, goal);
+        let result = await getUserRoadmap(userId, goal);
+         if (result && result.createdAt) {
+            // Convert Firestore Timestamp to a serializable format (ISO string)
+            const { createdAt, ...rest } = result;
+            result = {
+                ...rest,
+                createdAt: createdAt.toDate().toISOString(),
+            };
+        }
         return { success: true, data: result };
     } catch (error) {
         console.error(error);
