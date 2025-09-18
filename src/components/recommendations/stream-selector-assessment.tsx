@@ -20,41 +20,29 @@ import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
 
+const likertOptions = ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'];
+
 const questions = {
   interests: [
-    { id: 'I1', q: 'Which subject do you enjoy studying the most?', o: ['Science (Physics, Chemistry, Biology)', 'Mathematics', 'Social Studies (History, Geography)', 'Languages (English, Hindi, etc.)'] },
-    { id: 'I2', q: 'In your free time, you are most likely to be found:', o: ['Building or tinkering with things', 'Reading a book or writing', 'Participating in a debate or group discussion', 'Drawing, painting, or playing music'] },
-    { id: 'I3', q: 'You are fascinated by:', o: ['How technology works', 'Economic trends and business news', 'Human behavior and culture', 'The natural world and scientific discoveries'] },
-    { id: 'I4', q: 'If you were to watch a documentary, you would choose one about:', o: ['A historical event', 'A new scientific breakthrough', 'The stock market', 'An artist or musician'] },
-    { id: 'I5', q: 'Which of these activities sounds most appealing?', o: ['Solving complex logical puzzles', 'Analyzing a piece of literature', 'Creating a business plan for a startup', 'Conducting a science experiment'] },
+    { id: 'I1', q: 'I enjoy working with my hands to build or repair things.' },
+    { id: 'I2', q: 'I am fascinated by scientific discoveries and theories.' },
+    { id: 'I3', q: 'I like to express myself through art, music, or writing.' },
+    { id: 'I4', q: 'I am interested in understanding how businesses and markets work.' },
+    { id: 'I5', q: 'I find it rewarding to help or teach others.' },
   ],
   aptitude: [
-    { id: 'A1', q: 'When faced with a complex problem, you first:', o: ['Break it down into smaller, logical steps', 'Brainstorm creative and unconventional solutions', 'Discuss it with others to get different perspectives', 'Research what has been done before'] },
-    { id: 'A2', q: 'You find it easiest to work with:', o: ['Numbers and data', 'Words and ideas', 'People and teams', 'Visuals and patterns'] },
-    { id: 'A3', q: 'Which skill comes more naturally to you?', o: ['Critical thinking and analysis', 'Empathy and understanding others', 'Strategic planning and organizing', 'Creative expression'] },
-    { id: 'A4', q: 'You are good at:', o: ['Remembering facts and figures', 'Finding patterns and connections', 'Persuading or convincing others', 'Following a set of instructions precisely'] },
-    { id: 'A5', q: 'When learning something new, you prefer:', o: ['Hands-on practice and experiments', 'Reading textbooks and theoretical material', 'Watching videos and live demonstrations', 'Group discussions and debates'] },
+    { id: 'A1', q: 'I am good at solving complex logical puzzles.' },
+    { id: 'A2', q: 'I can easily spot patterns and trends in data.' },
+    { id: 'A3', q: 'I am a persuasive speaker and can argue a point effectively.' },
+    { id: 'A4', q: 'I have strong analytical skills.' },
+    { id: 'A5', q: 'I am comfortable with abstract and theoretical concepts.' },
   ],
   personality: [
-    { id: 'P1', q: 'In a group project, you usually take the role of:', o: ['The leader who organizes the tasks', 'The researcher who gathers information', 'The creative who comes up with ideas', 'The peacemaker who ensures everyone works together'] },
-    { id: 'P2', q: 'You consider yourself to be more:', o: ['Practical and realistic', 'Imaginative and idealistic', 'Analytical and objective', 'Spontaneous and adaptable'] },
-    { id: 'P3', q: 'You feel most energized when:', o: ['Working alone on a focused task', 'Collaborating with a team', 'Presenting your ideas to others', 'Exploring a new, unstructured topic'] },
-    { id: 'P4', q: 'When making decisions, you rely more on:', o: ['Logic and facts', 'Your intuition and feelings', 'Advice from trusted people', 'Past experiences'] },
-    { id: 'P5', q: 'Which word best describes you?', o: ['Curious', 'Organized', 'Expressive', 'Methodical'] },
-  ],
-  learningStyle: [
-    { id: 'L1', q: 'You learn best by:', o: ['Seeing diagrams and charts (Visual)', 'Listening to lectures and podcasts (Auditory)', 'Doing hands-on activities (Kinesthetic)', 'Reading and writing notes (Reading/Writing)'] },
-    { id: 'L2', q: 'When you assemble a new gadget, you:', o: ['Follow the visual diagrams in the manual', 'Have someone explain the steps to you', 'Jump right in and figure it out by doing', 'Read the instruction manual cover to cover first'] },
-    { id: 'L3', q: 'To remember a phone number, you would:', o: ['Visualize the numbers in your head', 'Say it out loud repeatedly', 'Write it down multiple times', 'Associate the numbers with a pattern on a keypad'] },
-    { id: 'L4', q: 'In a classroom, you pay most attention to:', o: ['The teacher\'s body language and demonstrations', 'The words the teacher is saying', 'The notes written on the board', 'The activity you are currently doing'] },
-    { id: 'L5', q: 'You prefer a teacher who:', o: ['Uses a lot of visual aids', 'Leads engaging discussions', 'Gives practical assignments', 'Provides detailed handouts and readings'] },
-  ],
-  careerPreferences: [
-    { id: 'C1', q: 'Ideally, you would like a career that involves:', o: ['Innovation and creating new things', 'Helping and serving people', 'Managing and leading teams', 'Analyzing information and solving problems'] },
-    { id: 'C2', q: 'Which work environment sounds most appealing?', o: ['A quiet office or library', 'A bustling, collaborative workspace', 'A laboratory or research facility', 'Out in the field or traveling'] },
-    { id: 'C3', q: 'You are most motivated by:', o: ['Financial success and stability', 'Making a positive impact on society', 'Intellectual challenges and learning', 'Creative freedom and self-expression'] },
-    { id: 'C4', q: 'You prefer tasks that are:', o: ['Structured and predictable', 'Varied and unpredictable', 'Challenging and require deep thinking', 'Creative and allow for interpretation'] },
-    { id: 'C5', q: 'In the future, you see yourself as:', o: ['An expert in a specialized field', 'An entrepreneur or business owner', 'A creative artist or writer', 'A social activist or community leader'] },
+    { id: 'P1', q: 'I prefer having a clear plan and structure for my tasks.' },
+    { id: 'P2', q: 'I am naturally curious and enjoy exploring new ideas.' },
+    { id: 'P3', q: 'I prefer working in a team rather than by myself.' },
+    { id: 'P4', q: 'I am a practical and down-to-earth person.' },
+    { id: 'P5', q: 'I am often the one to take charge in a group situation.' },
   ],
 };
 
@@ -62,8 +50,6 @@ const allQuestions = [
     ...questions.interests,
     ...questions.aptitude,
     ...questions.personality,
-    ...questions.learningStyle,
-    ...questions.careerPreferences,
 ];
 
 const formSchema = z.object(
@@ -76,13 +62,10 @@ const steps = [
   { id: 'interests', title: 'Your Interests', icon: Sparkles },
   { id: 'aptitude', title: 'Your Aptitude', icon: BrainCircuit },
   { id: 'personality', title: 'Your Personality', icon: UserCircle },
-  { id: 'learningStyle', title: 'Your Learning Style', icon: BookOpen },
-  { id: 'careerPreferences', title: 'Career Preferences', icon: Goal },
 ];
 
 function ResultsDisplay({ data, onReset }: { data: StreamRecommendationOutput, onReset: () => void }) {
     const router = useRouter();
-    const [user] = useAuthState(auth);
 
     const chartData = [
         { subject: 'Science', score: data.scores.science, fullMark: 100 },
@@ -307,8 +290,9 @@ export function StreamSelectorAssessment({ results, onComplete, onReset }: { res
             interests: formatAnswers(questions.interests),
             aptitude: formatAnswers(questions.aptitude),
             personality: formatAnswers(questions.personality),
-            learningStyle: formatAnswers(questions.learningStyle),
-            careerPreferences: formatAnswers(questions.careerPreferences),
+            // These are no longer in the form, so we pass empty arrays.
+            learningStyle: [],
+            careerPreferences: [],
         }
 
         const response = await getStreamRecommendations(user.uid, input);
@@ -376,24 +360,24 @@ export function StreamSelectorAssessment({ results, onComplete, onReset }: { res
                                     name={q.id as keyof FormData}
                                     render={({ field }) => (
                                         <FormItem className="space-y-3">
-                                            <FormLabel className="text-base">{q.q}</FormLabel>
+                                            <FormLabel className="text-base font-semibold">{q.q}</FormLabel>
                                             <FormControl>
                                                 <RadioGroup
                                                 onValueChange={field.onChange}
                                                 defaultValue={field.value}
-                                                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                                                className="flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-4 md:justify-center pt-2"
                                                 >
-                                                {q.o.map(option => (
-                                                     <FormItem key={option} className="flex items-center space-x-3 space-y-0">
+                                                {likertOptions.map(option => (
+                                                     <FormItem key={option} className="flex items-center space-x-2 space-y-0">
                                                         <FormControl>
-                                                            <RadioGroupItem value={option} />
+                                                            <RadioGroupItem value={option} id={`${q.id}-${option}`} />
                                                         </FormControl>
-                                                        <FormLabel className="font-normal text-sm">{option}</FormLabel>
+                                                        <FormLabel htmlFor={`${q.id}-${option}`} className="font-normal text-sm cursor-pointer">{option}</FormLabel>
                                                     </FormItem>
                                                 ))}
                                                 </RadioGroup>
                                             </FormControl>
-                                            <FormMessage />
+                                            <FormMessage className="text-center"/>
                                         </FormItem>
                                     )}
                                 />
@@ -417,3 +401,5 @@ export function StreamSelectorAssessment({ results, onComplete, onReset }: { res
         </FormProvider>
     );
 }
+
+    

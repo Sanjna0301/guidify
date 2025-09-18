@@ -15,55 +15,49 @@ import { Button } from '@/components/ui/button';
 import { CardContent, CardFooter, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, FileText, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp, CalendarCheck, RefreshCw, Download } from 'lucide-react';
+import { Loader2, Sparkles, ArrowLeft, ArrowRight, BookOpen, BarChart, CheckCircle, BrainCircuit, Goal, Briefcase, TrendingUp, CalendarCheck, RefreshCw, Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
+const likertOptions = ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'];
+
 const questions = {
   academicInterests: [
-    { id: 'AI1', q: 'Which of these subjects did you enjoy most in 12th grade?', o: ['Physics & Math', 'Biology & Chemistry', 'Accounts & Economics', 'History & Political Science'] },
-    { id: 'AI2', q: 'You prefer courses that are:', o: ['Highly theoretical and research-oriented', 'Practical and project-based', 'A mix of theory and practical application', 'Focused on a specific creative skill'] },
-    { id: 'AI3', q: 'When studying, you enjoy:', o: ['Solving complex mathematical equations', 'Understanding biological processes', 'Analyzing business case studies', 'Interpreting literature and historical texts'] },
-    { id: 'AI4', q: 'Which topic sounds most interesting for a deep-dive project?', o: ['Artificial Intelligence', 'Human Genetics', 'Global Economic Policies', 'Modern Art Movements'] },
-    { id: 'AI5', q: 'You are more drawn to:', o: ['Logical systems and programming', 'Understanding the human body and mind', 'The dynamics of markets and organizations', 'Creative writing and communication'] },
+    { id: 'AI1', q: 'I am excited by the prospect of creating new technologies (like apps, robots, or machines).' },
+    { id: 'AI2', q: 'I enjoy studying how the human body works and learning about medical treatments.' },
+    { id: 'AI3', q: 'I am fascinated by financial markets, economic policies, and how businesses operate.' },
+    { id: 'AI4', q: 'I am drawn to subjects like history, literature, philosophy, and social issues.' },
+    { id: 'AI5', q: 'I prefer learning practical, hands-on skills that lead directly to a specific job.' },
   ],
   skillsAssessment: [
-    { id: 'SA1', q: 'Which of these skills is your strongest?', o: ['Problem-solving and analytical thinking', 'Communication and public speaking', 'Leadership and team management', 'Creativity and innovation'] },
-    { id: 'SA2', q: 'You are comfortable with:', o: ['Working with complex data sets', 'Writing long essays and reports', 'Presenting in front of a large audience', 'Building or designing something from scratch'] },
-    { id: 'SA3', q: 'People often tell you that you are:', o: ['A great listener and empathetic', 'Very organized and detail-oriented', 'A natural leader', 'A creative thinker'] },
-    { id: 'SA4', q: 'You find it easy to:', o: ['Learn new software and tech tools', 'Understand different people\'s perspectives', 'Negotiate and persuade others', 'Work with your hands to create something'] },
-    { id: 'SA5', q: 'Which task would you be best at?', o: ['Debugging a computer program', 'Mediating a conflict between two people', 'Organizing a large event', 'Designing a logo for a new brand'] },
-  ],
-  careerGoals: [
-    { id: 'CG1', q: 'What is your primary career motivation?', o: ['High earning potential', 'Job security and stability', 'Making a difference in the world', 'Work-life balance'] },
-    { id: 'CG2', q: 'In 10 years, you see yourself as:', o: ['A technical expert in a specific field', 'A manager leading a large team', 'An entrepreneur running your own business', 'A freelancer with a flexible schedule'] },
-    { id: 'CG3', q: 'You are more interested in a career that offers:', o: ['A clear path for advancement', 'Opportunities for continuous learning', 'A chance to be creative and independent', 'A way to help others directly'] },
-    { id: 'CG4', q: 'Which industry excites you the most?', o: ['Technology and IT', 'Healthcare and Medicine', 'Finance and Business', 'Media and Entertainment'] },
-    { id: 'CG5', q: 'A "successful" career to you means:', o: ['Achieving a high-level position', 'Becoming financially independent', 'Doing work that you are passionate about', 'Gaining recognition and respect from peers'] },
+    { id: 'SA1', q: 'I am confident in my ability to solve complex mathematical or logical problems.' },
+    { id: 'SA2', q: 'I am empathetic and good at understanding and helping people with their problems.' },
+    { id: 'SA3', q: 'I have strong communication and leadership skills.' },
+    { id: 'SA4', q: 'I am highly creative and enjoy expressing myself through visual arts, music, or writing.' },
+    { id: 'SA5', q: 'I am very organized and detail-oriented in my work.' },
   ],
   workEnvironment: [
-    { id: 'WE1', q: 'You prefer a work environment that is:', o: ['Fast-paced and dynamic', 'Calm and structured', 'Collaborative and team-oriented', 'Independent and autonomous'] },
-    { id: 'WE2', q: 'You would rather work in:', o: ['A large multinational corporation', 'A small, innovative startup', 'A government or public sector organization', 'A non-profit or social enterprise'] },
-    { id: 'WE3', q: 'Your ideal workspace is:', o: ['A traditional office setting', 'A remote/work-from-home setup', 'A creative studio or workshop', 'A laboratory or research facility'] },
-    { id: 'WE4', q: 'You thrive in a job that involves:', o: ['Solving predictable problems with known solutions', 'Tackling new and unforeseen challenges', 'Interacting with clients and customers', 'Deep, focused individual work'] },
-    { id: 'WE5', q: 'You value a company culture that emphasizes:', o: ['Innovation and risk-taking', 'Tradition and stability', 'Teamwork and social connection', 'Employee well-being and flexibility'] },
+    { id: 'WE1', q: 'I prefer a structured environment with clear tasks and responsibilities.' },
+    { id: 'WE2', q: 'I thrive in fast-paced, innovative environments where I can tackle new challenges.' },
+    { id: 'WE3', q: 'I want a job where I can directly interact with and help people on a daily basis.' },
+    { id: 'WE4', q: 'I value autonomy and the freedom to manage my own projects and schedule.' },
+    { id: 'WE5', q: 'My ideal workplace is collaborative, with a strong emphasis on teamwork.' },
   ],
   futureAspirations: [
-    { id: 'FA1', q: 'Are you interested in pursuing higher education (Masters, PhD) after your bachelors?', o: ['Yes, definitely', 'Maybe, after some work experience', 'Unlikely, I want to start working right away', 'I\'m not sure'] },
-    { id: 'FA2', q: 'How important is it for you to have a globally recognized degree?', o: ['Very important, I might work abroad', 'Somewhat important', 'Not important, as long as I have the skills', 'I haven\'t thought about it'] },
-    { id: 'FA3', q: 'You are willing to spend how many years in college for your primary qualification?', o: ['3 years (e.g., B.A., B.Sc., B.Com)', '4 years (e.g., B.Tech, B.E.)', '5+ years (e.g., integrated Masters, MBBS)', '1-2 years (e.g., Diploma)'] },
-    { id: 'FA4', q: 'Your dream is to:', o: ['Invent something new', 'Lead a large company', 'Create a masterpiece (art, music, film)', 'Solve a major social problem'] },
-    { id: 'FA5', q: 'Which statement resonates with you most?', o: ['"I want to be an expert in my field."', '"I want to build a successful business."', '"I want to express my creativity."', '"I want to help build a better society."'] },
+    { id: 'FA1', q: 'Earning a high salary is one of my most important career goals.' },
+    { id: 'FA2', q: 'I am passionate about research and would consider pursuing a Ph.D.' },
+    { id: 'FA3', q: 'I am motivated by making a tangible, positive impact on society.' },
+    { id: 'FA4', q: 'I am interested in starting my own business one day.' },
+    { id: 'FA5', q: 'I value job security and stability over taking big career risks.' },
   ],
 };
 
 const allQuestions = [
     ...questions.academicInterests,
     ...questions.skillsAssessment,
-    ...questions.careerGoals,
     ...questions.workEnvironment,
     ...questions.futureAspirations,
 ];
@@ -77,7 +71,6 @@ type FormData = z.infer<typeof formSchema>;
 const steps = [
   { id: 'academicInterests', title: 'Academic Interests', icon: BookOpen },
   { id: 'skillsAssessment', title: 'Skills Assessment', icon: BrainCircuit },
-  { id: 'careerGoals', title: 'Career Goals', icon: Goal },
   { id: 'workEnvironment', title: 'Work Environment', icon: Briefcase },
   { id: 'futureAspirations', title: 'Future Aspirations', icon: TrendingUp },
 ];
@@ -292,9 +285,10 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
         const input: CareerCollegeRecommendationInput = {
             academicInterests: formatAnswers(questions.academicInterests),
             skillsAssessment: formatAnswers(questions.skillsAssessment),
-            careerGoals: formatAnswers(questions.careerGoals),
             workEnvironment: formatAnswers(questions.workEnvironment),
             futureAspirations: formatAnswers(questions.futureAspirations),
+             // This field is no longer in the form
+            careerGoals: [],
         }
 
         const response = await getCareerCollegeRecommendations(user.uid, input);
@@ -362,24 +356,24 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
                                     name={q.id as keyof FormData}
                                     render={({ field }) => (
                                         <FormItem className="space-y-3">
-                                            <FormLabel className="text-base">{q.q}</FormLabel>
+                                            <FormLabel className="text-base font-semibold">{q.q}</FormLabel>
                                             <FormControl>
                                                 <RadioGroup
                                                 onValueChange={field.onChange}
                                                 defaultValue={field.value}
-                                                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                                                className="flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-4 md:justify-center pt-2"
                                                 >
-                                                {q.o.map(option => (
-                                                     <FormItem key={option} className="flex items-center space-x-3 space-y-0">
+                                                {likertOptions.map(option => (
+                                                     <FormItem key={option} className="flex items-center space-x-2 space-y-0">
                                                         <FormControl>
-                                                            <RadioGroupItem value={option} />
+                                                            <RadioGroupItem value={option} id={`${q.id}-${option}`} />
                                                         </FormControl>
-                                                        <FormLabel className="font-normal text-sm">{option}</FormLabel>
+                                                        <FormLabel htmlFor={`${q.id}-${option}`} className="font-normal text-sm cursor-pointer">{option}</FormLabel>
                                                     </FormItem>
                                                 ))}
                                                 </RadioGroup>
                                             </FormControl>
-                                            <FormMessage />
+                                            <FormMessage className="text-center" />
                                         </FormItem>
                                     )}
                                 />
@@ -403,3 +397,5 @@ export function CareerCollegeSelectorAssessment({ results, onComplete, onReset }
         </FormProvider>
     );
 }
+
+    

@@ -16,6 +16,7 @@ export const StreamRecommendationInputSchema = z.object({
   interests: z.array(QuestionAnswerSchema),
   aptitude: z.array(QuestionAnswerSchema),
   personality: z.array(QuestionAnswerSchema),
+  // Deprecated fields, kept for schema compatibility but will be empty
   learningStyle: z.array(QuestionAnswerSchema),
   careerPreferences: z.array(QuestionAnswerSchema),
 });
@@ -31,7 +32,7 @@ export const StreamRecommendationOutputSchema = z.object({
     stream: z.enum(['Science', 'Commerce', 'Arts/Humanities', 'Vocational']),
     reasoning: z.string().describe('A detailed explanation of why this is the top recommended stream, based on the user\'s answers.'),
     suggestedSubjects: z.array(z.string()).describe('A list of suggested core and elective subjects for this stream.'),
-    potentialCareers: z.array(z.string()).describe('A list of potential career paths related to this stream.'),
+    potentialCareers: z.array(z.string()).describe('A list of potential career paths and relevant government exams.'),
   }),
   secondaryRecommendation: z.object({
     stream: z.enum(['Science', 'Commerce', 'Arts/Humanities', 'Vocational']),
@@ -46,9 +47,10 @@ export type StreamRecommendationOutput = z.infer<typeof StreamRecommendationOutp
 export const CareerCollegeRecommendationInputSchema = z.object({
   academicInterests: z.array(QuestionAnswerSchema),
   skillsAssessment: z.array(QuestionAnswerSchema),
-  careerGoals: z.array(QuestionAnswerSchema),
   workEnvironment: z.array(QuestionAnswerSchema),
   futureAspirations: z.array(QuestionAnswerSchema),
+  // Deprecated field
+  careerGoals: z.array(QuestionAnswerSchema),
 });
 export type CareerCollegeRecommendationInput = z.infer<typeof CareerCollegeRecommendationInputSchema>;
 
@@ -56,7 +58,7 @@ const RecommendationSchema = z.object({
     type: z.enum(['Bachelor Degree', 'Diploma Course', 'Professional Course', 'Skill-based Program']),
     name: z.string().describe('The specific name of the course or program (e.g., "B.Tech in Computer Science", "Diploma in Digital Marketing").'),
     reasoning: z.string().describe('A detailed explanation of why this course is recommended, linking back to the user\'s answers.'),
-    potentialCareers: z.array(z.string()).describe('A list of potential career paths after completing this course.'),
+    potentialCareers: z.array(z.string()).describe('A list of potential career paths and relevant government exams after completing this course.'),
 });
 
 export const CareerCollegeRecommendationOutputSchema = z.object({
@@ -71,3 +73,5 @@ export const CareerCollegeRecommendationOutputSchema = z.object({
   actionableNextSteps: z.array(z.string()).describe('A list of 3-4 concrete, actionable steps the student can take next.'),
 });
 export type CareerCollegeRecommendationOutput = z.infer<typeof CareerCollegeRecommendationOutputSchema>;
+
+    
