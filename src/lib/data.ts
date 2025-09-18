@@ -1,5 +1,4 @@
-
-import { GraduationCap, Briefcase, Building, FileText, FlaskConical, Landmark, DollarSign, Brain, Palette, Calculator, BookOpen, Microscope, BookCopy, HeartPulse, Gavel, Paintbrush, Hotel } from "lucide-react";
+import { GraduationCap, Briefcase, Building, FileText, FlaskConical, Landmark, DollarSign, Brain, Palette, Calculator, BookOpen, Microscope, BookCopy, HeartPulse, Gavel, Paintbrush, Hotel, CalendarDays } from "lucide-react";
 import type { LucideIcon } from 'lucide-react';
 
 
@@ -437,6 +436,22 @@ export const timelineEvents = [
         description: "Counselling sessions for various undergraduate programs commence.",
         type: "admission",
         icon: Landmark
+    },
+    {
+        id: 7,
+        title: "NEET UG 2024 Exam",
+        date: "2024-05-05",
+        description: "The National Eligibility cum Entrance Test for undergraduate medical courses.",
+        type: "exam",
+        icon: HeartPulse
+    },
+    {
+        id: 8,
+        title: "CLAT 2025 Exam Date",
+        date: "2024-12-01",
+        description: "Common Law Admission Test for admission to National Law Universities.",
+        type: "exam",
+        icon: Gavel
     }
 ];
 

@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A flow for generating a personalized study schedule.
@@ -25,7 +24,7 @@ const StudyMilestoneSchema = z.object({
 });
 
 const GenerateStudyScheduleOutputSchema = z.object({
-  milestones: z.array(StudyMilestoneSchema).describe('A list of 5-7 key study milestones leading up to the goal.'),
+  milestones: z.array(StudyMilestoneSchema).describe('A list of 5-7 key study milestones leading up to the goal, including relevant government exams.'),
 });
 export type GenerateStudyScheduleOutput = z.infer<typeof GenerateStudyScheduleOutputSchema>;
 
@@ -48,8 +47,10 @@ The student wants a plan for the next {{{durationInDays}}} days.
 Create a list of 5-7 key milestones for the student. The milestones should be spread out logically over the specified duration, or a reasonable default duration if not provided.
 The tone should be positive and motivating. For each milestone, provide a title, a specific date (YYYY-MM-DD), a short description, and a relevant icon from this list: BookOpen, FileText, TestTubeDiagonal, Dumbbell, Landmark.
 
+Importantly, if the goal is related to college entrance (like B.Tech, Medical, etc.), you MUST include milestones for major relevant government entrance exams (e.g., JEE Main, NEET, CUET) and their typical application deadlines.
+
 Start with a broad topic review and get more specific, ending with a final review and a relaxation reminder right before the end date.
-For a goal like "Prepare for B.Tech in Computer Science," milestones could include strengthening fundamentals in Physics/Math, practicing mock entrance exams, researching colleges, and working on application essays.
+For a goal like "Prepare for B.Tech in Computer Science," milestones could include strengthening fundamentals in Physics/Math, a milestone for the "JEE Main Application Deadline", practicing mock entrance exams, researching colleges, and working on application essays.
 For a goal like "Final Chemistry Exam," milestones would focus on specific topics, revision, and practice tests.
 `,
 });

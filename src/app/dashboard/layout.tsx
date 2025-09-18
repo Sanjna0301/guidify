@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from "next/link";
@@ -64,6 +63,7 @@ const navigationItems = [
   { href: "/dashboard/career-paths", icon: Map, label: "Career Paths" },
   { href: "/dashboard/colleges", icon: School, label: "Colleges" },
   { href: "/dashboard/roadmap", icon: CalendarCheck, label: "Roadmap" },
+  { href: "/dashboard/timeline", icon: CalendarDays, label: "Timeline" },
   { href: "/dashboard/study-materials", icon: BookOpen, label: "Study Materials" },
   { href: "/dashboard/flashcards", icon: Layers, label: "Flashcards" },
   { href: "/dashboard/mentors", icon: Users, label: "Mentors" },
